@@ -1,0 +1,535 @@
+{
+  "status": "partial",
+  "data_mode": "fixture",
+  "data_mode_warning": "FIXTURE MODE: synthetic graph and synthetic PM2.5 values for software demonstration only. These are NOT real Mumbai roads or Open-Meteo observations.",
+  "request": {
+    "origin": {
+      "name": "Bandra West",
+      "lat": 19.0596,
+      "lon": 72.8295,
+      "resolved_from": "named corridor locality (approximate point)",
+      "snapped_node": "1101",
+      "snap_distance_m": 175.8
+    },
+    "destination": {
+      "name": "Goregaon West",
+      "lat": 19.165,
+      "lon": 72.845,
+      "resolved_from": "named corridor locality (approximate point)",
+      "snapped_node": "3805",
+      "snap_distance_m": 180.4
+    },
+    "departure": {
+      "utc": "2027-02-01T03:30:00Z",
+      "local": "2027-02-01T09:00+05:30"
+    },
+    "mode": "drive"
+  },
+  "fastest_route": {
+    "objective": "minimum estimated travel time",
+    "node_ids": [
+      "1101",
+      "1102",
+      "1103",
+      "1203",
+      "1303",
+      "1403",
+      "1503",
+      "1603",
+      "1703",
+      "1803",
+      "1903",
+      "2003",
+      "2103",
+      "2203",
+      "2303",
+      "2403",
+      "2503",
+      "2603",
+      "2703",
+      "2803",
+      "2903",
+      "3003",
+      "3103",
+      "3203",
+      "3303",
+      "3403",
+      "3503",
+      "3603",
+      "3703",
+      "3704",
+      "3705",
+      "3805"
+    ],
+    "edge_ids": [
+      "1101-1102-0",
+      "1102-1103-0",
+      "1103-1203-0",
+      "1203-1303-0",
+      "1303-1403-0",
+      "1403-1503-0",
+      "1503-1603-0",
+      "1603-1703-0",
+      "1703-1803-0",
+      "1803-1903-0",
+      "1903-2003-0",
+      "2003-2103-0",
+      "2103-2203-0",
+      "2203-2303-0",
+      "2303-2403-0",
+      "2403-2503-0",
+      "2503-2603-0",
+      "2603-2703-0",
+      "2703-2803-0",
+      "2803-2903-0",
+      "2903-3003-0",
+      "3003-3103-0",
+      "3103-3203-0",
+      "3203-3303-0",
+      "3303-3403-0",
+      "3403-3503-0",
+      "3503-3603-0",
+      "3603-3703-0",
+      "3703-3704-0",
+      "3704-3705-0",
+      "3705-3805-0"
+    ],
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          72.827857,
+          19.059897
+        ],
+        [
+          72.831714,
+          19.059897
+        ],
+        [
+          72.835571,
+          19.059897
+        ],
+        [
+          72.835571,
+          19.063793
+        ],
+        [
+          72.835571,
+          19.06769
+        ],
+        [
+          72.835571,
+          19.071586
+        ],
+        [
+          72.835571,
+          19.075483
+        ],
+        [
+          72.835571,
+          19.079379
+        ],
+        [
+          72.835571,
+          19.083276
+        ],
+        [
+          72.835571,
+          19.087172
+        ],
+        [
+          72.835571,
+          19.091069
+        ],
+        [
+          72.835571,
+          19.094966
+        ],
+        [
+          72.835571,
+          19.098862
+        ],
+        [
+          72.835571,
+          19.102759
+        ],
+        [
+          72.835571,
+          19.106655
+        ],
+        [
+          72.835571,
+          19.110552
+        ],
+        [
+          72.835571,
+          19.114448
+        ],
+        [
+          72.835571,
+          19.118345
+        ],
+        [
+          72.835571,
+          19.122241
+        ],
+        [
+          72.835571,
+          19.126138
+        ],
+        [
+          72.835571,
+          19.130034
+        ],
+        [
+          72.835571,
+          19.133931
+        ],
+        [
+          72.835571,
+          19.137828
+        ],
+        [
+          72.835571,
+          19.141724
+        ],
+        [
+          72.835571,
+          19.145621
+        ],
+        [
+          72.835571,
+          19.149517
+        ],
+        [
+          72.835571,
+          19.153414
+        ],
+        [
+          72.835571,
+          19.15731
+        ],
+        [
+          72.835571,
+          19.161207
+        ],
+        [
+          72.839429,
+          19.161207
+        ],
+        [
+          72.843286,
+          19.161207
+        ],
+        [
+          72.843286,
+          19.165103
+        ]
+      ]
+    },
+    "leaflet_positions": [
+      [
+        19.059897,
+        72.827857
+      ],
+      [
+        19.059897,
+        72.831714
+      ],
+      [
+        19.059897,
+        72.835571
+      ],
+      [
+        19.063793,
+        72.835571
+      ],
+      [
+        19.06769,
+        72.835571
+      ],
+      [
+        19.071586,
+        72.835571
+      ],
+      [
+        19.075483,
+        72.835571
+      ],
+      [
+        19.079379,
+        72.835571
+      ],
+      [
+        19.083276,
+        72.835571
+      ],
+      [
+        19.087172,
+        72.835571
+      ],
+      [
+        19.091069,
+        72.835571
+      ],
+      [
+        19.094966,
+        72.835571
+      ],
+      [
+        19.098862,
+        72.835571
+      ],
+      [
+        19.102759,
+        72.835571
+      ],
+      [
+        19.106655,
+        72.835571
+      ],
+      [
+        19.110552,
+        72.835571
+      ],
+      [
+        19.114448,
+        72.835571
+      ],
+      [
+        19.118345,
+        72.835571
+      ],
+      [
+        19.122241,
+        72.835571
+      ],
+      [
+        19.126138,
+        72.835571
+      ],
+      [
+        19.130034,
+        72.835571
+      ],
+      [
+        19.133931,
+        72.835571
+      ],
+      [
+        19.137828,
+        72.835571
+      ],
+      [
+        19.141724,
+        72.835571
+      ],
+      [
+        19.145621,
+        72.835571
+      ],
+      [
+        19.149517,
+        72.835571
+      ],
+      [
+        19.153414,
+        72.835571
+      ],
+      [
+        19.15731,
+        72.835571
+      ],
+      [
+        19.161207,
+        72.835571
+      ],
+      [
+        19.161207,
+        72.839429
+      ],
+      [
+        19.161207,
+        72.843286
+      ],
+      [
+        19.165103,
+        72.843286
+      ]
+    ],
+    "distance_m": 13319.46760338492,
+    "distance_km": 13.319467603384918,
+    "duration_s": 1745.0803069510873,
+    "duration_min": 29.08467178251812,
+    "edge_count": 31,
+    "road_class_mix_m": {
+      "trunk_primary": 11265.2,
+      "residential": 810.7,
+      "tertiary": 810.3,
+      "secondary": 433.2
+    },
+    "road_class_fallback_edges": 0,
+    "exposure_frozen_snapshot_ug_h_m3": null,
+    "exposure_index_ug_h_m3": null,
+    "mean_pm25_ug_m3": null,
+    "coverage_time_fraction": 0.0,
+    "coverage_length_fraction": 0.0,
+    "fallback_edges": 0,
+    "missing_edges": 31,
+    "exposure_status": "unavailable",
+    "search": {
+      "heuristic": "haversine/v_max",
+      "explored_nodes": 120,
+      "queue_pops": 128,
+      "queue_pushes": 196,
+      "runtime_ms": 0.146,
+      "path_cost": 1745.0803069510878,
+      "path_edges": 31,
+      "path_distance_m": 13319.46760338492,
+      "path_travel_time_s": 1745.0803069510873
+    }
+  },
+  "cleanest_route": null,
+  "comparison": {
+    "verdict": "cleanest_unavailable",
+    "same_route": null,
+    "meaningful_difference": false,
+    "recommended_route": "fastest",
+    "message": "Only the fastest route could be computed: environmental data is unavailable for this departure time.",
+    "tolerance_relative": 0.1
+  },
+  "departure_windows": null,
+  "data_coverage": {
+    "fastest_time_fraction": 0.0,
+    "fastest_length_fraction": 0.0,
+    "cleanest_time_fraction": null,
+    "cleanest_length_fraction": null,
+    "definition": "Fraction of route travel time / length whose PM2.5 came from valid forecast data (not fallback). It is model coverage, not roadside sensor coverage.",
+    "environmental_records": {
+      "records": 0,
+      "valid_used": 0,
+      "missing": 0,
+      "invalid": 0,
+      "stale_excluded": 0,
+      "other": 0
+    }
+  },
+  "source_metadata": {
+    "environment": {
+      "sources": [],
+      "is_synthetic": false,
+      "retrieved_at_min": null,
+      "retrieved_at_max": null,
+      "model_domains": [],
+      "resolution": null,
+      "anchors": 0,
+      "distinct_model_cells": 0,
+      "record_counts": {
+        "records": 0,
+        "valid_used": 0,
+        "missing": 0,
+        "invalid": 0,
+        "stale_excluded": 0,
+        "other": 0
+      },
+      "forecast_horizon": {
+        "start_utc": null,
+        "end_utc": null,
+        "hours": 0
+      },
+      "spatial_method": "inverse-distance weighting over valid anchors (p=2.0); linear interpolation between forecast hours"
+    },
+    "graph": {
+      "graph_version": "f93e3c284147",
+      "source": "osm-xml FIXTURE (synthetic_corridor_FIXTURE.osm)",
+      "is_fixture": true,
+      "network_type": "drive",
+      "n_nodes": 236,
+      "n_edges": 820,
+      "one_way_edges": 58,
+      "road_class_fallback_edges": 60,
+      "v_max_kph": 30.0,
+      "extracted_at": "2026-12-19T22:11:34Z",
+      "osm_query_date": "2026-12-19",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0 https://www.openstreetmap.org/copyright",
+      "bbox": {
+        "min_lat": 19.056,
+        "max_lat": 19.169,
+        "min_lon": 72.824,
+        "max_lon": 72.851
+      }
+    },
+    "road_model": {
+      "classes": {
+        "trunk_primary": {
+          "multiplier": 1.4,
+          "speed_kph": 30,
+          "highway": [
+            "motorway",
+            "motorway_link",
+            "trunk",
+            "trunk_link",
+            "primary",
+            "primary_link"
+          ]
+        },
+        "secondary": {
+          "multiplier": 1.15,
+          "speed_kph": 24,
+          "highway": [
+            "secondary",
+            "secondary_link"
+          ]
+        },
+        "tertiary": {
+          "multiplier": 0.95,
+          "speed_kph": 20,
+          "highway": [
+            "tertiary",
+            "tertiary_link"
+          ]
+        },
+        "residential": {
+          "multiplier": 0.75,
+          "speed_kph": 16,
+          "highway": [
+            "residential",
+            "living_street"
+          ]
+        }
+      },
+      "fallback": {
+        "multiplier": 1.4,
+        "speed_kph": 16
+      },
+      "note": "Heuristic project assumptions (masterplan section 8); not measured emission factors or live traffic speeds."
+    },
+    "attribution": {
+      "map_data": "© OpenStreetMap contributors, ODbL 1.0 https://www.openstreetmap.org/copyright",
+      "air_quality": "Open-Meteo Air Quality API (CAMS), https://open-meteo.com/en/docs/air-quality-api",
+      "weather": "Open-Meteo Weather Forecast API, https://open-meteo.com/en/docs"
+    }
+  },
+  "quality_warnings": [
+    "The loaded road graph is a FIXTURE, not the real Mumbai OSM graph.",
+    "FIXTURE MODE: synthetic graph and synthetic PM2.5 values for software demonstration only. These are NOT real Mumbai roads or Open-Meteo observations.",
+    "Lowest-exposure route unavailable: no environmental snapshot is loaded. Run ingestion (POST /ingest/run) or pick a departure time inside the forecast horizon (GET /forecast/status)."
+  ],
+  "assumptions": [
+    "Road graph: OpenStreetMap drive network (OSMnx network_type='drive'); directed edges and one-way restrictions preserved.",
+    "Travel times are modelled free-flow times from fixed road-class speeds (trunk/primary 30, secondary 24, tertiary 20, residential 16 km/h; unmapped classes 16 km/h). They are not live traffic ETAs.",
+    "PM2.5_edge = PM2.5_base x road_multiplier. Multipliers (1.40 / 1.15 / 0.95 / 0.75; unmapped 1.40) are declared heuristics, not measured emission factors.",
+    "PM2.5_base comes from the Open-Meteo Air Quality API (CAMS global, ~45 km, 3-hourly native), interpolated to edge midpoints by inverse-distance weighting over corridor anchors and linearly in time. Anchors are not roadside sensors.",
+    "Exposure index E = sum(C_e x t_e) with t_e in hours, unit µg·h/m³. It is a comparative concentration-time index, not an absorbed or inhaled dose and not a medical risk.",
+    "Green route: A* minimising E over a frozen snapshot at the departure time (costs fixed during each search). Reported exposure is evaluated time-dependently at each edge's estimated entry time.",
+    "Missing PM2.5 is never treated as zero: edges without valid forecast data at their entry time use a conservative fallback (max valid concentration in the snapshot x multiplier), are flagged and excluded from coverage.",
+    "Differences smaller than the declared relative tolerance are reported as not meaningful."
+  ],
+  "engine": {
+    "total_runtime_ms": 1.5,
+    "uncertainty_tolerance": 0.1,
+    "idw_power": 2.0,
+    "exposure_unit": "µg·h/m³"
+  },
+  "_sample_note": "FIXTURE SAMPLE of a PARTIAL response: departure time outside the forecast horizon."
+}
