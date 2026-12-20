@@ -1,0 +1,18 @@
+# Hawa Mode integrated backend - pinned runtime dependencies (Python 3.12 - 3.14, 64-bit).
+# Verified to resolve to binary wheels for Windows (win_amd64) - see reports/03_TEST_REPORT.md.
+fastapi==0.168.3
+uvicorn==0.58.0
+pydantic==2.14.4
+networkx==3.7
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.10.0
+scipy==1.18.1
+osmnx==2.2.0
+geopandas==1.2.1
+shapely==2.2.0
+pyproj==3.8.0
+pyogrio==0.13.0
+requests==2.34.2
+tzdata==2026.6        # zoneinfo Asia/Kolkata on Windows (no system tz database)
+boto3==1.45.5
