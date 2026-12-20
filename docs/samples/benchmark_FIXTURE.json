@@ -1,0 +1,137 @@
+{
+  "benchmark_version": "1.0",
+  "data_mode": "fixture",
+  "is_fixture": true,
+  "warning": "FIXTURE/SYNTHETIC DATA: these numbers exercise the code only. They are NOT Mumbai results.",
+  "config": {
+    "seed": 42,
+    "n_pairs": 100,
+    "min_od_straight_line_m": 1000.0,
+    "tolerance_relative": 0.1,
+    "departure_utc": "2026-12-19T22:23:08Z",
+    "graph_version": "f93e3c284147",
+    "graph_source": "osm-xml FIXTURE (synthetic_corridor_FIXTURE.osm)",
+    "snapshot_retrieved_at": "2026-12-19T22:23:08Z",
+    "snapshot_sources": [
+      "SYNTHETIC-FIXTURE"
+    ],
+    "road_multipliers": "data/config/road_model.json (unchanged)"
+  },
+  "started_at": "2026-12-19T22:23:08Z",
+  "summary": {
+    "pairs_requested": 100,
+    "pairs_sampled": 100,
+    "pairs_succeeded": 100,
+    "failure_rate": 0.0,
+    "same_route_share": 0.15,
+    "frozen_snapshot_objective": {
+      "exposure_change_percent": {
+        "n": 100,
+        "mean": 5.192300430241188,
+        "median": 2.314527253346915,
+        "p95": 22.128338507321185,
+        "min": 0.0,
+        "max": 36.18104076116857
+      },
+      "negative_cases": 0,
+      "lower_exposure_share": 0.85,
+      "no_meaningful_difference_share": 0.83,
+      "pairs_with_exposure": 100
+    },
+    "time_dependent_evaluation": {
+      "exposure_change_percent": {
+        "n": 100,
+        "mean": 4.604772321188414,
+        "median": 1.2759801946101392,
+        "p95": 22.098055334942323,
+        "min": -1.3063858324973154,
+        "max": 35.96549227153121
+      },
+      "negative_cases": 11,
+      "lower_exposure_share": 0.74,
+      "no_meaningful_difference_share": 0.84,
+      "pairs_with_exposure": 100
+    },
+    "time_penalty_min": {
+      "n": 100,
+      "mean": 5.714351239730864,
+      "median": 4.417048673897638,
+      "p95": 16.12259698664833,
+      "min": 0.0,
+      "max": 19.11177914737485
+    },
+    "time_penalty_percent": {
+      "n": 100,
+      "mean": 37.20543447027015,
+      "median": 41.760887144263705,
+      "p95": 70.75498284471489,
+      "min": 0.0,
+      "max": 77.1038785831569
+    },
+    "latency_ms": {
+      "p50": 0.3760015000580097,
+      "p95": 0.6262709499992524,
+      "boundary": "route engine only (fastest A* + cleanest A* + both evaluations); data already cached"
+    },
+    "astar_explored_nodes": {
+      "fastest": {
+        "n": 100,
+        "mean": 51.03,
+        "median": 37.0,
+        "p95": 134.1,
+        "min": 5,
+        "max": 189
+      },
+      "cleanest": {
+        "n": 100,
+        "mean": 99.98,
+        "median": 82.0,
+        "p95": 213.0,
+        "min": 6,
+        "max": 227
+      }
+    },
+    "coverage_time_fraction": {
+      "fastest": {
+        "n": 100,
+        "mean": 1.0,
+        "median": 1.0,
+        "p95": 1.0000000000000002,
+        "min": 0.9999999999999999,
+        "max": 1.0000000000000004
+      },
+      "cleanest": {
+        "n": 100,
+        "mean": 1.0,
+        "median": 1.0,
+        "p95": 1.0000000000000002,
+        "min": 0.9999999999999998,
+        "max": 1.0000000000000004
+      }
+    },
+    "dijkstra_verification": {
+      "fastest_optimal_pairs": 100,
+      "cleanest_optimal_pairs": 100,
+      "pairs_checked": 100,
+      "dijkstra_explored_nodes": {
+        "fastest": {
+          "n": 100,
+          "mean": 124.86,
+          "median": 127.0,
+          "p95": 221.1,
+          "min": 24,
+          "max": 234
+        },
+        "cleanest": {
+          "n": 100,
+          "mean": 123.94,
+          "median": 122.0,
+          "p95": 223.05,
+          "min": 14,
+          "max": 235
+        }
+      }
+    }
+  },
+  "failures": []
+}
