@@ -1,0 +1,11 @@
+{
+  "_note": "HEURISTIC project assumptions (masterplan section 8), NOT measured emission factors or live traffic speeds. OSM maxspeed is recorded on edges but NOT used (single controlled mapping, no mixed sources).",
+  "classes": {
+    "trunk_primary": {"multiplier": 1.40, "speed_kph": 30, "highway": ["motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link"]},
+    "secondary":     {"multiplier": 1.15, "speed_kph": 24, "highway": ["secondary", "secondary_link"]},
+    "tertiary":      {"multiplier": 0.95, "speed_kph": 20, "highway": ["tertiary", "tertiary_link"]},
+    "residential":   {"multiplier": 0.75, "speed_kph": 16, "highway": ["residential", "living_street"]}
+  },
+  "fallback": {"multiplier": 1.40, "speed_kph": 16, "flag": "road_class_fallback",
+               "_note": "Conservative: highest multiplier (never favourable) and slowest speed."}
+}
