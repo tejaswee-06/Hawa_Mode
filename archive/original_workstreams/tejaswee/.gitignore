@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+.aws-sam/
+build/
+.DS_Store
+Thumbs.db
+data/osmnx_cache/
+data/graph.json
+data/*.graphml
+assets/demo_route_result.json
