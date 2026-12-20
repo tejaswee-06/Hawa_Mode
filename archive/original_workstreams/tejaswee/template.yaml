@@ -1,0 +1,86 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Hawa Mode Tejaswee route comparison API (fastest vs lowest modelled PM2.5 exposure).
+
+Parameters:
+  GraphBucket:
+    Type: String
+    Default: hawa-mode-team-twopointers-2026
+  GraphKey:
+    Type: String
+    Default: graph/graph.json
+  SnapshotTableName:
+    Type: String
+    Default: HawaMode-EnvironmentalSnapshots
+  CorridorId:
+    Type: String
+    Default: BANDRA_GOREGAON
+  AnchorIds:
+    Type: String
+    Default: A01,A02,A03,A04,A05,A06
+  AllowedOrigin:
+    Type: String
+    Default: '*'
+    Description: Replace with the deployed Amplify origin before production use.
+
+Resources:
+  HawaModeHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins:
+          - !Ref AllowedOrigin
+        AllowHeaders:
+          - content-type
+          - authorization
+        AllowMethods:
+          - POST
+          - OPTIONS
+        MaxAge: 600
+
+  HawaModeRouteApi:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: hawa-mode-route-api
+      Runtime: python3.13
+      Handler: backend.api.lambda_handler.lambda_handler
+      CodeUri: .
+      MemorySize: 1024
+      Timeout: 30
+      Architectures:
+        - x86_64
+      Environment:
+        Variables:
+          GRAPH_S3_BUCKET: !Ref GraphBucket
+          GRAPH_S3_KEY: !Ref GraphKey
+          SNAPSHOT_TABLE: !Ref SnapshotTableName
+          CORRIDOR_ID: !Ref CorridorId
+          ANCHOR_IDS: !Ref AnchorIds
+          ALLOWED_ORIGIN: !Ref AllowedOrigin
+      Policies:
+        - AWSLambdaBasicExecutionRole
+        - Statement:
+            - Sid: ReadRoadGraph
+              Effect: Allow
+              Action:
+                - s3:GetObject
+              Resource: !Sub 'arn:${AWS::Partition}:s3:::${GraphBucket}/${GraphKey}'
+            - Sid: QueryEnvironmentalSnapshots
+              Effect: Allow
+              Action:
+                - dynamodb:Query
+              Resource: !Sub 'arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${SnapshotTableName}'
+      Events:
+        CompareRoutes:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HawaModeHttpApi
+            Path: /route/compare
+            Method: POST
+
+Outputs:
+  RouteApiUrl:
+    Description: Base URL for the route comparison HTTP API.
+    Value: !Sub 'https://${HawaModeHttpApi}.execute-api.${AWS::Region}.amazonaws.com'
+  RouteLambdaName:
+    Value: !Ref HawaModeRouteApi
