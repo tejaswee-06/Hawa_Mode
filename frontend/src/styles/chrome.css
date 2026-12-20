@@ -1,0 +1,616 @@
+/* =====================================================================================
+   Site-wide chrome: bottom dock, ambient effects layer, accessibility modes,
+   voice assistant placement. Loaded once from main.jsx for every page.
+   ===================================================================================== */
+:root {
+  --dock-h: 66px;
+  --dock-gap: clamp(10px, 2vw, 18px);
+  --dock-space: calc(var(--dock-h) + var(--dock-gap) * 2 + env(safe-area-inset-bottom, 0px));
+  --route-fastest: #c4412f;
+  --route-clean: #2f8a4e;
+}
+
+/* ---------- text size (Settings → Text size) ---------- */
+html {
+  font-size: calc(100% * var(--text-scale, 1));
+}
+
+/* Content never sits under the dock. */
+body {
+  padding-bottom: var(--dock-space);
+}
+
+/* ---------- ambient effects (behind everything) ---------- */
+.gfx {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.gfx__snow,
+.gfx__swarm {
+  position: absolute !important;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.gfx canvas {
+  pointer-events: none !important;
+}
+/* The app shell paints its gradient on the page itself so the effects layer shows between cards. */
+body:has(.app) {
+  background:
+    radial-gradient(90% 60% at 85% -10%, color-mix(in srgb, var(--sage) 22%, transparent), transparent 60%),
+    radial-gradient(60% 40% at -10% 30%, color-mix(in srgb, var(--gold) 12%, transparent), transparent 70%),
+    var(--cream);
+  background-attachment: fixed;
+}
+.app {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+/* ---------- bottom dock ---------- */
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--dock-gap) + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 120;
+  max-width: calc(100vw - 16px);
+}
+.dock__bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: var(--dock-h);
+  padding: 6px;
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--espresso) 88%, transparent);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: 0 24px 48px -22px rgba(31, 37, 27, 0.75), inset 0 0 0 1px rgba(243, 239, 228, 0.1);
+}
+.dock__item,
+.dock__mic {
+  position: relative;
+  display: inline-grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  min-width: 58px;
+  height: 54px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  color: color-mix(in srgb, var(--cream) 72%, transparent);
+  font: 600 0.68rem/1 var(--sans);
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.25s, color 0.25s, transform 0.3s var(--ease-out);
+}
+.dock__icon {
+  width: 20px;
+  height: 20px;
+}
+.dock__item:hover {
+  color: var(--cream);
+  background: rgba(243, 239, 228, 0.08);
+}
+.dock__item.is-active {
+  color: var(--espresso);
+  background: var(--cream);
+}
+.dock__item.is-active::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--terracotta);
+}
+.dock__item.is-active .dock__label {
+  transform: translateY(-2px);
+}
+.dock__label {
+  white-space: nowrap;
+  transition: transform 0.25s;
+}
+.dock__sep {
+  width: 1px;
+  height: 30px;
+  margin: 0 4px;
+  background: rgba(243, 239, 228, 0.16);
+}
+.dock__mic {
+  min-width: 54px;
+  width: 54px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--espresso);
+}
+.dock__mic:hover {
+  transform: translateY(-2px);
+}
+.dock__mic.is-live {
+  background: var(--terracotta);
+  color: var(--cream);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--terracotta) 60%, transparent);
+  animation: dockPulse 1.6s infinite;
+}
+.dock__mic.is-busy .dock__icon {
+  animation: dockSpin 1s linear infinite;
+}
+@keyframes dockPulse {
+  70% {
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
+@keyframes dockSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.dock__tip {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translate(-50%, 6px);
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--espresso);
+  color: var(--cream);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.dock__item:hover .dock__tip,
+.dock__item:focus-visible .dock__tip,
+.dock__mic:hover .dock__tip,
+.dock__mic:focus-visible .dock__tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.dock :focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+.dock__pop {
+  position: relative;
+}
+.dock__menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 14px);
+  min-width: 230px;
+  display: grid;
+  gap: 2px;
+  padding: 8px;
+  border-radius: 18px;
+  background: var(--cream);
+  box-shadow: 0 30px 60px -28px rgba(31, 37, 27, 0.7), inset 0 0 0 1px color-mix(in srgb, var(--espresso) 10%, transparent);
+}
+.dock__menu a,
+.dock__menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--espresso);
+  font: 600 0.92rem var(--sans);
+  text-align: left;
+  cursor: pointer;
+  text-decoration: none;
+}
+.dock__menu a:hover,
+.dock__menu button:hover,
+.dock__menu a.active {
+  background: color-mix(in srgb, var(--sage) 22%, transparent);
+}
+@media (max-width: 720px) {
+  :root {
+    --dock-h: 62px;
+  }
+  .dock {
+    left: 8px;
+    right: 8px;
+    transform: none;
+  }
+  .dock__bar {
+    justify-content: space-between;
+  }
+  .dock__item {
+    min-width: 0;
+    flex: 1;
+    padding: 0 4px;
+  }
+  .dock__tip {
+    display: none;
+  }
+}
+
+/* Landing-page brand bar keeps only the CTA. */
+.nav__cta--solo {
+  margin-left: auto;
+}
+
+/* ---------- app header without nav links ---------- */
+.ahead__spacer {
+  flex: 1;
+}
+
+/* ---------- voice assistant above the dock ---------- */
+.vpanel {
+  bottom: calc(var(--dock-space) + 8px) !important;
+  left: 50%;
+  right: auto !important;
+  transform-origin: bottom center;
+  translate: -50% 0;
+  max-height: calc(100svh - var(--dock-space) - 90px) !important;
+}
+.vpanel--compact {
+  width: min(320px, calc(100vw - 28px)) !important;
+}
+.vpanel__tools {
+  display: flex;
+  gap: 6px;
+}
+.vpanel__x {
+  display: grid;
+  place-items: center;
+}
+.vchip {
+  justify-self: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--olive) 16%, transparent);
+  color: var(--olive-deep);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.vchip--warn {
+  background: color-mix(in srgb, var(--terracotta) 18%, transparent);
+  color: #7a2f1d;
+}
+.vhint ul {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0;
+  padding-left: 0;
+}
+.vhint li {
+  font-style: italic;
+  color: var(--olive-deep);
+}
+.vdrive {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(14px, 3vh, 28px);
+  padding: 24px 24px var(--dock-space);
+  background: var(--night);
+  color: var(--cream);
+  text-align: center;
+}
+.vorb--big {
+  transform: scale(1.8);
+  margin: 40px 0;
+}
+.vdrive__state {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 800;
+  color: var(--gold);
+}
+.vdrive__you {
+  max-width: 34ch;
+  font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+  opacity: 0.75;
+}
+.vdrive__agent {
+  max-width: 30ch;
+  font-size: clamp(1.5rem, 3.4vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.vdrive__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+.vbig {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--espresso);
+  font: 800 1.15rem var(--sans);
+  cursor: pointer;
+}
+.vbig--end {
+  background: var(--terracotta);
+  color: var(--cream);
+}
+.vbig--ghost {
+  background: transparent;
+  color: var(--cream);
+  box-shadow: inset 0 0 0 2px rgba(243, 239, 228, 0.4);
+}
+
+/* ---------- map: accessible route styling + PM2.5 overlay legend ---------- */
+.rmap__legend i.is-fastest {
+  background: repeating-linear-gradient(90deg, var(--route-fastest) 0 8px, transparent 8px 12px) !important;
+}
+.rmap__legend i.is-clean {
+  background: var(--route-clean) !important;
+}
+.pmscale {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+.pmscale__bar {
+  width: 140px;
+  height: 10px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #4c8c4a, #c5a66a, #b96f58, #7a2f1d);
+}
+.map-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.advisory {
+  display: grid;
+  gap: 10px;
+}
+.advisory__text {
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+.table-sr {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.table-sr th,
+.table-sr td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid color-mix(in srgb, var(--espresso) 12%, transparent);
+}
+
+/* ---------- settings page ---------- */
+.settings-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+.setting {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--espresso) 10%, transparent);
+}
+.setting:last-child {
+  border-bottom: 0;
+}
+.setting__text strong {
+  display: block;
+}
+.setting__text span {
+  font-size: 0.88rem;
+  color: color-mix(in srgb, var(--espresso) 70%, transparent);
+}
+.switch {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 30px;
+  border: 0;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--espresso) 22%, transparent);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+}
+.switch[aria-checked='true'] {
+  background: var(--olive-deep);
+}
+.switch[aria-checked='true']::after {
+  transform: translateX(22px);
+}
+.seg {
+  display: inline-flex;
+  flex: none;
+  padding: 3px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--espresso) 10%, transparent);
+}
+.seg button {
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  font: 700 0.85rem var(--sans);
+  color: var(--espresso);
+  cursor: pointer;
+}
+.seg button[aria-pressed='true'] {
+  background: var(--olive-deep);
+  color: var(--cream);
+}
+.kbd {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--espresso) 25%, transparent);
+  font: 700 0.8rem var(--mono);
+}
+
+/* ---------- accessibility modes ---------- */
+html[data-links='underline'] a {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+html[data-motion='reduce'] *,
+html[data-motion='reduce'] *::before,
+html[data-motion='reduce'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+html[data-contrast='high'] {
+  --cream: #ffffff;
+  --beige: #ffffff;
+  --espresso: #000000;
+  --olive-deep: #0f2a0a;
+  --olive: #1c3a12;
+  --sage: #33402a;
+  --gold: #7a4d00;
+  --terracotta: #8f2410;
+  --route-fastest: #a3170a;
+  --route-clean: #0b6a2a;
+}
+html[data-contrast='high'] .card,
+html[data-contrast='high'] .vpanel,
+html[data-contrast='high'] .dock__menu {
+  box-shadow: none !important;
+  border: 2px solid #000 !important;
+}
+html[data-contrast='high'] .dock__bar {
+  background: #000;
+}
+html[data-contrast='high'] .dock__item {
+  color: #fff;
+}
+html[data-contrast='high'] .dock__item.is-active {
+  background: #fff;
+  color: #000;
+}
+html[data-contrast='high'] .dock__mic {
+  background: #ffd23f;
+  color: #000;
+}
+html[data-contrast='high'] :focus-visible {
+  outline: 3px solid #000 !important;
+  box-shadow: 0 0 0 6px #ffd23f !important;
+}
+html[data-contrast='high'] .muted,
+html[data-contrast='high'] .small {
+  color: #1a1a1a !important;
+}
+
+/* route card swatches mirror the map line styles (dashed = fastest, solid = lowest exposure) */
+.rcard__swatch--fastest {
+  background: repeating-linear-gradient(90deg, var(--route-fastest) 0 6px, transparent 6px 9px) !important;
+}
+.rcard__swatch--cleanest {
+  background: var(--route-clean) !important;
+}
+.details--inline {
+  margin-top: 12px;
+}
+.details--inline summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.rcard__swatch--fastest,
+.rcard__swatch--cleanest {
+  width: 24px !important;
+  height: 6px !important;
+  border-radius: 3px !important;
+}
+.hist svg {
+  width: 100%;
+  height: auto;
+  color: var(--espresso);
+}
+.mlcard {
+  display: grid;
+  gap: 14px;
+}
+
+/* ---------- WCAG AA contrast fixes (axe-core scan) ----------
+   Prefixed with .app so they win over the lazily loaded app.css. */
+.app .muted,
+.app .planner__hint,
+.app .stat__sub,
+.app figcaption,
+.app [role='tab'] span {
+  color: color-mix(in srgb, var(--espresso) 80%, transparent);
+}
+.app .abtn--quiet,
+.app .stat__label {
+  color: var(--olive-deep);
+}
+.app .journey-strip small,
+.app .journey-strip em {
+  color: color-mix(in srgb, var(--cream) 85%, transparent);
+}
+.app .steps4__n {
+  color: #7d6127;
+}
+.footer__small {
+  color: #c2bdae !important;
+  opacity: 1 !important;
+}
+.app .env__pm-k {
+  color: #d3d9c3;
+}
+.app .rcard__foot {
+  color: color-mix(in srgb, var(--espresso) 80%, transparent);
+}
+.app .journey-strip .chip--terracotta {
+  color: #f3b7a3;
+}
+/* chips keep their hue but use darker text so 11px uppercase labels reach 4.5:1 */
+.app .chip--terracotta {
+  color: #8a3f2a;
+}
+.app .chip--gold {
+  color: #75591f;
+}
+.app .chip--olive {
+  color: #3d4d30;
+}
+.app .chip--sage {
+  color: #46503a;
+}
+.hist svg {
+  max-height: 220px;
+}
