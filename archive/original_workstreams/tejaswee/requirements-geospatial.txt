@@ -1,0 +1,6 @@
+osmnx>=2.0,<3
+networkx>=3.4,<4
+boto3>=1.34,<2
+matplotlib>=3.8,<4
+jupyterlab>=4,<5
+ipykernel>=6,<7
