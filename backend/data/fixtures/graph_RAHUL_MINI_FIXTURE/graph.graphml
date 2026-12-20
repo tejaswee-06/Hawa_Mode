@@ -1,0 +1,345 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><key id="d24" for="edge" attr.name="data_quality_flag" attr.type="string"/>
+<key id="d23" for="edge" attr.name="exposure_cost" attr.type="string"/>
+<key id="d22" for="edge" attr.name="pm25_edge_ug_m3" attr.type="string"/>
+<key id="d21" for="edge" attr.name="pm25_base_ug_m3" attr.type="string"/>
+<key id="d20" for="edge" attr.name="road_multiplier" attr.type="string"/>
+<key id="d19" for="edge" attr.name="travel_time_s" attr.type="string"/>
+<key id="d18" for="edge" attr.name="speed_kph" attr.type="string"/>
+<key id="d17" for="edge" attr.name="length_m" attr.type="string"/>
+<key id="d16" for="edge" attr.name="road_class" attr.type="string"/>
+<key id="d15" for="edge" attr.name="maxspeed" attr.type="string"/>
+<key id="d14" for="edge" attr.name="access" attr.type="string"/>
+<key id="d13" for="edge" attr.name="name" attr.type="string"/>
+<key id="d12" for="edge" attr.name="geometry" attr.type="string"/>
+<key id="d11" for="edge" attr.name="edge_id" attr.type="string"/>
+<key id="d10" for="edge" attr.name="length" attr.type="string"/>
+<key id="d9" for="edge" attr.name="reversed" attr.type="string"/>
+<key id="d8" for="edge" attr.name="oneway" attr.type="string"/>
+<key id="d7" for="edge" attr.name="highway" attr.type="string"/>
+<key id="d6" for="edge" attr.name="osmid" attr.type="string"/>
+<key id="d5" for="node" attr.name="x" attr.type="string"/>
+<key id="d4" for="node" attr.name="y" attr.type="string"/>
+<key id="d3" for="graph" attr.name="simplified" attr.type="string"/>
+<key id="d2" for="graph" attr.name="crs" attr.type="string"/>
+<key id="d1" for="graph" attr.name="created_with" attr.type="string"/>
+<key id="d0" for="graph" attr.name="created_date" attr.type="string"/>
+<graph edgedefault="directed"><data key="d0">2026-12-19 21:11:55</data>
+<data key="d1">OSMnx 2.2.0</data>
+<data key="d2">epsg:4326</data>
+<data key="d3">True</data>
+<node id="2">
+  <data key="d4">19.059</data>
+  <data key="d5">72.833</data>
+</node>
+<node id="4">
+  <data key="d4">19.063</data>
+  <data key="d5">72.829</data>
+</node>
+<node id="5">
+  <data key="d4">19.063</data>
+  <data key="d5">72.833</data>
+</node>
+<node id="6">
+  <data key="d4">19.063</data>
+  <data key="d5">72.837</data>
+</node>
+<node id="8">
+  <data key="d4">19.067</data>
+  <data key="d5">72.833</data>
+</node>
+<edge source="2" target="5" id="0">
+  <data key="d6">105</data>
+  <data key="d7">service</data>
+  <data key="d8">False</data>
+  <data key="d9">False</data>
+  <data key="d10">444.7803348966672</data>
+  <data key="d11">2-5-0</data>
+  <data key="d12">LINESTRING (72.833 19.059, 72.833 19.063)</data>
+  <data key="d13"></data>
+  <data key="d14"></data>
+  <data key="d15"></data>
+  <data key="d16">fallback</data>
+  <data key="d17">444.7803348966672</data>
+  <data key="d18">16.0</data>
+  <data key="d19">100.07557535175012</data>
+  <data key="d20">1.4</data>
+  <data key="d21">nan</data>
+  <data key="d22">nan</data>
+  <data key="d23">nan</data>
+  <data key="d24">geometry_synthesized,pm25_unassigned,road_class_fallback</data>
+</edge>
+<edge source="2" target="6" id="0">
+  <data key="d6">[106, 101]</data>
+  <data key="d7">primary;tertiary</data>
+  <data key="d13">Test Primary Rd;East Link</data>
+  <data key="d8">False</data>
+  <data key="d9">False</data>
+  <data key="d10">865.1790671821994</data>
+  <data key="d12">LINESTRING (72.833 19.059, 72.837 19.059, 72.837 19.063)</data>
+  <data key="d11">2-6-0</data>
+  <data key="d14"></data>
+  <data key="d15"></data>
+  <data key="d16">trunk_primary</data>
+  <data key="d17">865.1790671821994</data>
+  <data key="d18">30.0</data>
+  <data key="d19">103.82148806186393</data>
+  <data key="d20">1.4</data>
+  <data key="d21">nan</data>
+  <data key="d22">nan</data>
+  <data key="d23">nan</data>
+  <data key="d24">mixed_highway_tags,pm25_unassigned</data>
+</edge>
+<edge source="2" target="4" id="0">
+  <data key="d6">[104, 101]</data>
+  <data key="d7">primary;tertiary</data>
+  <data key="d13">Test Primary Rd;West Link</data>
+  <data key="d8">False</data>
+  <data key="d9">[False, True]</data>
+  <data key="d10">865.1790671835365</data>
+  <data key="d12">LINESTRING (72.833 19.059, 72.829 19.059, 72.829 19.063)</data>
+  <data key="d11">2-4-0</data>
+  <data key="d14"></data>
+  <data key="d15"></data>
+  <data key="d16">trunk_primary</data>
+  <data key="d17">865.1790671835365</data>
+  <data key="d18">30.0</data>
+  <data key="d19">103.82148806202437</data>
+  <data key="d20">1.4</data>
+  <data key="d21">nan</data>
+  <data key="d22">nan</data>
+  <data key="d23">nan</data>
+  <data key="d24">mixed_highway_tags,pm25_unassigned</data>
+</edge>
+<edge source="4" target="5" id="0">
+  <data key="d6">102</data>
+  <data key="d7">secondary</data>
+  <data key="d15">40</data>
+  <data key="d13">Test OneWay Rd</data>
+  <data key="d8">True</data>
+  <data key="d9">False</data>
+  <data key="d10">420.3885916469318</data>
+  <data key="d11">4-5-0</data>
+  <data key="d12">LINESTRING (72.829 19.063, 72.833 19.063)</data>
+  <data key="d14"></data>
+  <data key="d16">secondary</data>
+  <data key="d17">420.3885916469318</data>
+  <data key="d18">24.0</data>
+  <data key="d19">63.058288747039775</data>
+  <data key="d20">1.15</data>
+  <data key="d21">nan</data>
+  <data key="d22">nan</data>
+  <data key="d23">nan</data>
+  <data key="d24">geometry_synthesized,pm25_unassigned</data>
+</edge>
+<edge source="4" target="8" id="0">
+  <data key="d6">[104, 103]</data>
+  <data key="d7">tertiary;residential</data>
+  <data key="d13">Test Lane;West Link</data>
+  <data key="d8">False</data>
+  <data key="d9">False</data>
+  <data key="d10">865.1587838550921</data>
+  <data key="d12">LINESTRING (72.829 19.063, 72.829 19.067, 72.833 19.067)</data>
+  <data key="d11">4-8-0</data>
+  <data key="d14"></data>
+  <data key="d15"></data>
+  <data key="d16">tertiary</data>
+  <data key="d17">865.1587838550921</data>
+  <data key="d18">20.0</data>
+  <data key="d19">155.72858109391657</data>
+  <data key="d20">0.95</data>
+  <data key="d21">nan</data>
+  <data key="d22">nan</data>
+  <data key="d23">nan</data>
+  <data key="d24">mixed_highway_tags,pm25_unassigned</data>
+</edge>
+<edge source="4" target="2" id="0">
+  <data key="d6">[104, 101]</data>
+  <data key="d7">primary;tertiary</data>
+  <data key="d13">Test Primary Rd;West Link</data>
+  <data key="d8">False</data>
+  <data key="d9">[False, True]</data>
+  <data key="d10">865.1790671835365</data>
+  <data key="d12">LINESTRING (72.829 19.063, 72.829 19.059, 72.833 19.059)</data>
+  <data key="d11">4-2-0</data>
+  <data key="d14"></data>
+  <data key="d15"></data>
+  <data key="d16">trunk_primary</data>
+  <data key="d17">865.1790671835365</data>
+  <data key="d18">30.0</data>
+  <data key="d19">103.82148806202437</data>
+  <data key="d20">1.4</data>
+  <data key="d21">nan</data>
+  <data key="d22">nan</data>
+  <data key="d23">nan</data>
+  <data key="d24">mixed_highway_tags,pm25_unassigned</data>
+</edge>
+<edge source="5" target="6" id="0">
+  <data key="d6">102</data>
+  <data key="d7">secondary</data>
+  <data key="d15">40</data>
+  <data key="d13">Test OneWay Rd</data>
+  <data key="d8">True</data>
+  <data key="d9">False</data>
+  <data key="d10">420.38859164559466</data>
+  <data key="d11">5-6-0</data>
+  <data key="d12">LINESTRING (72.833 19.063, 72.837 19.063)</data>
+  <data key="d14"></data>
+  <data key="d16">secondary</data>
+  <data key="d17">420.38859164559466</data>
+  <data key="d18">24.0</data>
+  <data key="d19">63.0582887468392</data>
+  <data key="d20">1.15</data>
+  <data key="d21">nan</data>
+  <data key="d22">nan</data>
+  <data key="d23">nan</data>
+  <data key="d24">geometry_synthesized,pm25_unassigned</data>
+</edge>
+<edge source="5" target="8" id="0">
+  <data key="d6">105</data>
+  <data key="d7">service</data>
+  <data key="d8">False</data>
+  <data key="d9">False</data>
+  <data key="d10">444.7803348970209</data>
+  <data key="d11">5-8-0</data>
+  <data key="d12">LINESTRING (72.833 19.063, 72.833 19.067)</data>
+  <data key="d13"></data>
+  <data key="d14"></data>
+  <data key="d15"></data>
+  <data key="d16">fallback</data>
+  <data key="d17">444.7803348970209</data>
+  <data key="d18">16.0</data>
+  <data key="d19">100.0755753518297</data>
+  <data key="d20">1.4</data>
+  <data key="d21">nan</data>
+  <data key="d22">nan</data>
+  <data key="d23">nan</data>
+  <data key="d24">geometry_synthesized,pm25_unassigned,road_class_fallback</data>
+</edge>
+<edge source="5" target="2" id="0">
+  <data key="d6">105</data>
+  <data key="d7">service</data>
+  <data key="d8">False</data>
+  <data key="d9">True</data>
+  <data key="d10">444.7803348966672</data>
+  <data key="d11">5-2-0</data>
+  <data key="d12">LINESTRING (72.833 19.063, 72.833 19.059)</data>
+  <data key="d13"></data>
+  <data key="d14"></data>
+  <data key="d15"></data>
+  <data key="d16">fallback</data>
+  <data key="d17">444.7803348966672</data>
+  <data key="d18">16.0</data>
+  <data key="d19">100.07557535175012</data>
+  <data key="d20">1.4</data>
+  <data key="d21">nan</data>
+  <data key="d22">nan</data>
+  <data key="d23">nan</data>
+  <data key="d24">geometry_synthesized,pm25_unassigned,road_class_fallback</data>
+</edge>
+<edge source="6" target="8" id="0">
+  <data key="d6">[106, 103]</data>
+  <data key="d7">tertiary;residential</data>
+  <data key="d13">Test Lane;East Link</data>
+  <data key="d8">False</data>
+  <data key="d9">[False, True]</data>
+  <data key="d10">865.158783853755</data>
+  <data key="d12">LINESTRING (72.837 19.063, 72.837 19.067, 72.833 19.067)</data>
+  <data key="d11">6-8-0</data>
+  <data key="d14"></data>
+  <data key="d15"></data>
+  <data key="d16">tertiary</data>
+  <data key="d17">865.158783853755</data>
+  <data key="d18">20.0</data>
+  <data key="d19">155.7285810936759</data>
+  <data key="d20">0.95</data>
+  <data key="d21">nan</data>
+  <data key="d22">nan</data>
+  <data key="d23">nan</data>
+  <data key="d24">mixed_highway_tags,pm25_unassigned</data>
+</edge>
+<edge source="6" target="2" id="0">
+  <data key="d6">[106, 101]</data>
+  <data key="d7">primary;tertiary</data>
+  <data key="d13">Test Primary Rd;East Link</data>
+  <data key="d8">False</data>
+  <data key="d9">True</data>
+  <data key="d10">865.1790671821994</data>
+  <data key="d12">LINESTRING (72.837 19.063, 72.837 19.059, 72.833 19.059)</data>
+  <data key="d11">6-2-0</data>
+  <data key="d14"></data>
+  <data key="d15"></data>
+  <data key="d16">trunk_primary</data>
+  <data key="d17">865.1790671821994</data>
+  <data key="d18">30.0</data>
+  <data key="d19">103.82148806186393</data>
+  <data key="d20">1.4</data>
+  <data key="d21">nan</data>
+  <data key="d22">nan</data>
+  <data key="d23">nan</data>
+  <data key="d24">mixed_highway_tags,pm25_unassigned</data>
+</edge>
+<edge source="8" target="5" id="0">
+  <data key="d6">105</data>
+  <data key="d7">service</data>
+  <data key="d8">False</data>
+  <data key="d9">True</data>
+  <data key="d10">444.7803348970209</data>
+  <data key="d11">8-5-0</data>
+  <data key="d12">LINESTRING (72.833 19.067, 72.833 19.063)</data>
+  <data key="d13"></data>
+  <data key="d14"></data>
+  <data key="d15"></data>
+  <data key="d16">fallback</data>
+  <data key="d17">444.7803348970209</data>
+  <data key="d18">16.0</data>
+  <data key="d19">100.0755753518297</data>
+  <data key="d20">1.4</data>
+  <data key="d21">nan</data>
+  <data key="d22">nan</data>
+  <data key="d23">nan</data>
+  <data key="d24">geometry_synthesized,pm25_unassigned,road_class_fallback</data>
+</edge>
+<edge source="8" target="6" id="0">
+  <data key="d6">[106, 103]</data>
+  <data key="d7">tertiary;residential</data>
+  <data key="d13">Test Lane;East Link</data>
+  <data key="d8">False</data>
+  <data key="d9">[False, True]</data>
+  <data key="d10">865.158783853755</data>
+  <data key="d12">LINESTRING (72.833 19.067, 72.837 19.067, 72.837 19.063)</data>
+  <data key="d11">8-6-0</data>
+  <data key="d14"></data>
+  <data key="d15"></data>
+  <data key="d16">tertiary</data>
+  <data key="d17">865.158783853755</data>
+  <data key="d18">20.0</data>
+  <data key="d19">155.7285810936759</data>
+  <data key="d20">0.95</data>
+  <data key="d21">nan</data>
+  <data key="d22">nan</data>
+  <data key="d23">nan</data>
+  <data key="d24">mixed_highway_tags,pm25_unassigned</data>
+</edge>
+<edge source="8" target="4" id="0">
+  <data key="d6">[104, 103]</data>
+  <data key="d7">tertiary;residential</data>
+  <data key="d13">Test Lane;West Link</data>
+  <data key="d8">False</data>
+  <data key="d9">True</data>
+  <data key="d10">865.1587838550921</data>
+  <data key="d12">LINESTRING (72.833 19.067, 72.829 19.067, 72.829 19.063)</data>
+  <data key="d11">8-4-0</data>
+  <data key="d14"></data>
+  <data key="d15"></data>
+  <data key="d16">tertiary</data>
+  <data key="d17">865.1587838550921</data>
+  <data key="d18">20.0</data>
+  <data key="d19">155.72858109391657</data>
+  <data key="d20">0.95</data>
+  <data key="d21">nan</data>
+  <data key="d22">nan</data>
+  <data key="d23">nan</data>
+  <data key="d24">mixed_highway_tags,pm25_unassigned</data>
+</edge>
+</graph></graphml>
