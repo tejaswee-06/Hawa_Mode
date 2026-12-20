@@ -1,0 +1,3 @@
+# Runtime dependencies for Tejaswee's routing API and local execution.
+networkx>=3.4,<4
+boto3>=1.34,<2
