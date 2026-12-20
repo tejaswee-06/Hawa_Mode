@@ -1,0 +1,17 @@
+# secrets
+.env
+backend/.env
+# python
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# node
+frontend/node_modules/
+# local data written at runtime
+backend/data/*.sqlite3
+backend/data/fixture_store/
+backend/data/feedback/
+backend/data/voice_agent_state.json
+backend/data/cpcb/processed/*.csv
+backend/build/
