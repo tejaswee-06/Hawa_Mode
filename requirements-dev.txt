@@ -1,0 +1,6 @@
+# Test-only dependencies (installed by TEST_HAWA_MODE.bat). Pinned.
+-r requirements.txt
+pytest==9.2.0
+httpx==0.29.0
+moto[s3,dynamodb,cloudwatch]==5.2.7
+cfn-lint==1.64.0
