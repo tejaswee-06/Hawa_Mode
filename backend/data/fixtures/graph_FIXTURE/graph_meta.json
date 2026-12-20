@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0",
+  "graph_version": "f93e3c284147",
+  "extracted_at": "2026-12-19T22:11:34Z",
+  "osm_query_date": "2026-12-19",
+  "source": "osm-xml FIXTURE (synthetic_corridor_FIXTURE.osm)",
+  "network_type": "drive",
+  "directed": true,
+  "osmnx_version": "2.2.0",
+  "bounding_polygon_wkt": "POLYGON ((72.81531922593905 19.169364819714843, 72.81588997412524 19.172253026511115, 72.81674106777376 19.175071382697173, 72.81786431038752 19.17779274596228, 72.81924888452613 19.18039090809054, 72.82088145598374 19.182840847360367, 72.82274630220478 19.185118969517315, 72.82482546370068 19.187203334999662, 72.82709891700966 19.189073870228384, 72.82954476753358 19.19071256092669, 72.83213946039483 19.19210362560736, 72.83485800728278 19.193233667557077, 72.83767422710476 19.194091803854132, 72.84056099812439 19.19466977017687, 72.84349051915869 19.19496200039366, 72.84643457731867 19.194965680167762, 72.84936481971485 19.194680774060945, 72.85225302651111 19.194110025874757, 72.85507138269718 19.193258932226236, 72.85779274596227 19.192135689612474, 72.86039090809054 19.190751115473866, 72.86284084736037 19.189118544016253, 72.86511896951731 19.187253697795228, 72.86720333499966 19.185174536299325, 72.86907387022838 19.182901082990334, 72.87071256092669 19.18045523246642, 72.87210362560735 19.177860539605167, 72.87323366755707 19.17514199271723, 72.87409180385413 19.172325772895245, 72.87466977017687 19.16943900187561, 72.87496200039367 19.166509480841302, 72.87496568016776 19.16356542268133, 72.87468077406095 19.160635180285155, 72.85918077406095 19.055235180285155, 72.85861002587475 19.052346973488884, 72.85775893222623 19.049528617302826, 72.85663568961247 19.04680725403772, 72.85525111547386 19.044209091909458, 72.85361854401626 19.04175915263963, 72.85175369779522 19.039481030482683, 72.84967453629932 19.037396665000337, 72.84740108299033 19.035526129771615, 72.84495523246642 19.033887439073307, 72.84236053960517 19.03249637439264, 72.83964199271722 19.03136633244292, 72.83682577289524 19.030508196145867, 72.8339390018756 19.02993022982313, 72.8310094808413 19.02963799960634, 72.82806542268132 19.029634319832237, 72.82513518028514 19.029919225939054, 72.82224697348889 19.030489974125242, 72.81942861730282 19.031341067773763, 72.81670725403772 19.032464310387525, 72.81410909190946 19.033848884526133, 72.81165915263962 19.035481455983746, 72.80938103048268 19.03734630220477, 72.80729666500034 19.039425463700674, 72.80542612977162 19.041698917009665, 72.8037874390733 19.044144767533577, 72.80239637439264 19.046739460394832, 72.80126633244292 19.04945800728277, 72.80040819614587 19.052274227104753, 72.79983022982313 19.05516099812439, 72.79953799960633 19.058090519158696, 72.79953431983223 19.06103457731867, 72.79981922593905 19.063964819714844, 72.81531922593905 19.169364819714843))",
+  "n_nodes": 236,
+  "n_edges": 820,
+  "edge_fields": [
+    "edge_id",
+    "u",
+    "v",
+    "key",
+    "geometry",
+    "highway",
+    "name",
+    "oneway",
+    "access",
+    "maxspeed",
+    "length_m",
+    "speed_kph",
+    "travel_time_s",
+    "road_multiplier",
+    "pm25_base_ug_m3",
+    "pm25_edge_ug_m3",
+    "data_quality_flag"
+  ],
+  "assumptions": "road multipliers and speeds are heuristic assumptions (data/config/road_model.json); travel time is modelled free-flow, not live traffic",
+  "attribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0 https://www.openstreetmap.org/copyright",
+  "routing_bounds": {
+    "v_max_kph": 30.0,
+    "c_min_ug_m3": null,
+    "pm25_fully_covered": false,
+    "safe_c_min_ug_m3": 0.0,
+    "heuristic_note": "Use safe_c_min_ug_m3 for the clean heuristic; 0.0 => zero heuristic (Dijkstra-equivalent)."
+  },
+  "validation": {
+    "passed": true,
+    "origin_node": 1101,
+    "destination_node": 3805,
+    "snap_distance_m": {
+      "origin": 175.8076686931589,
+      "destination": 180.3893000152295
+    },
+    "checks": [
+      {
+        "check": "is_directed_multigraph",
+        "passed": true,
+        "detail": "",
+        "critical": true
+      },
+      {
+        "check": "has_nodes_and_edges",
+        "passed": true,
+        "detail": "236 nodes / 820 edges",
+        "critical": true
+      },
+      {
+        "check": "edge_schema_complete",
+        "passed": true,
+        "detail": "{}",
+        "critical": true
+      },
+      {
+        "check": "no_missing_geometry",
+        "passed": true,
+        "detail": "0 edges lack geometry (808 synthesized from node coords)",
+        "critical": true
+      },
+      {
+        "check": "positive_edge_length",
+        "passed": true,
+        "detail": "0 bad",
+        "critical": true
+      },
+      {
+        "check": "positive_travel_time",
+        "passed": true,
+        "detail": "0 bad",
+        "critical": true
+      },
+      {
+        "check": "strongly_connected",
+        "passed": true,
+        "detail": "1 SCCs",
+        "critical": true
+      },
+      {
+        "check": "one_way_info",
+        "passed": true,
+        "detail": "58 one-way edges; 0 have a two-way reverse counterpart (informational)",
+        "critical": false
+      },
+      {
+        "check": "directed_asymmetry_present",
+        "passed": true,
+        "detail": "58 edges without reverse (one-way restrictions preserved)",
+        "critical": false
+      },
+      {
+        "check": "parallel_edges_info",
+        "passed": true,
+        "detail": "2 node pairs with parallel edges (kept, distinguished by key)",
+        "critical": false
+      },
+      {
+        "check": "origin_snap",
+        "passed": true,
+        "detail": "node 1101 at 176 m",
+        "critical": true
+      },
+      {
+        "check": "destination_snap",
+        "passed": true,
+        "detail": "node 3805 at 180 m",
+        "critical": true
+      },
+      {
+        "check": "origin_to_destination_reachable",
+        "passed": true,
+        "detail": "",
+        "critical": true
+      },
+      {
+        "check": "destination_to_origin_reachable",
+        "passed": true,
+        "detail": "",
+        "critical": true
+      }
+    ]
+  },
+  "is_fixture": true,
+  "fixture_warning": "FIXTURE graph built from a synthetic OSM XML file. NOT the real Mumbai road network."
+}
