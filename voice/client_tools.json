@@ -1,0 +1,270 @@
+{
+  "note": "Generated from frontend/src/lib/voiceToolSpecs.js. scripts/setup_voice_agent.py creates/updates these as ElevenLabs client tools and attaches them to your agent. Do not edit by hand: run `npm run voice:tools`.",
+  "tools": [
+    {
+      "type": "client",
+      "name": "get_app_context",
+      "description": "Read the real current page, planner journey, server status, data mode, selected route, settings and the latest route result. Call before describing anything on screen.",
+      "expects_response": true,
+      "response_timeout_secs": 20
+    },
+    {
+      "type": "client",
+      "name": "navigate_to_page",
+      "description": "Open a page of the website and wait until it is shown.",
+      "expects_response": true,
+      "response_timeout_secs": 20,
+      "parameters": {
+        "type": "object",
+        "description": "Arguments for navigate_to_page",
+        "properties": {
+          "page": {
+            "type": "string",
+            "description": "Page to open.",
+            "enum": [
+              "home",
+              "planner",
+              "routes",
+              "departure",
+              "insights",
+              "about",
+              "contact",
+              "help",
+              "settings"
+            ]
+          }
+        },
+        "required": [
+          "page"
+        ]
+      }
+    },
+    {
+      "type": "client",
+      "name": "plan_route",
+      "description": "Plan a journey end to end: set origin, destination and departure, run the real route comparison, open the route map and return the computed facts. Use whenever the user names places.",
+      "expects_response": true,
+      "response_timeout_secs": 60,
+      "parameters": {
+        "type": "object",
+        "description": "Arguments for plan_route",
+        "properties": {
+          "origin": {
+            "type": "string",
+            "description": "Start place, e.g. \"Bandra West\", or \"lat, lon\"."
+          },
+          "destination": {
+            "type": "string",
+            "description": "End place, e.g. \"Goregaon West\", or \"lat, lon\"."
+          },
+          "departure_time": {
+            "type": "string",
+            "description": "Optional: \"now\", \"in 2 hours\", \"5 pm\", \"17:30\", \"tomorrow 9am\" or ISO time (IST)."
+          },
+          "leave_in_hours": {
+            "type": "number",
+            "description": "Optional: hours from now (0-48). Use instead of departure_time for \"leave in N hours\"."
+          }
+        },
+        "required": [
+          "origin",
+          "destination"
+        ]
+      }
+    },
+    {
+      "type": "client",
+      "name": "compare_routes",
+      "description": "Compare the fastest and lowest-exposure routes for the journey currently in the planner (default Bandra West to Goregaon West), show the map and return the facts. Reuses an identical recent result.",
+      "expects_response": true,
+      "response_timeout_secs": 60
+    },
+    {
+      "type": "client",
+      "name": "select_route",
+      "description": "Highlight one route on the map and return its metrics. Runs the comparison first if none exists.",
+      "expects_response": true,
+      "response_timeout_secs": 60,
+      "parameters": {
+        "type": "object",
+        "description": "Arguments for select_route",
+        "properties": {
+          "route": {
+            "type": "string",
+            "description": "Which route.",
+            "enum": [
+              "fastest",
+              "lowest_exposure"
+            ]
+          }
+        },
+        "required": [
+          "route"
+        ]
+      }
+    },
+    {
+      "type": "client",
+      "name": "evaluate_departure",
+      "description": "Open the departure planner and return the next six departure windows with the lowest modelled exposure window, compared with leaving now. Optionally first change the departure time.",
+      "expects_response": true,
+      "response_timeout_secs": 60,
+      "parameters": {
+        "type": "object",
+        "description": "Arguments for evaluate_departure",
+        "properties": {
+          "departure_time": {
+            "type": "string",
+            "description": "Optional new departure, e.g. \"6 pm\"."
+          },
+          "leave_in_hours": {
+            "type": "number",
+            "description": "Optional hours from now."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "type": "client",
+      "name": "set_departure_time",
+      "description": "Change the planned departure time and recalculate the routes and departure windows.",
+      "expects_response": true,
+      "response_timeout_secs": 60,
+      "parameters": {
+        "type": "object",
+        "description": "Arguments for set_departure_time",
+        "properties": {
+          "departure_time": {
+            "type": "string",
+            "description": "e.g. \"now\", \"in 1 hour\", \"18:30\", \"tomorrow 8am\"."
+          },
+          "leave_in_hours": {
+            "type": "number",
+            "description": "Optional hours from now."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "type": "client",
+      "name": "swap_direction",
+      "description": "Reverse the journey (swap origin and destination) and recalculate.",
+      "expects_response": true,
+      "response_timeout_secs": 60
+    },
+    {
+      "type": "client",
+      "name": "get_route_insights",
+      "description": "Show PM2.5 along the routes on the map and return pollution levels per route, road-type mix, data coverage, warnings and the grounded explanation.",
+      "expects_response": true,
+      "response_timeout_secs": 60,
+      "parameters": {
+        "type": "object",
+        "description": "Arguments for get_route_insights",
+        "properties": {
+          "show_on_map": {
+            "type": "boolean",
+            "description": "Colour the selected route by modelled PM2.5 (default true)."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "type": "client",
+      "name": "explain_result",
+      "description": "Return the grounded two-sentence explanation of the current result and the facts behind it.",
+      "expects_response": true,
+      "response_timeout_secs": 60
+    },
+    {
+      "type": "client",
+      "name": "get_forecast_status",
+      "description": "Return the air-quality data status: latest retrieval, forecast horizon, model resolution, stale/missing records, and whether the CPCB machine-learning model is used and why.",
+      "expects_response": true,
+      "response_timeout_secs": 20
+    },
+    {
+      "type": "client",
+      "name": "get_benchmark",
+      "description": "Return the 100 origin-destination benchmark summary and optionally open it on the insights page.",
+      "expects_response": true,
+      "response_timeout_secs": 20,
+      "parameters": {
+        "type": "object",
+        "description": "Arguments for get_benchmark",
+        "properties": {
+          "show": {
+            "type": "boolean",
+            "description": "Open the insights page at the benchmark (default true)."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "type": "client",
+      "name": "get_accessibility_settings",
+      "description": "Return the current accessibility and display settings.",
+      "expects_response": true,
+      "response_timeout_secs": 20
+    },
+    {
+      "type": "client",
+      "name": "update_accessibility_settings",
+      "description": "Change one accessibility or display setting.",
+      "expects_response": true,
+      "response_timeout_secs": 20,
+      "parameters": {
+        "type": "object",
+        "description": "Arguments for update_accessibility_settings",
+        "properties": {
+          "setting": {
+            "type": "string",
+            "description": "Setting to change.",
+            "enum": [
+              "high_contrast",
+              "reduce_motion",
+              "text_size",
+              "visual_effects",
+              "hands_free_view",
+              "language",
+              "underline_links"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "description": "on | off | normal | large | largest | english | hinglish | system"
+          }
+        },
+        "required": [
+          "setting",
+          "value"
+        ]
+      }
+    },
+    {
+      "type": "client",
+      "name": "save_journey",
+      "description": "Save the current planner journey in this browser.",
+      "expects_response": true,
+      "response_timeout_secs": 20
+    },
+    {
+      "type": "client",
+      "name": "start_onboarding_tour",
+      "description": "Open the first-time walkthrough on screen.",
+      "expects_response": true,
+      "response_timeout_secs": 20
+    },
+    {
+      "type": "client",
+      "name": "go_back",
+      "description": "Go back to the previous page.",
+      "expects_response": true,
+      "response_timeout_secs": 20
+    }
+  ]
+}
