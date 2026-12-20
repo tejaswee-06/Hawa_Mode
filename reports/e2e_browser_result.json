@@ -1,0 +1,146 @@
+{
+  "console_errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "steps": [
+    {
+      "step": "landing loads",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "landing has dock mic",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "planner renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "global effects layer present",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "step": "no top nav links in app header",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "voice tools exposed (debug)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "17 voice tools",
+      "ok": true,
+      "detail": "['get_app_context', 'navigate_to_page', 'plan_route', 'compare_routes', 'select_route', 'evaluate_departure', 'set_departure_time', 'swap_direction', 'get_route_insights', 'explain_result', 'get_forecast_status', 'get_benchmark', 'get_accessibility_settings', 'update_accessibility_settings', 'save_j"
+    },
+    {
+      "step": "plan_route ok",
+      "ok": true,
+      "detail": "None"
+    },
+    {
+      "step": "plan_route navigated to routes",
+      "ok": true,
+      "detail": "http://127.0.0.1:8000/app/routes"
+    },
+    {
+      "step": "plan_route returned backend numbers",
+      "ok": true,
+      "detail": "{'duration_min': 29.1, 'distance_km': 13.3, 'exposure_index_ug_h_m3': 24.9, 'mean_pm25_ug_m3': 51.3, 'segment_pm25_min_max_ug_m3': [22.5, 67.6], 'data_coverage_percent': 100, 'exposure_status': 'complete'}"
+    },
+    {
+      "step": "map polylines rendered",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "step": "advisory card shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "select_route fastest",
+      "ok": true,
+      "detail": "{'ok': True, 'selected': 'fastest', 'now_showing': 'routes map with this route highlighted', 'route': {'duration_min': 29.1, 'distance_km': 13.3, 'exposure_index_ug_h_m3': 24.9, 'mean_pm25_ug_m3': 51.3, 'segment_pm25_min_max_ug_m3': [22.5, 67.6], 'data_coverage_percent': 100, 'exposure_status': 'com"
+    },
+    {
+      "step": "route insights + PM overlay",
+      "ok": true,
+      "detail": "['ok', 'now_showing', 'fastest_route', 'lowest_exposure_route', 'explanation', 'warnings', 'reliability']"
+    },
+    {
+      "step": "evaluate_departure",
+      "ok": true,
+      "detail": "No evaluated departure window is meaningfully lower than leaving now (differences within the 10% uncertainty band)."
+    },
+    {
+      "step": "set_departure_time recomputes",
+      "ok": true,
+      "detail": "2026-12-20 22:19 IST (in 2 hour)"
+    },
+    {
+      "step": "get_forecast_status",
+      "ok": true,
+      "detail": "unavailable_stale_inputs"
+    },
+    {
+      "step": "get_benchmark + insights page",
+      "ok": true,
+      "detail": "100"
+    },
+    {
+      "step": "ML intelligence card",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "navigate_to_page about",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "go_back",
+      "ok": true,
+      "detail": "http://127.0.0.1:8000/app/insights"
+    },
+    {
+      "step": "unknown place handled",
+      "ok": true,
+      "detail": "\"Kurla\" is not a supported origin."
+    },
+    {
+      "step": "voice sets high contrast",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "dock arrow-key navigation",
+      "ok": true,
+      "detail": "Planner"
+    },
+    {
+      "step": "voice panel unconfigured message",
+      "ok": true,
+      "detail": "Hawa Assistant\nOperate Hawa Mode by voice \u00b7 English, Hindi, Marathi\n\nVoice assistant not set up yet\n\nThe server has no E"
+    },
+    {
+      "step": "mobile dock items fit",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "console_errors_filtered": []
+}
