@@ -1,0 +1,441 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  HAWA MODE integrated backend (DEPLOYMENT POSTPONED - retained for later; never deployed by this package).
+  Ingestion (Rahul): EventBridge Scheduler -> Collector Lambda -> S3 raw -> Normalizer Lambda -> DynamoDB hot cache + S3 curated -> CloudWatch.
+  Route API (Tejaswee): HTTP API -> Route Lambda (graph from S3 graphs/latest/graph.json, snapshot from DynamoDB).
+  Serverless only. No SQS / Step Functions / SageMaker (not justified by any requirement).
+
+Parameters:
+  ProjectName:
+    Type: String
+    Default: hawa-mode
+    AllowedPattern: "^[a-z0-9-]{3,30}$"
+  ScheduleExpression:
+    Type: String
+    Default: rate(1 hour)
+  ScheduleState:
+    Type: String
+    Default: ENABLED
+    AllowedValues: [ENABLED, DISABLED]
+  HotTtlHours:
+    Type: Number
+    Default: 6
+  StaleAfterHours:
+    Type: Number
+    Default: 3
+  RawRetentionDays:
+    Type: Number
+    Default: 90
+  AllowedOrigin:
+    Type: String
+    Default: "*"
+    Description: Replace with the deployed Amplify origin before production use.
+  AlarmEmail:
+    Type: String
+    Default: ""
+    Description: Optional. If set, alarms notify this address (confirm the SNS subscription email).
+
+Conditions:
+  HasAlarmEmail: !Not [!Equals [!Ref AlarmEmail, ""]]
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Architectures: [arm64]
+    MemorySize: 256
+    Timeout: 120
+    CodeUri: ../build/lambda/
+    Environment:
+      Variables:
+        HAWA_REGION: !Ref AWS::Region
+        HAWA_BUCKET: !Sub "${ProjectName}-${AWS::AccountId}-${AWS::Region}"
+        HAWA_TABLE: !Sub "${ProjectName}-env-snapshots"
+        HAWA_HOT_TTL_HOURS: !Ref HotTtlHours
+        HAWA_STALE_AFTER_HOURS: !Ref StaleAfterHours
+        HAWA_METRIC_NAMESPACE: HawaMode/Ingestion
+        HAWA_STORAGE_BACKEND: aws
+        HAWA_METRICS_ENABLED: "true"
+        HAWA_DATA_DIR: /tmp/hawa
+
+Resources:
+  # ---------------------------------------------------------------- S3
+  DataBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    DependsOn: NormalizerInvokeFromS3
+    Properties:
+      BucketName: !Sub "${ProjectName}-${AWS::AccountId}-${AWS::Region}"
+      PublicAccessBlockConfiguration: {BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true}
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}
+      LifecycleConfiguration:
+        Rules:
+          - Id: ExpireRaw
+            Status: Enabled
+            Prefix: raw/
+            ExpirationInDays: !Ref RawRetentionDays
+      NotificationConfiguration:
+        LambdaConfigurations:
+          - Event: "s3:ObjectCreated:Put"
+            Function: !GetAtt NormalizerFunction.Arn
+            Filter:
+              S3Key:
+                Rules:
+                  - {Name: prefix, Value: raw/manifests/}
+                  - {Name: suffix, Value: manifest.json}
+
+  NormalizerInvokeFromS3:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref NormalizerFunction
+      Principal: s3.amazonaws.com
+      SourceAccount: !Ref AWS::AccountId
+      SourceArn: !Sub "arn:${AWS::Partition}:s3:::${ProjectName}-${AWS::AccountId}-${AWS::Region}"
+
+  # ---------------------------------------------------------------- DynamoDB
+  SnapshotTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${ProjectName}-env-snapshots"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: PK, AttributeType: S}
+        - {AttributeName: SK, AttributeType: S}
+      KeySchema:
+        - {AttributeName: PK, KeyType: HASH}
+        - {AttributeName: SK, KeyType: RANGE}
+      TimeToLiveSpecification: {AttributeName: expiresAt, Enabled: true}
+      SSESpecification: {SSEEnabled: true}
+
+  # ---------------------------------------------------------------- Logs
+  CollectorLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties: {LogGroupName: !Sub "/aws/lambda/${ProjectName}-collector", RetentionInDays: 30}
+  NormalizerLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties: {LogGroupName: !Sub "/aws/lambda/${ProjectName}-normalizer", RetentionInDays: 30}
+
+  # ---------------------------------------------------------------- IAM (least privilege, one role per function)
+  CollectorRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement: [{Effect: Allow, Principal: {Service: lambda.amazonaws.com}, Action: "sts:AssumeRole"}]
+      Policies:
+        - PolicyName: collector-least-privilege
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: Logs
+                Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !Sub "${CollectorLogGroup.Arn}:*"
+              - Sid: RawWriteAndDuplicateCheck
+                Effect: Allow
+                Action: [s3:PutObject, s3:GetObject]
+                Resource: !Sub "arn:${AWS::Partition}:s3:::${ProjectName}-${AWS::AccountId}-${AWS::Region}/raw/*"
+              - Sid: ListRawPrefixOnly
+                Effect: Allow
+                Action: s3:ListBucket
+                Resource: !Sub "arn:${AWS::Partition}:s3:::${ProjectName}-${AWS::AccountId}-${AWS::Region}"
+                Condition: {StringLike: {"s3:prefix": ["raw/*"]}}
+              - Sid: Metrics
+                Effect: Allow
+                Action: cloudwatch:PutMetricData
+                Resource: "*"
+                Condition: {StringEquals: {"cloudwatch:namespace": HawaMode/Ingestion}}
+
+  NormalizerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement: [{Effect: Allow, Principal: {Service: lambda.amazonaws.com}, Action: "sts:AssumeRole"}]
+      Policies:
+        - PolicyName: normalizer-least-privilege
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: Logs
+                Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !Sub "${NormalizerLogGroup.Arn}:*"
+              - Sid: ReadRaw
+                Effect: Allow
+                Action: s3:GetObject
+                Resource: !Sub "arn:${AWS::Partition}:s3:::${ProjectName}-${AWS::AccountId}-${AWS::Region}/raw/*"
+              - Sid: WriteCurated
+                Effect: Allow
+                Action: s3:PutObject
+                Resource: !Sub "arn:${AWS::Partition}:s3:::${ProjectName}-${AWS::AccountId}-${AWS::Region}/curated/*"
+              - Sid: HotCacheWrite
+                Effect: Allow
+                Action: [dynamodb:PutItem, dynamodb:BatchWriteItem]
+                Resource: !GetAtt SnapshotTable.Arn
+              - Sid: Metrics
+                Effect: Allow
+                Action: cloudwatch:PutMetricData
+                Resource: "*"
+                Condition: {StringEquals: {"cloudwatch:namespace": HawaMode/Ingestion}}
+
+  SchedulerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: {Service: scheduler.amazonaws.com}
+            Action: "sts:AssumeRole"
+            Condition: {StringEquals: {"aws:SourceAccount": !Ref AWS::AccountId}}
+      Policies:
+        - PolicyName: invoke-collector-only
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - {Effect: Allow, Action: "lambda:InvokeFunction", Resource: !GetAtt CollectorFunction.Arn}
+
+  # ---------------------------------------------------------------- Lambdas
+  CollectorFunction:
+    Type: AWS::Serverless::Function
+    DependsOn: CollectorLogGroup
+    Properties:
+      FunctionName: !Sub "${ProjectName}-collector"
+      Handler: backend.aws.lambdas.collector_handler.handler
+      Role: !GetAtt CollectorRole.Arn
+      EventInvokeConfig: {MaximumRetryAttempts: 1}
+      Description: Fetch Open-Meteo air-quality + weather, validate, write immutable raw objects + manifest to S3.
+
+  NormalizerFunction:
+    Type: AWS::Serverless::Function
+    DependsOn: NormalizerLogGroup
+    Properties:
+      FunctionName: !Sub "${ProjectName}-normalizer"
+      Handler: backend.aws.lambdas.normalizer_handler.handler
+      Role: !GetAtt NormalizerRole.Arn
+      EventInvokeConfig: {MaximumRetryAttempts: 1}
+      Description: Normalize raw objects -> DynamoDB hot cache (TTL) + S3 curated JSONL.
+
+  # ---------------------------------------------------------------- EventBridge Scheduler
+  HourlyIngestion:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      Name: !Sub "${ProjectName}-hourly-ingestion"
+      Description: Hourly Open-Meteo ingestion for the Bandra West -> Goregaon West corridor
+      ScheduleExpression: !Ref ScheduleExpression
+      State: !Ref ScheduleState
+      FlexibleTimeWindow: {Mode: "OFF"}
+      Target:
+        Arn: !GetAtt CollectorFunction.Arn
+        RoleArn: !GetAtt SchedulerRole.Arn
+        Input: '{"source":"eventbridge-scheduler"}'
+        RetryPolicy: {MaximumRetryAttempts: 2, MaximumEventAgeInSeconds: 3600}
+
+  # ---------------------------------------------------------------- CloudWatch alarms + dashboard
+  AlarmTopic:
+    Type: AWS::SNS::Topic
+    Condition: HasAlarmEmail
+    Properties:
+      Subscription: [{Protocol: email, Endpoint: !Ref AlarmEmail}]
+
+  NoSuccessfulIngestionAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub "${ProjectName}-no-successful-ingestion-3h"
+      AlarmDescription: No fully successful ingestion in 3 hours (data going stale)
+      Namespace: HawaMode/Ingestion
+      MetricName: IngestionSuccess
+      Dimensions: [{Name: Function, Value: collector}]
+      Statistic: Sum
+      Period: 3600
+      EvaluationPeriods: 3
+      Threshold: 1
+      ComparisonOperator: LessThanThreshold
+      TreatMissingData: breaching
+      AlarmActions: !If [HasAlarmEmail, [!Ref AlarmTopic], !Ref "AWS::NoValue"]
+
+  IngestionFailureAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub "${ProjectName}-ingestion-failure"
+      Namespace: HawaMode/Ingestion
+      MetricName: IngestionFailure
+      Dimensions: [{Name: Function, Value: collector}]
+      Statistic: Sum
+      Period: 3600
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: !If [HasAlarmEmail, [!Ref AlarmTopic], !Ref "AWS::NoValue"]
+
+  ApiResponseFailureAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub "${ProjectName}-open-meteo-response-failures"
+      Namespace: HawaMode/Ingestion
+      MetricName: ApiResponseFailures
+      Dimensions: [{Name: Function, Value: collector}]
+      Statistic: Sum
+      Period: 3600
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: !If [HasAlarmEmail, [!Ref AlarmTopic], !Ref "AWS::NoValue"]
+
+  NormalizationFailureAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub "${ProjectName}-normalization-failures"
+      Namespace: HawaMode/Ingestion
+      MetricName: NormalizationFailures
+      Dimensions: [{Name: Function, Value: normalizer}]
+      Statistic: Sum
+      Period: 3600
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: !If [HasAlarmEmail, [!Ref AlarmTopic], !Ref "AWS::NoValue"]
+
+  DynamoWriteFailureAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub "${ProjectName}-dynamodb-write-failures"
+      Namespace: HawaMode/Ingestion
+      MetricName: DynamoDbWriteFailures
+      Dimensions: [{Name: Function, Value: normalizer}]
+      Statistic: Sum
+      Period: 3600
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: !If [HasAlarmEmail, [!Ref AlarmTopic], !Ref "AWS::NoValue"]
+
+  StaleDataAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub "${ProjectName}-stale-data"
+      Namespace: HawaMode/Ingestion
+      MetricName: StaleDataRecords
+      Dimensions: [{Name: Function, Value: normalizer}]
+      Statistic: Sum
+      Period: 3600
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: !If [HasAlarmEmail, [!Ref AlarmTopic], !Ref "AWS::NoValue"]
+
+  CollectorErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub "${ProjectName}-collector-lambda-errors"
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions: [{Name: FunctionName, Value: !Ref CollectorFunction}]
+      Statistic: Sum
+      Period: 3600
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: !If [HasAlarmEmail, [!Ref AlarmTopic], !Ref "AWS::NoValue"]
+
+  NormalizerErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub "${ProjectName}-normalizer-lambda-errors"
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions: [{Name: FunctionName, Value: !Ref NormalizerFunction}]
+      Statistic: Sum
+      Period: 3600
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: !If [HasAlarmEmail, [!Ref AlarmTopic], !Ref "AWS::NoValue"]
+
+  IngestionDashboard:
+    Type: AWS::CloudWatch::Dashboard
+    Properties:
+      DashboardName: !Sub "${ProjectName}-ingestion"
+      DashboardBody: !Sub |
+        {"widgets":[
+          {"type":"metric","x":0,"y":0,"width":12,"height":6,"properties":{"title":"Ingestion success / failure","region":"${AWS::Region}","stat":"Sum","period":3600,"metrics":[["HawaMode/Ingestion","IngestionSuccess","Function","collector"],[".","IngestionFailure",".","."],[".","ApiResponseFailures",".","."],[".","DuplicateIngestionSkipped",".","."]]}},
+          {"type":"metric","x":12,"y":0,"width":12,"height":6,"properties":{"title":"Data quality","region":"${AWS::Region}","stat":"Sum","period":3600,"metrics":[["HawaMode/Ingestion","MissingEnvFields","Function","normalizer"],[".","StaleDataRecords",".","."],[".","NormalizationFailures",".","."],[".","DynamoDbWriteFailures",".","."]]}},
+          {"type":"metric","x":0,"y":6,"width":12,"height":6,"properties":{"title":"Lambda duration (ms, p95)","region":"${AWS::Region}","stat":"p95","period":3600,"metrics":[["AWS/Lambda","Duration","FunctionName","${CollectorFunction}"],[".",".",".","${NormalizerFunction}"]]}},
+          {"type":"metric","x":12,"y":6,"width":12,"height":6,"properties":{"title":"Records written to DynamoDB","region":"${AWS::Region}","stat":"Sum","period":3600,"metrics":[["HawaMode/Ingestion","RecordsWritten","Function","normalizer"]]}}
+        ]}
+
+  # ---------------------------------------------------------------- Route API (Tejaswee)
+  RouteApiLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${ProjectName}-route-api"
+      RetentionInDays: 30
+
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: [!Ref AllowedOrigin]
+        AllowHeaders: [content-type, authorization]
+        AllowMethods: [GET, POST, OPTIONS]
+        MaxAge: 600
+
+  RouteApiFunction:
+    Type: AWS::Serverless::Function
+    DependsOn: RouteApiLogGroup
+    Properties:
+      FunctionName: !Sub "${ProjectName}-route-api"
+      Description: POST /route/compare, GET /forecast/status, GET /benchmark (numpy + networkx required in the bundle)
+      CodeUri: ../build/lambda_route/
+      Handler: backend.aws.lambdas.route_api_handler.lambda_handler
+      MemorySize: 1536
+      Timeout: 30
+      Environment:
+        Variables:
+          HAWA_GRAPH_S3_KEY: graphs/latest/graph.json
+          HAWA_GRAPH_PATH: /tmp/hawa_graph.json
+          ALLOWED_ORIGIN: !Ref AllowedOrigin
+          HAWA_INGEST_ON_STARTUP: "false"
+          HAWA_INGEST_INTERVAL_MIN: "0"
+      Policies:
+        - Statement:
+            - Sid: ReadRoadGraph
+              Effect: Allow
+              Action: [s3:GetObject]
+              Resource: !Sub "arn:${AWS::Partition}:s3:::${ProjectName}-${AWS::AccountId}-${AWS::Region}/graphs/*"
+            - Sid: ReadSnapshots
+              Effect: Allow
+              Action: [dynamodb:Query, dynamodb:GetItem]
+              Resource: !GetAtt SnapshotTable.Arn
+      Events:
+        CompareRoutes:
+          Type: HttpApi
+          Properties: {ApiId: !Ref HttpApi, Path: /route/compare, Method: POST}
+        ForecastStatus:
+          Type: HttpApi
+          Properties: {ApiId: !Ref HttpApi, Path: /forecast/status, Method: GET}
+        Benchmark:
+          Type: HttpApi
+          Properties: {ApiId: !Ref HttpApi, Path: /benchmark, Method: GET}
+
+Outputs:
+  BucketName: {Value: !Sub "${ProjectName}-${AWS::AccountId}-${AWS::Region}"}
+  TableName: {Value: !Ref SnapshotTable}
+  CollectorFunctionName: {Value: !Ref CollectorFunction}
+  NormalizerFunctionName: {Value: !Ref NormalizerFunction}
+  ScheduleName: {Value: !Ref HourlyIngestion}
+  RouteApiUrl:
+    Description: Base URL of the route HTTP API (only after a future deployment)
+    Value: !Sub "https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com"
