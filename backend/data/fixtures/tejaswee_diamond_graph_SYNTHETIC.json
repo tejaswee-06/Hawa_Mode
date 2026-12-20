@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "crs": "EPSG:4326",
+  "metadata": {
+    "name": "Hawa Mode synthetic diamond graph",
+    "description": "Synthetic fixture for local tests only; not real Mumbai road data.",
+    "network_type": "drive",
+    "source": "synthetic-test-fixture"
+  },
+  "nodes": [
+    {"id": "A", "x": 72.8000, "y": 19.0000},
+    {"id": "B", "x": 72.8100, "y": 19.0000},
+    {"id": "C", "x": 72.8100, "y": 19.0090},
+    {"id": "D", "x": 72.8200, "y": 19.0000}
+  ],
+  "edges": [
+    {"u": "A", "v": "B", "key": "0", "length_m": 1060.0, "highway": "primary", "geometry": [[72.8000, 19.0000], [72.8100, 19.0000]]},
+    {"u": "B", "v": "D", "key": "0", "length_m": 1060.0, "highway": "primary", "geometry": [[72.8100, 19.0000], [72.8200, 19.0000]]},
+    {"u": "A", "v": "C", "key": "0", "length_m": 1500.0, "highway": "residential", "geometry": [[72.8000, 19.0000], [72.8100, 19.0090]]},
+    {"u": "C", "v": "D", "key": "0", "length_m": 1500.0, "highway": "residential", "geometry": [[72.8100, 19.0090], [72.8200, 19.0000]]}
+  ]
+}
