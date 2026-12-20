@@ -1,0 +1,4 @@
+# NetworkX is the only non-standard runtime package needed by the route Lambda.
+# AWS Lambda's supported Python runtime includes Boto3; local environments use
+# requirements.txt to install a managed Boto3 version for development/testing.
+networkx>=3.4,<4
