@@ -1,0 +1,105 @@
+{
+  "status": "ok",
+  "data_mode": "fixture",
+  "data_mode_warning": "FIXTURE MODE: synthetic graph and synthetic PM2.5 values for software demonstration only. These are NOT real Mumbai roads or Open-Meteo observations.",
+  "corridor_id": "BANDRA_GOREGAON",
+  "latest_retrieved_at": "2026-12-20T02:30:00Z",
+  "data_age_hours": 0.0,
+  "stale_after_hours": 6.0,
+  "forecast_horizon": {
+    "start_utc": "2026-12-19T14:00:00Z",
+    "end_utc": "2026-12-22T02:00:00Z",
+    "hours": 60.0
+  },
+  "anchor_count": 5,
+  "anchors": [
+    {
+      "anchor_id": "A01",
+      "latitude": 19.0596,
+      "longitude": 72.8295,
+      "resolved_latitude": 19.0596,
+      "resolved_longitude": 72.8295,
+      "records": 61,
+      "valid": 61,
+      "missing": 0,
+      "invalid": 0
+    },
+    {
+      "anchor_id": "A02",
+      "latitude": 19.086,
+      "longitude": 72.8334,
+      "resolved_latitude": 19.086,
+      "resolved_longitude": 72.8334,
+      "records": 61,
+      "valid": 61,
+      "missing": 0,
+      "invalid": 0
+    },
+    {
+      "anchor_id": "A03",
+      "latitude": 19.1123,
+      "longitude": 72.8372,
+      "resolved_latitude": 19.1123,
+      "resolved_longitude": 72.8372,
+      "records": 61,
+      "valid": 61,
+      "missing": 0,
+      "invalid": 0
+    },
+    {
+      "anchor_id": "A04",
+      "latitude": 19.1386,
+      "longitude": 72.8411,
+      "resolved_latitude": 19.1386,
+      "resolved_longitude": 72.8411,
+      "records": 61,
+      "valid": 61,
+      "missing": 0,
+      "invalid": 0
+    },
+    {
+      "anchor_id": "A05",
+      "latitude": 19.165,
+      "longitude": 72.845,
+      "resolved_latitude": 19.165,
+      "resolved_longitude": 72.845,
+      "records": 61,
+      "valid": 61,
+      "missing": 0,
+      "invalid": 0
+    }
+  ],
+  "distinct_model_cells": 5,
+  "missing_records": 0,
+  "invalid_records": 0,
+  "stale_records": 0,
+  "valid_records_used": 305,
+  "sources": [
+    "SYNTHETIC-FIXTURE"
+  ],
+  "resolution": {
+    "spatial_km_approx": 45,
+    "temporal": "3-hourly native, served hourly",
+    "provenance": "Open-Meteo documentation; not returned in the API response"
+  },
+  "flags": [
+    "low-spatial-resolution",
+    "synthetic-fixture"
+  ],
+  "last_ingestion_runs": [
+    {
+      "run_id": "fixture-1797733800",
+      "created_at": "2026-12-20T02:30:00Z",
+      "status": "ok",
+      "fixture": true,
+      "records": 305
+    }
+  ],
+  "storage": {
+    "backend": "local",
+    "objects": "local-filesystem:/home/claude/Hawa_Mode_Integrated_Backend/data/fixture_store",
+    "snapshots": "sqlite:/tmp/samples.sqlite3"
+  },
+  "how_to_refresh": "POST /ingest/run (live mode needs internet access to *.open-meteo.com)",
+  "_sample_note": "FIXTURE SAMPLE (synthetic snapshot)."
+}
