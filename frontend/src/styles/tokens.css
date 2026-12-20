@@ -1,0 +1,28 @@
+:root {
+  /* Hawa Mode palette — PULSE colour family */
+  --cream: #f3efe4;
+  --beige: #e9e2d2;
+  --olive-deep: #34432e;
+  --olive: #566943;
+  --sage: #899477;
+  --gold: #c5a66a;
+  --terracotta: #b96f58;
+  --espresso: #282820;
+  --night: #1f251b; /* darkest scene ground (technology) */
+
+  /* type */
+  --sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --serif: 'Instrument Serif', 'Times New Roman', Georgia, serif;
+  --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --fs-display: clamp(2.7rem, 5.4vw, 6.6rem);
+  --fs-scene: clamp(2.1rem, 4.1vw, 4.9rem);
+  --fs-body: clamp(1rem, 0.55vw + 0.82rem, 1.2rem);
+
+  /* layout */
+  --pad: clamp(20px, 5.2vw, 96px);
+  --nav-h: 76px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.7, 0, 0.2, 1);
+}
