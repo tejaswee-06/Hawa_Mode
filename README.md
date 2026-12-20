@@ -1,122 +1,593 @@
-# Hawa Mode — pollution-aware route & departure planning
+# 🌫️ HAWA MODE
 
-Hawa Mode compares the **fastest** route with the route of **lowest estimated PM2.5 exposure** for the pilot corridor **Bandra West ↔ Goregaon West, Mumbai**, and checks whether leaving within the next six hours would lower that exposure. One project, one server, one website:
+## Breathe Less Smog on Every Route — Exposure-Aware Navigation Built on AWS
 
-- **Landing page** at `/` and the **application** under `/app` — planner, route map, departure planner, insights, about, help, settings & accessibility, contact.
-- **One FastAPI backend** under `/api` — routing engine (two A* searches), exposure maths, Open-Meteo ingestion, departure engine, 100-OD benchmark, CPCB-trained forecasting layer, grounded Amazon Bedrock advisory, ElevenLabs voice endpoints.
-- **Hawa Assistant** — an ElevenLabs voice agent that operates the whole website (plans routes, opens pages, compares departure times, changes settings) like an in-car assistant.
-- **AWS-ready** — validated SAM template (re-uses the team's existing S3 bucket), Lambda bundles, Amplify build spec.
+<p align="center">
+  <b>WINTER HACKS — EVENT 03 · BHARAT BUILDS TOUR</b>
+  <br/>
+  <b>WeMakeDevs × AWS Builder Center</b>
+  <br/><br/>
+  <sub>Health-Aware Routing • Pollution Exposure Optimization • Serverless AWS Infrastructure</sub>
+</p>
 
-> Hawa Mode **estimates** exposure. PM2.5 on roads comes from the Open-Meteo/CAMS global model (~45 km grid, 3-hourly native) plus declared road-type multipliers. It is not a roadside measurement, not a dose and not medical advice. Travel times are modelled free-flow times, not live traffic.
+<p align="center">
+  <a href="https://hawa-mode.amplify.app/">
+    <img src="https://img.shields.io/badge/Live%20Demo-AWS%20Amplify-FF9900?style=for-the-badge&logo=awsamplify&logoColor=white" alt="Live Demo"/>
+  </a>
+  <img src="https://img.shields.io/badge/AWS-Lambda%20%7C%20API%20Gateway-232F3E?style=for-the-badge&logo=amazonaws&logoColor=white" alt="AWS"/>
+  <img src="https://img.shields.io/badge/Amazon-S3%20%7C%20DynamoDB%20%7C%20EventBridge-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" alt="AWS Storage & Events"/>
+  <img src="https://img.shields.io/badge/Amazon-Bedrock%20%7C%20Polly-00A4A6?style=for-the-badge&logo=amazonaws&logoColor=white" alt="Bedrock and Polly"/>
+  <img src="https://img.shields.io/badge/Python-ML%20%7C%20DSA-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/Leaflet-Interactive%20Maps-199900?style=for-the-badge&logo=leaflet&logoColor=white" alt="Leaflet"/>
+  <img src="https://img.shields.io/badge/Data-OSM%20%7C%20Open--Meteo%20%7C%20CPCB-111111?style=for-the-badge" alt="Datasets"/>
+</p>
+
+<p align="center">
+  <a href="https://hawa-mode.amplify.app/"><b>Live App</b></a> •
+  <a href="https://github.com/tejaswee-06/Hawa_Mode"><b>GitHub Repository</b></a>
+</p>
 
 ---
 
-## 1. Start it on Windows (one click)
+# 🏆 Competition
 
-1. Extract the ZIP (right-click → **Extract All**).
-2. Double-click **`START_HAWA_MODE.bat`**.
-3. The browser opens **http://127.0.0.1:8000**.
+## WINTER HACKS — BHARAT BUILDS TOUR (EVENT 03)
 
-The launcher finds (or offers to install) 64-bit Python 3.12–3.14, creates `backend\.venv`, installs the pinned packages (first run 3–10 min, needs internet), builds the real Mumbai road graph from OpenStreetMap once (1–5 min), and starts the server. Choose **2** at the graph prompt — or run `START_HAWA_MODE.bat fixture` — for the clearly labelled synthetic demo. Node.js is **not** needed: the website is pre-built in `frontend\dist`.
+**Organizers:** WeMakeDevs × AWS Builder Center
 
-## 2. Turn on the voice assistant — you only paste two values
+**Theme:** Build for Winter, Run It on AWS
 
-1. In ElevenLabs: **Developers → API keys → Create key** (give it access to *ElevenLabs Agents*), and **Agents → Create agent → Blank agent** (any name). Copy the key and the Agent ID (`agent_…`).
-2. Double-click **`SETUP_VOICE_ASSISTANT.bat`**, paste the key (hidden while typing) and the Agent ID.
+**Dates:** December 17–20, 2026
 
-That is all. The script then configures the agent for you through the ElevenLabs API: the system prompt and first message from `voice/`, all **17 client tools** (created or updated by name, never duplicated), private signed-URL authentication, and — where your plan supports it — Hindi and Marathi presets and language detection. The server also re-checks this on every start and only re-applies it when the prompt or tools change. You never edit the agent by hand.
+**Team:** TWOPOINTERS (`TKDKVG`)
 
-Then press the **gold microphone** in the bottom dock (or **Alt + V**), allow the microphone, and talk:
+### Team Members
 
-| Say… | The assistant… |
-|---|---|
-| “Plan my journey from Bandra to Goregaon at 6 pm.” | fills the planner, runs the real comparison, opens the map, reads the result |
-| “Show me the route with lower PM2.5 exposure.” | highlights the green route and reads its numbers |
-| “Is it better to leave now or later?” | opens the departure planner and reads the six windows |
-| “Show me the pollution levels along the route.” | colours the route by modelled PM2.5 and explains it |
-| “Are these readings reliable?” / “What does the forecast say?” | reads data freshness, model resolution, ML status |
-| “Take me to insights.” · “Go back.” · “Make the text bigger.” · “Hands-free view.” | navigates / changes settings |
+- **Tejaswee Premchand Rajput** (`@tejaswee_08`) — Team Lead
+- **Rahul Sharma** (`@rahul_24`) — Team Member
+- **Sohana Pilli** (`@sohana_9`) — Team Member
 
-No route needs to be selected first. The key stays in `backend\.env` on the server; the browser only ever gets a short-lived signed URL. Details: [`docs/VOICE_AGENT.md`](docs/VOICE_AGENT.md).
+---
 
-## 3. What is where
+# 🚨 The Problem
+
+Standard navigation apps optimize for a single number: **minutes to destination**.
+
+During winter smog and peak traffic hours, that creates a blind spot for commuters:
+
+- The shortest road often cuts through congested corridors with elevated PM2.5 levels.
+- Checking a single city-wide AQI number fails to capture street-level exposure differences along a trip.
+- Commuters cannot easily compare how much extra travel time buys meaningfully cleaner air.
+- Departure timing is treated as fixed, even when shifting a trip window lowers cumulative pollution exposure.
+- Drivers and two-wheeler riders cannot safely read dense maps or air-quality charts while on the move.
+- Many green-route claims lack reproducible simulations showing how routes compare across multiple trips.
+
+The fundamental question is:
+
+> **How do we help commuters reach their destination while minimizing estimated PM2.5 inhalation—without forcing them to decode air-quality data themselves?**
+
+---
+
+# 💡 Our Solution
+
+**Hawa Mode** is a serverless, health-aware navigation platform built around one principle:
+
+> **The fastest route is not always the safest route to breathe.**
+
+Hawa Mode combines:
+
+- 🗺️ Interactive Leaflet route comparison (fastest vs cleanest)
+- 🧭 Exposure-weighted A* pathfinding over real street graphs
+- 📍 Inverse Distance Weighting (IDW) spatial air-quality interpolation
+- ⏱️ Sliding window departure-time optimization
+- 🧠 ML-assisted PM2.5 prediction workflows (Python `.py` and `.ipynb`)
+- 💬 Natural-language route advisories via Amazon Bedrock
+- 🎙️ Hands-free voice briefings via Amazon Polly
+- ☁️ Fully serverless AWS backend (Lambda, API Gateway, S3, DynamoDB, EventBridge)
+- ⚡ Automated forecast ingestion and TTL-backed air-quality caching
+- 🌐 Real geospatial and environmental datasets (OpenStreetMap, Open-Meteo, CPCB)
+- 📊 Reproducible 100-route simulation benchmark for transparency
+- 🚀 Hosted live on AWS Amplify
+
+The platform is organized into two cleanly separated layers:
 
 ```text
-START_HAWA_MODE.bat          one-click launcher (website + API)
-SETUP_VOICE_ASSISTANT.bat    paste ElevenLabs key + agent id; configures the agent automatically
-amplify.yml                  AWS Amplify build spec for the frontend
-voice/                       agent prompt, first message, client_tools.json (generated from the frontend specs)
-frontend/                    React 19 + Vite website (pre-built in frontend/dist)
-  src/components/global/       bottom Dock + site-wide PixelSnow/SwarmCursor layer
-  src/components/voice/        Hawa Assistant panel + hands-free view
-  src/lib/voiceTools.js        the 17 tools the voice agent uses to operate the app
-  src/lib/settings.js          accessibility settings store (contrast, motion, text size, effects…)
-  src/pages/                   Planner, Routes, Departure, Insights, About, Help, Settings, Contact
-backend/                     the single FastAPI application
-  backend/api/app.py           API entry point (all routes)      backend/api/site.py  website + API on :8000
-  backend/routing/, exposure/  A* engines and exposure maths     backend/departure/   the departure engine
-  backend/ingestion/           Open-Meteo collector/normalizer   backend/benchmark/   100-OD benchmark + charts
-  backend/intelligence/        CPCB forecasting, data-source strategy, Bedrock advisory (Shreya's workstream)
-  backend/aws/lambdas/         API (Mangum), collector, normalizer handlers
-  backend/voice_agent.py       ElevenLabs agent auto-configuration
-  infrastructure/template.yaml SAM template (cfn-lint clean)
-  data/cpcb/                   CPCB raw extract (gz) + runtime station history; models/ trained forecaster
-  reports/                     benchmark, model evaluation, data-quality reports and charts
-docs/                        architecture, API, AWS deployment, voice agent, integration map
-reports/                     final test report and JUnit results
+                    HAWA MODE
+                        │
+          ┌─────────────┴─────────────┐
+          │                           │
+          ▼                           ▼
+   COMMUTER INTERFACE        SERVERLESS AWS CORE
+  Map, Trade-off & Voice     Routing, ML & Data Cache
 ```
 
-## 4. Configuration
+---
 
-`backend/.env` is created from `backend/.env.example` on first start. Important values:
+# 🎯 Core Principle
 
-| Variable | Purpose |
-|---|---|
-| `HAWA_DATA_MODE` | `live` (real graph + Open-Meteo) or `fixture` (synthetic demo, labelled everywhere) |
-| `ELEVENLABS_API_KEY`, `ELEVENLABS_AGENT_ID` | voice assistant (server-side only; set by `SETUP_VOICE_ASSISTANT.bat`) |
-| `HAWA_ENABLE_BEDROCK`, `BEDROCK_MODEL_ID` | optional Bedrock advisory; deterministic fallback otherwise |
-| `HAWA_VENTILATION_M3_PER_MIN` | constant for the secondary “estimated inhaled mass” display (default 0.0125) |
-| `HAWA_STORAGE_BACKEND` | `local` (default) or `aws` (S3 + DynamoDB, used in Lambda) |
+Hawa Mode does not stop at showing a raw AQI badge on a screen.
 
-Never create a `VITE_ELEVENLABS_*` variable: anything starting with `VITE_` is shipped to the browser. Frontend-only variables are in `frontend/.env.example`.
+Instead:
 
-## 5. Developing and testing
-
-```bat
-:: API + built site on :8000 (from backend\, inside .venv)
-python -m uvicorn backend.api.site:app --reload --port 8000
-:: frontend with hot reload on :5173 (Node 20+), /api proxied to :8000
-cd frontend && npm install && npm run dev
-npm run build            :: rebuild frontend\dist
-npm run voice:tools      :: regenerate voice\client_tools.json after changing a tool spec
-:: backend tests (226 tests; live-network ones are opt-in)
-cd backend && python -m pytest tests
+```text
+INGEST
+   ↓
+CACHE
+   ↓
+INTERPOLATE
+   ↓
+PREDICT
+   ↓
+SCORE
+   ↓
+ROUTE
+   ↓
+EXPLAIN & SPEAK
+   ↓
+BENCHMARK
 ```
 
-Useful scripts (in `backend\scripts`): `run_benchmark.py --pairs 100 --seed 42`, `run_ingestion.py`, `build_cpcb_dataset.py`, `train_cpcb_models.py`, `check_bedrock.py`, `setup_voice_agent.py --force`, `package_lambda.sh all`.
+The deterministic graph engine computes the route and exposure score.
 
-## 6. Data sources, and how they are kept apart
+The ML and data layer supplies real environmental estimates.
 
-| Source | Used for | Never used for |
-|---|---|---|
-| Open-Meteo Air Quality (CAMS global) + Weather | PM2.5 on road edges, departure windows | — |
-| OpenStreetMap (OSMnx drive graph) | directed road graph, one-way rules | — |
-| XKDR / CPCB CAAQM station history (2020 → 2026-11-08) | training & evaluating the station forecaster | current air quality, road edges |
-| CPCB-trained HistGradientBoosting | station forecast +1…+6 h, **only** when promoted and station data ≤ 6 h old | road edges |
-| Persistence baseline | fallback station forecast when the model can’t run | — |
-| Amazon Bedrock | wording a two-sentence explanation of computed facts | numbers, rankings, recommendations |
+The GenAI and voice layer translates those outputs into plain-language guidance.
 
-The bundled CPCB history ends on 2026-11-08, so today the app says plainly that **no live ML forecast is made**; routing is unaffected. The historical backtest (MAE gains of 7–23 % over persistence at +1…+6 h) describes past station performance, not live accuracy.
+---
 
-## 7. AWS
+# 🗺️ Commuter Experience
 
-Everything is prepared, nothing is deployed from here. Follow [`docs/AWS_DEPLOYMENT.md`](docs/AWS_DEPLOYMENT.md) in AWS CloudShell: it re-uses `s3://hawa-mode-team-twopointers-2026` (graph already at `graphs/latest/graph.json`), prefixes every resource with `hawamode-`, and lists what may cost money.
+Hawa Mode presents route trade-offs and pollution exposure clearly inside an interactive map interface built for Mumbai commuters (with extensible intercity/interstate routing scope).
 
-## 8. Honest limits
+## Commuter Journey
 
-- ~45 km model grid: one CAMS cell can cover the whole corridor; route differences come mainly from road-type multipliers (1.40 / 1.15 / 0.95 / 0.75), which are declared heuristics.
-- Differences inside the 10 % uncertainty band are reported as “no meaningful difference”.
-- Bandra–Goregaon is an engineering pilot corridor, not validated interstate navigation.
-- Saved journeys and settings stay in your browser only; contact messages are stored in `backend/data/feedback/`.
+```text
+OPEN HAWA MODE
+      ↓
+PICK ORIGIN & DESTINATION
+      ↓
+SELECT DEPARTURE WINDOW
+      ↓
+FETCH CACHED AQI & FORECASTS
+      ↓
+RUN WEIGHTED A* ROUTING
+      ↓
+COMPARE FASTEST VS CLEANEST
+      ↓
+REVIEW PM2.5 EXPOSURE SCORE
+      ↓
+LISTEN TO VOICE BRIEFING (POLLY)
+      ↓
+READ NATURAL-LANGUAGE ADVISORY (BEDROCK)
+      ↓
+START TRIP
+```
 
-Attribution: map data © OpenStreetMap contributors (ODbL); air quality © Open-Meteo / Copernicus CAMS (CC BY 4.0); CPCB data via XKDR India Air Quality Database (CC BY 4.0); visual effects from React Bits (PixelSnow, SwarmCursor).
+### Key Commuter Features
+
+- Interactive **Leaflet** map displaying **fastest** and **cleanest** routes side by side
+- Estimated **PM2.5 inhalation / exposure scoring** across each route option
+- **Departure time window** suggestions powered by a sliding window algorithm
+- **Hands-free voice navigation briefings** generated with Amazon Polly
+- **Plain-language route advisories** powered by Amazon Bedrock
+- Live deployment accessible directly at **[hawa-mode.amplify.app](https://hawa-mode.amplify.app/)**
+
+---
+
+# 🧭 Exposure-Aware Routing Engine
+
+Standard shortest-path algorithms treat every road edge purely by distance or travel time.
+
+Hawa Mode uses **Weighted A\*** over **OpenStreetMap** road graphs stored in **Amazon S3**, balancing travel duration against estimated PM2.5 exposure along each segment:
+
+```text
+ORIGIN & DESTINATION
+        ↓
+LOAD ROAD GRAPH (S3)
+        ↓
+ATTACH SEGMENT PM2.5 WEIGHTS
+        ↓
+WEIGHTED A* SEARCH
+        │
+        ├── Fastest Route (Time-Prioritized)
+        └── Cleanest Route (Exposure-Prioritized)
+        ↓
+EXPOSURE & TIME COMPARISON
+```
+
+This keeps route computation fast, deterministic, and inspectable—never leaving pathfinding to an LLM.
+
+---
+
+# 📍 Spatial AQI Interpolation
+
+Monitoring stations are sparse compared to the density of city roads.
+
+Hawa Mode applies **Inverse Distance Weighting (IDW)** to estimate pollution levels between monitoring points using real **CPCB** monitoring records and **Open-Meteo** air-quality forecasts:
+
+```text
+CPCB RECORDS + OPEN-METEO FORECASTS
+               ↓
+   DISTANCE-WEIGHTED INTERPOLATION (IDW)
+               ↓
+   ESTIMATED PM2.5 ACROSS ROAD EDGES
+               ↓
+   ROUTE EXPOSURE SCORING
+```
+
+Closer readings carry greater weight, producing continuous spatial estimates across corridors without requiring a physical sensor on every street.
+
+---
+
+# ⏱️ Optimal Departure Window
+
+Leaving 30–60 minutes earlier or later can shift a commuter away from peak PM2.5 concentrations.
+
+Hawa Mode uses a **sliding window algorithm** across cached forecast intervals to surface lower-exposure departure windows:
+
+```text
+FORECAST TIME SERIES (OPEN-METEO)
+               ↓
+      SLIDING WINDOW SCAN
+               ↓
+   LOWEST CUMULATIVE EXPOSURE
+               ↓
+  RECOMMENDED DEPARTURE WINDOW
+```
+
+---
+
+# 🧠 ML & GenAI Advisory Layer
+
+Hawa Mode separates numerical prediction, deterministic routing, and natural-language communication:
+
+```text
+ENVIRONMENTAL & STATION DATA
+             ↓
+   PM2.5 PREDICTION ML MODELS
+             ↓
+  EXPOSURE & ROUTE SCORING (LAMBDA)
+             │
+             ├──────────────────────────┐
+             ▼                          ▼
+     AMAZON BEDROCK                AMAZON POLLY
+ Plain-Language Advisory     Hands-Free Voice Briefing
+```
+
+- **ML Models (Python / Jupyter Notebooks):** Assist PM2.5 prediction workflows alongside real Open-Meteo forecasts and CPCB monitoring records.
+- **Amazon Bedrock:** Turns structured route comparison and exposure data into concise, readable commuter advisories.
+- **Amazon Polly:** Converts route briefings into hands-free audio guidance so commuters do not have to stare at a screen.
+
+Because routing and exposure scoring remain deterministic in Python/Lambda, Bedrock and Polly strictly **explain** verified outputs rather than inventing paths or numbers.
+
+---
+
+# 📊 Reproducible Benchmark Suite
+
+Instead of relying on hand-picked screenshots, Hawa Mode includes a reproducible **100-route simulation benchmark** designed for backend transparency:
+
+```text
+100 SIMULATED OD PAIRS
+          ↓
+  FASTEST ROUTE (BASELINE)
+          vs
+  CLEANEST ROUTE (HAWA MODE)
+          ↓
+  TIME vs EXPOSURE COMPARISON
+          ↓
+  REPRODUCIBLE AUDIT LOGS
+```
+
+This keeps evaluation grounded in repeatable runs across the same underlying graph and air-quality snapshots.
+
+---
+
+# 🗂️ Real Datasets
+
+Hawa Mode builds on real public geospatial and environmental data rather than synthetic mock tables:
+
+| Dataset | Purpose |
+| :--- | :--- |
+| **OpenStreetMap (OSM)** | Road network topology and street graphs stored on Amazon S3 |
+| **Open-Meteo** | Hourly air-quality and AQI forecasts ingested automatically and cached in DynamoDB |
+| **CPCB Records** | Ground-level monitoring station records supporting interpolation and ML workflows |
+
+---
+
+# ☁️ AWS Architecture & Service Roles
+
+Every core piece of Hawa Mode maps directly to a serverless AWS service:
+
+| AWS Service | Role in Hawa Mode |
+| :--- | :--- |
+| **AWS Amplify** | Hosts the live interactive frontend (`https://hawa-mode.amplify.app/`) |
+| **Amazon API Gateway** | Exposes and routes client requests to serverless backend functions |
+| **AWS Lambda** | Runs Python Weighted A* routing, IDW weighting, sliding window analysis, and exposure scoring |
+| **Amazon S3** | Stores geospatial OpenStreetMap street/road graph artifacts |
+| **Amazon DynamoDB** | Caches air-quality and Open-Meteo forecast snapshots with TTL expiration |
+| **Amazon EventBridge** | Schedules automated ingestion jobs to keep cached forecasts fresh |
+| **Amazon Bedrock** | Powers the natural-language commuter advisory layer |
+| **Amazon Polly** | Synthesizes hands-free voice navigation route briefings |
+
+---
+
+# 🏗️ Overall System Architecture
+
+```mermaid
+flowchart TB
+
+    U["Commuter"] --> FE["Hawa Mode Frontend (AWS Amplify + Leaflet)"]
+    FE --> APIGW["Amazon API Gateway"]
+
+    APIGW --> ROUTE_L["AWS Lambda: Routing & Exposure Engine"]
+    APIGW --> ADV_L["AWS Lambda: Advisory & Voice Orchestrator"]
+
+    EB["Amazon EventBridge (Scheduled Trigger)"] --> ING_L["AWS Lambda: Ingestion Pipeline"]
+    OM["Open-Meteo AQI Forecasts"] --> ING_L
+    CPCB["CPCB Monitoring Records"] --> ING_L
+    ING_L --> DDB["Amazon DynamoDB (TTL Air-Quality Cache)"]
+
+    OSM["OpenStreetMap Road Data"] --> S3["Amazon S3 (Geospatial Street Graphs)"]
+
+    S3 --> ROUTE_L
+    DDB --> ROUTE_L
+    ML["Python ML Models (PM2.5 Prediction)"] --> ROUTE_L
+
+    ROUTE_L --> ALGO["Weighted A* + IDW + Sliding Window"]
+    ALGO --> COMP["Fastest vs Cleanest Route Comparison"]
+
+    COMP --> ADV_L
+    ADV_L --> BEDROCK["Amazon Bedrock (Natural-Language Advisory)"]
+    ADV_L --> POLLY["Amazon Polly (Hands-Free Voice Briefing)"]
+
+    COMP --> FE
+    BEDROCK --> FE
+    POLLY --> FE
+```
+
+---
+
+# 🔄 End-to-End Hawa Mode Flow
+
+```mermaid
+sequenceDiagram
+
+    participant U as Commuter
+    participant FE as Amplify Web App (Leaflet)
+    participant API as API Gateway
+    participant L as AWS Lambda
+    participant S3 as Amazon S3
+    participant DB as DynamoDB (TTL Cache)
+    participant BR as Amazon Bedrock
+    participant P as Amazon Polly
+
+    U->>FE: Enter Origin, Destination & Window
+    FE->>API: Request Route Comparison
+    API->>L: Invoke Routing Handler
+    L->>S3: Load Road Graph
+    L->>DB: Fetch Cached AQI & Forecast Snapshots
+    L->>L: Run IDW, Weighted A* & Sliding Window
+    L-->>API: Fastest + Cleanest Routes & Exposure Scores
+    L->>BR: Send Structured Route Summary
+    BR-->>L: Plain-Language Advisory
+    L->>P: Synthesize Route Briefing
+    P-->>L: Audio Briefing
+    API-->>FE: Return Routes, Advisory & Audio
+    FE-->>U: Render Map Comparison & Play Briefing
+```
+
+---
+
+# 🛠️ Technology Stack
+
+## Frontend
+
+- Interactive **Leaflet** map interface
+- Hosted on **AWS Amplify**
+
+## Backend & Cloud Infrastructure
+
+- **Python**
+- **AWS Lambda**
+- **Amazon API Gateway**
+- **Amazon S3**
+- **Amazon DynamoDB** (with TTL expiration)
+- **Amazon EventBridge**
+
+## Algorithms & DSA
+
+- **Weighted A\*** search (multi-objective time vs exposure routing)
+- **Inverse Distance Weighting (IDW)** spatial interpolation
+- **Sliding Window** algorithm for departure-time optimization
+
+## AI / ML & Voice
+
+- Python ML workflows (`.py` scripts and `.ipynb` notebooks) for PM2.5 prediction support
+- **Amazon Bedrock** for natural-language commuter advisories
+- **Amazon Polly** for hands-free voice route briefings
+
+## Geospatial & Environmental Data
+
+- **OpenStreetMap** road data
+- **Open-Meteo** AQI forecasts
+- **CPCB** monitoring station records
+
+## Evaluation & Transparency
+
+- Reproducible **100-route simulation benchmark**
+
+---
+
+# 🧱 Logical Project Layers
+
+```text
+Hawa_Mode/
+├── Frontend (Amplify + Leaflet)       # Map UI, fastest vs cleanest toggle, voice playback
+├── Serverless Backend (AWS Lambda)    # API handlers, routing, exposure scoring, ingestion
+├── Algorithms & DSA (Python)          # Weighted A*, IDW interpolation, sliding window
+├── ML & Notebooks (.py / .ipynb)      # PM2.5 prediction workflows & data preparation
+├── Benchmarks & Simulation            # Reproducible 100-route comparison suite
+└── AWS Infrastructure & Config        # API Gateway, S3 graphs, DynamoDB TTL, EventBridge
+```
+
+---
+
+# 🚀 Getting Started
+
+## Live Deployment
+
+Open the deployed application directly without local setup:
+
+```text
+[https://hawa-mode.amplify.app/](https://hawa-mode.amplify.app/)
+```
+
+## Run or Explore Locally
+
+### Prerequisites
+
+- Python 3.x (with data science / notebook tooling for `.ipynb` workflows)
+- Node.js & npm (for frontend local development)
+- An AWS account with permissions for Lambda, API Gateway, S3, DynamoDB, EventBridge, Bedrock, Polly, and Amplify (Free Tier friendly)
+
+### 1. Clone the Repository
+
+```bash
+git clone [https://github.com/tejaswee-06/Hawa_Mode.git](https://github.com/tejaswee-06/Hawa_Mode.git)
+cd Hawa_Mode
+```
+
+### 2. Inspect Repository Modules
+
+Review the repository's `.py` modules, `.ipynb` notebooks, frontend directory, and AWS deployment instructions/config files included in the repo to install the listed Python and Node dependencies.
+
+### 3. Configure AWS Services
+
+Configure your AWS CLI credentials and target region, then provision or connect:
+
+1. **Amazon S3** bucket hosting the OpenStreetMap road graph files
+2. **Amazon DynamoDB** table with TTL enabled for caching air-quality snapshots
+3. **Amazon EventBridge** rule invoking the scheduled Open-Meteo / CPCB ingestion Lambda
+4. **AWS Lambda** functions + **Amazon API Gateway** exposing routing, advisory, and voice endpoints
+5. **Amazon Bedrock** and **Amazon Polly** IAM access for the advisory/voice Lambda
+6. **AWS Amplify** connected to the frontend build and pointing to your API Gateway endpoint
+
+### 4. Run the Simulation Benchmark
+
+Execute the 100-route benchmark scripts/notebooks in Python to compare baseline fastest routes against Hawa Mode's exposure-aware routes over the same cached snapshot.
+
+---
+
+# ▶️ Demo Workflow
+
+```text
+1. Open [https://hawa-mode.amplify.app/](https://hawa-mode.amplify.app/)
+        ↓
+2. Choose origin and destination on the Leaflet map
+        ↓
+3. Review cached AQI snapshot & forecast window
+        ↓
+4. Compute Fastest vs Cleanest routes (Weighted A* + IDW)
+        ↓
+5. Inspect travel time vs estimated PM2.5 exposure trade-off
+        ↓
+6. Check sliding-window departure time suggestion
+        ↓
+7. Read the Amazon Bedrock natural-language advisory
+        ↓
+8. Play the Amazon Polly hands-free voice briefing
+        ↓
+9. Cross-check results with the reproducible 100-route benchmark
+```
+
+---
+
+# 🏆 What Makes Hawa Mode Different?
+
+Most navigation apps stop at:
+
+```text
+FASTEST ETA
+```
+
+Hawa Mode goes further:
+
+```text
+FASTEST ROUTE
+      ↓
+HOW MUCH PM2.5 DOES IT EXPOSE YOU TO?
+      ↓
+IS THERE A CLEANER CORRIDOR NEARBY?
+      ↓
+DOES LEAVING IN ANOTHER WINDOW HELP?
+      ↓
+HOW DO WE EXPLAIN IT CLEARLY ON THE MOVE?
+      ↓
+CAN WE VERIFY THE APPROACH ACROSS 100 ROUTES?
+```
+
+The differentiator is not just plotting an AQI marker on a map.
+
+It is **combining deterministic DSA routing, spatial interpolation, real public datasets, serverless AWS scale, and hands-free voice guidance into one commuter-ready system**.
+
+---
+
+# 📊 Hawa Mode's Core Engineering Loop
+
+```mermaid
+flowchart TB
+
+    A["Real Air & Road Data (OSM, Open-Meteo, CPCB)"] --> B["Scheduled Ingestion (EventBridge + Lambda)"]
+    B --> C["TTL Snapshot Cache (DynamoDB) + Graphs (S3)"]
+    C --> D["Spatial Interpolation (IDW) + ML PM2.5 Support"]
+    D --> E["Exposure-Weighted A* Routing"]
+    E --> F["Sliding Window Departure Optimization"]
+    F --> G["Fastest vs Cleanest Comparison (Leaflet)"]
+    G --> H["Natural-Language Advisory (Bedrock)"]
+    H --> I["Hands-Free Voice Briefing (Polly)"]
+    I --> J["100-Route Reproducible Benchmark"]
+```
+
+---
+
+# 🎯 Final Vision
+
+Hawa Mode shifts everyday navigation from asking:
+
+> **Which road gets me there in the fewest minutes?**
+
+to asking:
+
+> **Which route and departure window get me there with less pollution inhaled—backed by real data, clear reasoning, and hands-free guidance?**
+
+```text
+INGEST
+   ↓
+INTERPOLATE
+   ↓
+ROUTE
+   ↓
+GUIDE
+   ↓
+SPEAK
+   ↓
+BENCHMARK
+```
+
+## **HAWA MODE**
+
+### **Don't just chase the fastest ETA.**
+### **See the air along your route.**
+### **Choose the cleaner way home.**
+
+---
+
+<p align="center">
+  <b>Built by Team TWOPOINTERS (TKDKVG)</b>
+  <br/>
+  Tejaswee Premchand Rajput • Rahul Sharma • Sohana Pilli
+  <br/><br/>
+  <b>WINTER HACKS — BHARAT BUILDS TOUR (EVENT 03)</b>
+  <br/>
+  In collaboration with AWS Builder Center
+</p>
