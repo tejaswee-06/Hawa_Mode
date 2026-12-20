@@ -1,0 +1,30 @@
+# secrets / local config
+.env
+*.pem
+.aws/
+# python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+# local runtime data (keep folder READMEs and fixtures)
+data/raw/
+data/curated/
+data/history/
+data/fixture_store/
+data/*.sqlite3
+data/*.sqlite3-*
+cache/
+logs/
+reports/test_results*.xml
+# Generated real graph is large; commit it deliberately if the team wants it in git
+data/graph/graph.graphml
+# CPCB: the full processed CSV is rebuilt from the raw .gz (scripts/build_cpcb_dataset.py)
+data/cpcb/processed/*.csv
+data/cache/
+models/quick_smoke/
+reports/quick_smoke/
+# voice agent provisioning state (agent id + config hash, no secrets)
+data/voice_agent_state.json
