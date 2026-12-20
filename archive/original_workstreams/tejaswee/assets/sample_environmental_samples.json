@@ -1,0 +1,38 @@
+[
+  {
+    "anchor_id": "SYNTHETIC_PRIMARY_1",
+    "latitude": 19.0000,
+    "longitude": 72.8050,
+    "pm2_5": 70.0,
+    "valid_time": "2026-12-20T09:00:00+05:30",
+    "source": "synthetic-fixture",
+    "model_resolution_km": null
+  },
+  {
+    "anchor_id": "SYNTHETIC_PRIMARY_2",
+    "latitude": 19.0000,
+    "longitude": 72.8150,
+    "pm2_5": 70.0,
+    "valid_time": "2026-12-20T09:00:00+05:30",
+    "source": "synthetic-fixture",
+    "model_resolution_km": null
+  },
+  {
+    "anchor_id": "SYNTHETIC_RESIDENTIAL_1",
+    "latitude": 19.0045,
+    "longitude": 72.8050,
+    "pm2_5": 20.0,
+    "valid_time": "2026-12-20T09:00:00+05:30",
+    "source": "synthetic-fixture",
+    "model_resolution_km": null
+  },
+  {
+    "anchor_id": "SYNTHETIC_RESIDENTIAL_2",
+    "latitude": 19.0045,
+    "longitude": 72.8150,
+    "pm2_5": 20.0,
+    "valid_time": "2026-12-20T09:00:00+05:30",
+    "source": "synthetic-fixture",
+    "model_resolution_km": null
+  }
+]
