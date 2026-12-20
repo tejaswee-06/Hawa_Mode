@@ -1,0 +1,78 @@
+{
+  "generated_utc": "2026-12-20T11:17:44.284871+00:00",
+  "candidate": "hist_gradient_boosting",
+  "promoted": true,
+  "production_option": "trained_model",
+  "criteria_thresholds": {
+    "min_val_mae_gain_pct_each_horizon": 2.0,
+    "min_test_mae_gain_pct_pooled": 5.0,
+    "min_test_mae_gain_pct_each_horizon": 2.0,
+    "min_test_rmse_gain_pct_each_horizon": 0.0,
+    "bootstrap_ci95_low_must_exceed": 0.0,
+    "min_rolling_fold_win_fraction_each_horizon": 0.8,
+    "max_station_worse_fraction_each_horizon": 0.2,
+    "min_station_rows_for_gate": 2000,
+    "time_windows_must_not_degrade": true,
+    "must_beat_seasonal_persistence_each_horizon": true
+  },
+  "criteria": {
+    "validation_mae_gain_each_horizon": {
+      "passed": true,
+      "detail": ">= 2.0% at every horizon; observed {'1': 6.55, '2': 9.99, '3': 13.52, '4': 16.27, '5': 18.58, '6': 20.39}"
+    },
+    "validation_rmse_not_worse_each_horizon": {
+      "passed": true,
+      "detail": "observed {'1': 6.54, '2': 10.62, '3': 14.52, '4': 17.15, '5': 19.48, '6': 21.0}"
+    },
+    "test_mae_gain_pooled": {
+      "passed": true,
+      "detail": ">= 5.0% pooled over horizons; observed 17.43%"
+    },
+    "test_mae_gain_each_horizon": {
+      "passed": true,
+      "detail": ">= 2.0% at every horizon; observed {'1': 6.96, '2': 11.37, '3': 15.39, '4': 18.59, '5': 21.09, '6': 23.0}"
+    },
+    "test_rmse_not_worse_each_horizon": {
+      "passed": true,
+      "detail": "observed {'1': 4.64, '2': 9.68, '3': 13.71, '4': 16.86, '5': 19.04, '6': 20.66}"
+    },
+    "bootstrap_ci_excludes_zero_each_horizon": {
+      "passed": true,
+      "detail": "95% day-block bootstrap CI lower bound of MAE gain > 0; observed {'1': 0.2551, '2': 0.6274, '3': 1.0244, '4': 1.3863, '5': 1.6957, '6': 1.9777}"
+    },
+    "rolling_origin_fold_wins_each_horizon": {
+      "passed": true,
+      "detail": "candidate beats persistence in >= 80% of 5 folds at every horizon; observed {'1': '5/5', '2': '5/5', '3': '5/5', '4': '5/5', '5': '5/5', '6': '5/5'}"
+    },
+    "stations_not_worse_than_persistence": {
+      "passed": true,
+      "detail": "<= 20% of stations worse at every horizon; observed {'1': 0.0435, '2': 0.0, '3': 0.0, '4': 0.0, '5': 0.0, '6': 0.0}"
+    },
+    "time_windows_not_degraded": {
+      "passed": true,
+      "detail": "no IST time-of-day window (00-06, 06-12, 12-18, 18-24) is worse than persistence at any horizon; worst window gain 5.01%"
+    },
+    "beats_seasonal_persistence_each_horizon": {
+      "passed": true,
+      "detail": "MAE below 24h seasonal persistence at every horizon"
+    }
+  },
+  "failed_criteria": [],
+  "rationale": [
+    "hist_gradient_boosting passed all 10 pre-registered gates (validation, one-shot test, bootstrap, rolling-origin, per-station, time-of-day, seasonal baseline).",
+    "Only the candidate selected on validation is eligible; test data were used once and never for selection.",
+    "Evaluation is for KNOWN stations over FUTURE time. The station-held-out diagnostic is informational."
+  ],
+  "summary": {
+    "pooled_test_mae_gain_pct": 17.43,
+    "test_mae_gain_pct_by_horizon": {
+      "1": 6.96,
+      "2": 11.37,
+      "3": 15.39,
+      "4": 18.59,
+      "5": 21.09,
+      "6": 23.0
+    },
+    "pooled_test_rmse_gain_pct": 15.81
+  }
+}
