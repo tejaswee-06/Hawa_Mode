@@ -1,0 +1,23 @@
+# secrets / local config
+.env
+*.pem
+.aws/
+# python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+# local runtime data (keep folder READMEs and fixtures)
+data/raw/
+data/curated/
+data/history/
+data/fixture_store/
+data/*.sqlite3
+data/*.sqlite3-*
+cache/
+logs/
+reports/test_results*.xml
+# Generated real graph is large; commit it deliberately if the team wants it in git
+data/graph/graph.graphml
