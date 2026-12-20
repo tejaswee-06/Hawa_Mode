@@ -1,0 +1,8 @@
+# Geospatial extraction + local tooling (Python 3.11+). Lambda bundle needs NONE of these (stdlib + runtime boto3).
+osmnx==2.2.0
+networkx==3.7
+shapely==2.2.0
+geopandas==1.2.1
+numpy==2.5.4
+pandas==3.0.6
+boto3==1.45.5
