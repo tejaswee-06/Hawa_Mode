@@ -1,0 +1,24 @@
+# AWS Amplify Hosting build spec (monorepo: the website lives in frontend/).
+# In the Amplify console set the environment variable VITE_API_BASE_URL to the ApiUrl output of the
+# SAM stack (e.g. https://abc123.execute-api.ap-south-1.amazonaws.com). Never add ElevenLabs keys here.
+version: 1
+applications:
+  - appRoot: frontend
+    frontend:
+      phases:
+        preBuild:
+          commands:
+            - 'if [ -z "$VITE_API_BASE_URL" ]; then echo "ERROR: set VITE_API_BASE_URL in Amplify environment variables"; exit 1; fi'
+            - 'if env | grep -q "^VITE_ELEVENLABS"; then echo "ERROR: never expose ElevenLabs secrets as VITE_ variables"; exit 1; fi'
+            - npm ci --no-audit --no-fund
+        build:
+          commands:
+            - npm run voice:check
+            - npm run build
+      artifacts:
+        baseDirectory: dist
+        files:
+          - '**/*'
+      cache:
+        paths:
+          - node_modules/**/*
