@@ -1,0 +1,220 @@
+{
+  "model_version": "cpcb-pm25-v1.0",
+  "model_name": "hist_gradient_boosting",
+  "status": "production",
+  "promoted": true,
+  "promotion_note": "Passed every pre-registered gate.",
+  "created_utc": "2026-12-20T11:15:56.966391+00:00",
+  "target": "pm2_5_ug_m3 at origin + h hours (CPCB CAAQM station observations), predicted as residual from current PM2.5",
+  "forecast_horizons_hours": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "feature_order": [
+    "pm25_t0",
+    "pm25_lag1",
+    "pm25_lag2",
+    "pm25_lag3",
+    "pm25_lag6",
+    "pm25_lag12",
+    "pm25_lag24",
+    "pm25_lag48",
+    "pm25_lag168",
+    "roll_mean_6",
+    "roll_mean_24",
+    "roll_std_6",
+    "roll_std_24",
+    "roll_max_24",
+    "diff_1",
+    "diff_3",
+    "n_valid_24h",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "month_sin",
+    "month_cos",
+    "station_code"
+  ],
+  "numeric_features": [
+    "pm25_t0",
+    "pm25_lag1",
+    "pm25_lag2",
+    "pm25_lag3",
+    "pm25_lag6",
+    "pm25_lag12",
+    "pm25_lag24",
+    "pm25_lag48",
+    "pm25_lag168",
+    "roll_mean_6",
+    "roll_mean_24",
+    "roll_std_6",
+    "roll_std_24",
+    "roll_max_24",
+    "diff_1",
+    "diff_3",
+    "n_valid_24h",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "month_sin",
+    "month_cos"
+  ],
+  "categorical_feature": "station_code",
+  "weather_features": "none (CPCB extract has no weather; not fabricated)",
+  "preprocessing": "Ridge: median imputation + missing indicators + standardisation + station one-hot (inside pipeline). HistGradientBoosting: native NaN handling + native categorical station. No target scaling. Forecast = max(0, pm25_t0 + predicted_residual).",
+  "station_encoding": {
+    "site_168": 0,
+    "site_5102": 1,
+    "site_5104": 2,
+    "site_5106": 3,
+    "site_5107": 4,
+    "site_5112": 5,
+    "site_5113": 6,
+    "site_5115": 7,
+    "site_5119": 8,
+    "site_5392": 9,
+    "site_5394": 10,
+    "site_5396": 11,
+    "site_5397": 12,
+    "site_5399": 13,
+    "site_5400": 14,
+    "site_5402": 15,
+    "site_5403": 16,
+    "site_5412": 17,
+    "site_5413": 18,
+    "site_5807": 19,
+    "site_5810": 20,
+    "site_5811": 21,
+    "site_5814": 22,
+    "site_5960": 23,
+    "site_5961": 24,
+    "site_5962": 25,
+    "site_5963": 26,
+    "site_5964": 27
+  },
+  "training_data_period_ist": {
+    "first_origin": "2020-01-01 00:00:00+05:30",
+    "last_origin": "2026-11-08 23:00:00+05:30"
+  },
+  "evaluation_split": {
+    "val_start": "2024-02-09 15:00:00+05:30",
+    "test_start": "2025-06-23 20:00:00+05:30",
+    "purge_gap_hours": 6,
+    "rule": "train/val rows are used only if origin + 6h < start of the next block, so no label overlaps the next period"
+  },
+  "refit_note": "Evaluation metrics come from the train(+val)-only fits; the shipped artifact is refit on ALL available data with the same configuration.",
+  "training_configuration": {
+    "selected": "hgb_l1_fast",
+    "config": {
+      "loss": "absolute_error",
+      "learning_rate": 0.1,
+      "max_iter": 150,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 200,
+      "l2_regularization": 1.0
+    },
+    "seed": 0,
+    "quick_smoke_run": false,
+    "search_space": {
+      "ridge_alphas": [
+        0.1,
+        10.0,
+        100.0,
+        1000.0
+      ],
+      "hgb": {
+        "hgb_l2_fast": {
+          "loss": "squared_error",
+          "learning_rate": 0.1,
+          "max_iter": 150,
+          "max_leaf_nodes": 31,
+          "min_samples_leaf": 200,
+          "l2_regularization": 1.0
+        },
+        "hgb_l1_fast": {
+          "loss": "absolute_error",
+          "learning_rate": 0.1,
+          "max_iter": 150,
+          "max_leaf_nodes": 31,
+          "min_samples_leaf": 200,
+          "l2_regularization": 1.0
+        },
+        "hgb_l2_deep": {
+          "loss": "squared_error",
+          "learning_rate": 0.06,
+          "max_iter": 300,
+          "max_leaf_nodes": 63,
+          "min_samples_leaf": 300,
+          "l2_regularization": 5.0
+        }
+      },
+      "hgb_pooled": {
+        "loss": "squared_error",
+        "learning_rate": 0.08,
+        "max_iter": 250,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 300,
+        "l2_regularization": 3.0
+      },
+      "rf": {
+        "n_estimators": 60,
+        "max_depth": 14,
+        "min_samples_leaf": 40,
+        "max_features": 0.5,
+        "train_stride": 6
+      }
+    }
+  },
+  "dataset_fingerprint": {
+    "file": "mumbai_cpcb_pm25_hourly.csv",
+    "size_bytes": 286286593,
+    "sha256_head_tail_size": "9e12c10ca613b06aeb111ee6073bab98751160b04b76b674bcdcdba8f2df864b",
+    "rows": 1014046,
+    "stations": 28,
+    "per_station_rows_sha256": "4c3da99928a3a90c8dd40ed62e8f34c2f395c741d865c14be02a6791e45828cd"
+  },
+  "expected_inference_input": {
+    "format": "table with columns station_id (str, one of station_encoding), valid_time (ISO-8601; naive = Asia/Kolkata), pm2_5_ug_m3 (float >= 0 or null)",
+    "history": "hourly observations per station; >= 7 days recommended (lags up to 168h; missing lags are tolerated)",
+    "origin": "the latest observation hour of each station (or an explicit origin hour that has an observation)",
+    "output": "pm2_5_ug_m3 forecasts for +1..+6 h per station"
+  },
+  "licence": "Data: XKDR India Air Quality Database / CPCB CAAQM, CC BY 4.0 (attribute XKDR Forum and CPCB CAAQM).",
+  "validation_summary": {
+    "pooled_test_mae_gain_pct": 17.43,
+    "test_mae_gain_pct_by_horizon": {
+      "1": 6.96,
+      "2": 11.37,
+      "3": 15.39,
+      "4": 18.59,
+      "5": 21.09,
+      "6": 23.0
+    },
+    "pooled_test_rmse_gain_pct": 15.81
+  },
+  "runtime_compatibility": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "packages": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.8.0",
+      "joblib": "1.5.3",
+      "matplotlib": "3.10.8",
+      "fastapi": "0.128.2",
+      "pydantic": "2.13.5"
+    }
+  },
+  "release_notes": {
+    "trained_on_real_cpcb": true,
+    "training_run": "full_non_quick_run",
+    "promotion_gates_passed": 10,
+    "note": "Evaluation metrics are chronological out-of-sample metrics; final artifact refit on all available CPCB data."
+  }
+}
