@@ -1,0 +1,4757 @@
+{
+  "benchmark_version": "1.0",
+  "data_mode": "fixture",
+  "is_fixture": true,
+  "warning": "FIXTURE/SYNTHETIC DATA: these numbers exercise the code only. They are NOT Mumbai results.",
+  "config": {
+    "seed": 42,
+    "n_pairs": 100,
+    "min_od_straight_line_m": 1000.0,
+    "tolerance_relative": 0.1,
+    "departure_utc": "2026-12-20T14:15:19Z",
+    "graph_version": "f93e3c284147",
+    "graph_source": "osm-xml FIXTURE (synthetic_corridor_FIXTURE.osm)",
+    "snapshot_retrieved_at": "2026-12-20T14:11:18Z",
+    "snapshot_sources": [
+      "SYNTHETIC-FIXTURE"
+    ],
+    "road_multipliers": "data/config/road_model.json (unchanged)"
+  },
+  "started_at": "2026-12-20T14:15:19Z",
+  "summary": {
+    "pairs_requested": 100,
+    "pairs_sampled": 100,
+    "pairs_succeeded": 100,
+    "failure_rate": 0.0,
+    "same_route_share": 0.15,
+    "frozen_snapshot_objective": {
+      "exposure_change_percent": {
+        "n": 100,
+        "mean": 5.191977752505471,
+        "median": 2.3140071975945258,
+        "p95": 22.12844916811166,
+        "min": 0.0,
+        "max": 36.18105851572642
+      },
+      "negative_cases": 0,
+      "lower_exposure_share": 0.85,
+      "no_meaningful_difference_share": 0.83,
+      "pairs_with_exposure": 100
+    },
+    "time_dependent_evaluation": {
+      "exposure_change_percent": {
+        "n": 100,
+        "mean": 4.906732523251235,
+        "median": 1.6995418563144327,
+        "p95": 22.113799317121472,
+        "min": -0.2994313770885525,
+        "max": 36.07647118063765
+      },
+      "negative_cases": 7,
+      "lower_exposure_share": 0.78,
+      "no_meaningful_difference_share": 0.84,
+      "pairs_with_exposure": 100
+    },
+    "time_penalty_min": {
+      "n": 100,
+      "mean": 5.714351239730864,
+      "median": 4.417048673897638,
+      "p95": 16.12259698664833,
+      "min": 0.0,
+      "max": 19.11177914737485
+    },
+    "time_penalty_percent": {
+      "n": 100,
+      "mean": 37.20543447027015,
+      "median": 41.760887144263705,
+      "p95": 70.75498284471489,
+      "min": 0.0,
+      "max": 77.1038785831569
+    },
+    "latency_ms": {
+      "p50": 0.37756600005423024,
+      "p95": 0.6893461999936789,
+      "boundary": "route engine only (fastest A* + cleanest A* + both evaluations); data already cached"
+    },
+    "astar_explored_nodes": {
+      "fastest": {
+        "n": 100,
+        "mean": 51.03,
+        "median": 37.0,
+        "p95": 134.1,
+        "min": 5,
+        "max": 189
+      },
+      "cleanest": {
+        "n": 100,
+        "mean": 99.98,
+        "median": 82.0,
+        "p95": 213.0,
+        "min": 6,
+        "max": 227
+      }
+    },
+    "coverage_time_fraction": {
+      "fastest": {
+        "n": 100,
+        "mean": 1.0,
+        "median": 1.0,
+        "p95": 1.0000000000000002,
+        "min": 0.9999999999999999,
+        "max": 1.0000000000000004
+      },
+      "cleanest": {
+        "n": 100,
+        "mean": 1.0,
+        "median": 1.0,
+        "p95": 1.0000000000000002,
+        "min": 0.9999999999999998,
+        "max": 1.0000000000000004
+      }
+    },
+    "dijkstra_verification": {
+      "fastest_optimal_pairs": 100,
+      "cleanest_optimal_pairs": 100,
+      "pairs_checked": 100,
+      "dijkstra_explored_nodes": {
+        "fastest": {
+          "n": 100,
+          "mean": 124.86,
+          "median": 127.0,
+          "p95": 221.1,
+          "min": 24,
+          "max": 234
+        },
+        "cleanest": {
+          "n": 100,
+          "mean": 123.93,
+          "median": 122.0,
+          "p95": 223.05,
+          "min": 14,
+          "max": 235
+        }
+      }
+    }
+  },
+  "failures": [],
+  "pairs": [
+    {
+      "pair": 0,
+      "origin_node": "3005",
+      "destination_node": "1306",
+      "origin": [
+        19.133931,
+        72.843286
+      ],
+      "destination": [
+        19.06769,
+        72.847143
+      ],
+      "straight_line_m": 7376.813997407013,
+      "latency_ms": 0.7749229999944873,
+      "fastest": {
+        "duration_s": 1196.05438337802,
+        "distance_m": 7771.021773115982,
+        "exposure_frozen": 13.456301389417769,
+        "exposure_time_dependent": 13.589401515519262,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 111,
+        "runtime_ms": 0.11804099995060824
+      },
+      "cleanest": {
+        "duration_s": 1618.4704995743284,
+        "distance_m": 7770.897745305338,
+        "exposure_frozen": 13.42713711689882,
+        "exposure_time_dependent": 13.598895728244644,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 154,
+        "runtime_ms": 0.11606499992922181,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1196.0543833780202,
+        "cleanest_cost": 13.427137116898821,
+        "fastest_explored_nodes": 218,
+        "cleanest_explored_nodes": 203,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 1,
+      "origin_node": "1100",
+      "destination_node": "3307",
+      "origin": [
+        19.059897,
+        72.824
+      ],
+      "destination": [
+        19.145621,
+        72.851
+      ],
+      "straight_line_m": 9945.296391065242,
+      "latency_ms": 0.7512770000630553,
+      "fastest": {
+        "duration_s": 1725.9750404679182,
+        "distance_m": 12368.93310440674,
+        "exposure_frozen": 21.90543627380678,
+        "exposure_time_dependent": 22.27886047082685,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 174,
+        "runtime_ms": 0.13070399995740445
+      },
+      "cleanest": {
+        "duration_s": 2692.063695645146,
+        "distance_m": 12369.114403683057,
+        "exposure_frozen": 20.974659948005247,
+        "exposure_time_dependent": 21.518935559371176,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 200,
+        "runtime_ms": 0.1286819999677391,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1725.9750404679182,
+        "cleanest_cost": 20.974659948005247,
+        "fastest_explored_nodes": 214,
+        "cleanest_explored_nodes": 209,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 2,
+      "origin_node": "1703",
+      "destination_node": "1405",
+      "origin": [
+        19.083276,
+        72.835571
+      ],
+      "destination": [
+        19.071586,
+        72.843286
+      ],
+      "straight_line_m": 1531.987313132047,
+      "latency_ms": 0.22790800005623169,
+      "fastest": {
+        "duration_s": 290.59879559590104,
+        "distance_m": 2110.633961465276,
+        "exposure_frozen": 3.2987776043620114,
+        "exposure_time_dependent": 3.305584540863859,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 11,
+        "runtime_ms": 0.021537000066018663
+      },
+      "cleanest": {
+        "duration_s": 338.4105259291789,
+        "distance_m": 2110.653028650963,
+        "exposure_frozen": 3.2121573384347952,
+        "exposure_time_dependent": 3.2187440389269186,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 22,
+        "runtime_ms": 0.02736500005084963,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 290.59879559590104,
+        "cleanest_cost": 3.2121573384347952,
+        "fastest_explored_nodes": 42,
+        "cleanest_explored_nodes": 44,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 3,
+      "origin_node": "3306",
+      "destination_node": "1304",
+      "origin": [
+        19.145621,
+        72.847143
+      ],
+      "destination": [
+        19.06769,
+        72.839429
+      ],
+      "straight_line_m": 8703.365362492737,
+      "latency_ms": 0.580749999926411,
+      "fastest": {
+        "duration_s": 1381.1314699978257,
+        "distance_m": 10286.593440454439,
+        "exposure_frozen": 18.03630924499454,
+        "exposure_time_dependent": 18.257110673930185,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 93,
+        "runtime_ms": 0.08107700000437035
+      },
+      "cleanest": {
+        "duration_s": 2132.154120148802,
+        "distance_m": 9476.240533994673,
+        "exposure_frozen": 16.406416436160512,
+        "exposure_time_dependent": 16.704261035543347,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 186,
+        "runtime_ms": 0.14235500009363022,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1381.131469997826,
+        "cleanest_cost": 16.40641643616051,
+        "fastest_explored_nodes": 205,
+        "cleanest_explored_nodes": 204,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 4,
+      "origin_node": "3806",
+      "destination_node": "2705",
+      "origin": [
+        19.165103,
+        72.847143
+      ],
+      "destination": [
+        19.122241,
+        72.843286
+      ],
+      "straight_line_m": 4783.233969250854,
+      "latency_ms": 0.33195700007127016,
+      "fastest": {
+        "duration_s": 806.0561751417583,
+        "distance_m": 5171.153115714262,
+        "exposure_frozen": 10.771467790049037,
+        "exposure_time_dependent": 10.847552569168347,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 27,
+        "runtime_ms": 0.033983999969677825
+      },
+      "cleanest": {
+        "duration_s": 1145.2984650292756,
+        "distance_m": 5171.25833051614,
+        "exposure_frozen": 10.41916957304072,
+        "exposure_time_dependent": 10.52111611305975,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 73,
+        "runtime_ms": 0.054077000072538794,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 806.0561751417583,
+        "cleanest_cost": 10.419169573040719,
+        "fastest_explored_nodes": 83,
+        "cleanest_explored_nodes": 86,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 5,
+      "origin_node": "1300",
+      "destination_node": "2901",
+      "origin": [
+        19.06769,
+        72.824
+      ],
+      "destination": [
+        19.130034,
+        72.827857
+      ],
+      "straight_line_m": 6944.182278659337,
+      "latency_ms": 0.5400659999850177,
+      "fastest": {
+        "duration_s": 1248.6102730734874,
+        "distance_m": 8958.724893056446,
+        "exposure_frozen": 15.032589785278889,
+        "exposure_time_dependent": 15.208761330563444,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 89,
+        "runtime_ms": 0.07405999997445178
+      },
+      "cleanest": {
+        "duration_s": 1650.9812696645781,
+        "distance_m": 7337.6945318425705,
+        "exposure_frozen": 12.148450320239203,
+        "exposure_time_dependent": 12.336519076120185,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 123,
+        "runtime_ms": 0.09862900003554387,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1248.6102730734874,
+        "cleanest_cost": 12.148450320239204,
+        "fastest_explored_nodes": 158,
+        "cleanest_explored_nodes": 137,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 6,
+      "origin_node": "2306",
+      "destination_node": "1102",
+      "origin": [
+        19.106655,
+        72.847143
+      ],
+      "destination": [
+        19.059897,
+        72.831714
+      ],
+      "straight_line_m": 5446.196916472326,
+      "latency_ms": 0.4768900000726717,
+      "fastest": {
+        "duration_s": 965.2105568909245,
+        "distance_m": 6820.509737119413,
+        "exposure_frozen": 10.782612010704531,
+        "exposure_time_dependent": 10.874760456730483,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 66,
+        "runtime_ms": 0.06071600000723265
+      },
+      "cleanest": {
+        "duration_s": 1443.6877349092233,
+        "distance_m": 6820.776800412292,
+        "exposure_frozen": 10.556638189731835,
+        "exposure_time_dependent": 10.692232477495663,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 125,
+        "runtime_ms": 0.08623999997325882,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 965.2105568909246,
+        "cleanest_cost": 10.556638189731837,
+        "fastest_explored_nodes": 191,
+        "cleanest_explored_nodes": 179,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 7,
+      "origin_node": "1701",
+      "destination_node": "1705",
+      "origin": [
+        19.083276,
+        72.827857
+      ],
+      "destination": [
+        19.083276,
+        72.843286
+      ],
+      "straight_line_m": 1621.3454483261373,
+      "latency_ms": 0.18081199993957853,
+      "fastest": {
+        "duration_s": 291.8421899484797,
+        "distance_m": 1621.3454997137758,
+        "exposure_frozen": 2.577628192063351,
+        "exposure_time_dependent": 2.582984510379246,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 5,
+        "runtime_ms": 0.015748000009807583
+      },
+      "cleanest": {
+        "duration_s": 291.8421899484797,
+        "distance_m": 1621.3454997137758,
+        "exposure_frozen": 2.577628192063351,
+        "exposure_time_dependent": 2.582984510379246,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 9,
+        "runtime_ms": 0.0177359999042892,
+        "c_min": 21.631943041047236
+      },
+      "same_route": true,
+      "dijkstra": {
+        "fastest_cost": 291.8421899484797,
+        "cleanest_cost": 2.577628192063351,
+        "fastest_explored_nodes": 24,
+        "cleanest_explored_nodes": 20,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 8,
+      "origin_node": "2603",
+      "destination_node": "2904",
+      "origin": [
+        19.118345,
+        72.835571
+      ],
+      "destination": [
+        19.130034,
+        72.839429
+      ],
+      "straight_line_m": 1361.4897731692372,
+      "latency_ms": 0.21236700001736608,
+      "fastest": {
+        "duration_s": 247.1637536071608,
+        "distance_m": 1705.0599272914408,
+        "exposure_frozen": 3.1850847107757425,
+        "exposure_time_dependent": 3.1898173359369575,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 6,
+        "runtime_ms": 0.017208000031132542
+      },
+      "cleanest": {
+        "duration_s": 383.6449349999677,
+        "distance_m": 1705.0885999998568,
+        "exposure_frozen": 3.14417391840659,
+        "exposure_time_dependent": 3.152912703751486,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 18,
+        "runtime_ms": 0.02529100004267093,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 247.1637536071608,
+        "cleanest_cost": 3.14417391840659,
+        "fastest_explored_nodes": 30,
+        "cleanest_explored_nodes": 39,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 9,
+      "origin_node": "1100",
+      "destination_node": "2801",
+      "origin": [
+        19.059897,
+        72.824
+      ],
+      "destination": [
+        19.126138,
+        72.827857
+      ],
+      "straight_line_m": 7376.815045909881,
+      "latency_ms": 0.47798200000670477,
+      "fastest": {
+        "duration_s": 1311.109271334646,
+        "distance_m": 9392.157013629956,
+        "exposure_frozen": 15.16139822792854,
+        "exposure_time_dependent": 15.351842341066204,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 94,
+        "runtime_ms": 0.0762129999429817
+      },
+      "cleanest": {
+        "duration_s": 1748.4841858524571,
+        "distance_m": 7771.040826010921,
+        "exposure_frozen": 12.499042682542866,
+        "exposure_time_dependent": 12.706009698993277,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 115,
+        "runtime_ms": 0.08847600008721201,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1311.109271334646,
+        "cleanest_cost": 12.499042682542864,
+        "fastest_explored_nodes": 152,
+        "cleanest_explored_nodes": 129,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 10,
+      "origin_node": "1604",
+      "destination_node": "3301",
+      "origin": [
+        19.079379,
+        72.839429
+      ],
+      "destination": [
+        19.145621,
+        72.827857
+      ],
+      "straight_line_m": 7465.453833148989,
+      "latency_ms": 0.5501919999915117,
+      "fastest": {
+        "duration_s": 1157.4355116023899,
+        "distance_m": 8581.524039504264,
+        "exposure_frozen": 15.2809438026072,
+        "exposure_time_dependent": 15.442652809404727,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 85,
+        "runtime_ms": 0.09552400001666683
+      },
+      "cleanest": {
+        "duration_s": 1839.9203396872017,
+        "distance_m": 8581.810599425693,
+        "exposure_frozen": 14.915960422237575,
+        "exposure_time_dependent": 15.1655345302531,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 181,
+        "runtime_ms": 0.13695400002688984,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1157.4355116023899,
+        "cleanest_cost": 14.915960422237577,
+        "fastest_explored_nodes": 192,
+        "cleanest_explored_nodes": 192,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 11,
+      "origin_node": "3100",
+      "destination_node": "3205",
+      "origin": [
+        19.137828,
+        72.824
+      ],
+      "destination": [
+        19.141724,
+        72.843286
+      ],
+      "straight_line_m": 2071.7632251998716,
+      "latency_ms": 0.21733099993070937,
+      "fastest": {
+        "duration_s": 462.14268789308295,
+        "distance_m": 2459.155365636393,
+        "exposure_frozen": 4.912003155009032,
+        "exposure_time_dependent": 4.9308015625994,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 17,
+        "runtime_ms": 0.023851999912949395
+      },
+      "cleanest": {
+        "duration_s": 535.0860549681496,
+        "distance_m": 2459.193615194988,
+        "exposure_frozen": 4.872077415480796,
+        "exposure_time_dependent": 4.89352393592811,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 27,
+        "runtime_ms": 0.027143000011164986,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 462.14268789308295,
+        "cleanest_cost": 4.872077415480796,
+        "fastest_explored_nodes": 40,
+        "cleanest_explored_nodes": 43,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 12,
+      "origin_node": "2705",
+      "destination_node": "2305",
+      "origin": [
+        19.122241,
+        72.843286
+      ],
+      "destination": [
+        19.106655,
+        72.843286
+      ],
+      "straight_line_m": 1733.0865205199182,
+      "latency_ms": 0.18468700000084937,
+      "fastest": {
+        "duration_s": 259.9629862387983,
+        "distance_m": 1733.0865749253217,
+        "exposure_frozen": 3.1707203487633002,
+        "exposure_time_dependent": 3.1765423034197005,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 5,
+        "runtime_ms": 0.01576599993313721
+      },
+      "cleanest": {
+        "duration_s": 259.9629862387983,
+        "distance_m": 1733.0865749253217,
+        "exposure_frozen": 3.1707203487633002,
+        "exposure_time_dependent": 3.1765423034197005,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 15,
+        "runtime_ms": 0.02164500006074377,
+        "c_min": 21.631943041047236
+      },
+      "same_route": true,
+      "dijkstra": {
+        "fastest_cost": 259.9629862387983,
+        "cleanest_cost": 3.1707203487633002,
+        "fastest_explored_nodes": 30,
+        "cleanest_explored_nodes": 33,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 13,
+      "origin_node": "1702",
+      "destination_node": "2404",
+      "origin": [
+        19.083276,
+        72.831714
+      ],
+      "destination": [
+        19.110552,
+        72.839429
+      ],
+      "straight_line_m": 3139.425962520988,
+      "latency_ms": 0.2847830000973772,
+      "fastest": {
+        "duration_s": 528.1140550430364,
+        "distance_m": 3843.615580448508,
+        "exposure_frozen": 6.375055883976443,
+        "exposure_time_dependent": 6.403249638314874,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 19,
+        "runtime_ms": 0.029254999958538974
+      },
+      "cleanest": {
+        "duration_s": 819.322740119138,
+        "distance_m": 3843.6537797904275,
+        "exposure_frozen": 6.321095320931446,
+        "exposure_time_dependent": 6.364809972275311,
+        "coverage_time_fraction": 0.9999999999999999,
+        "explored_nodes": 66,
+        "runtime_ms": 0.05868800008101971,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 528.1140550430364,
+        "cleanest_cost": 6.321095320931446,
+        "fastest_explored_nodes": 92,
+        "cleanest_explored_nodes": 111,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 14,
+      "origin_node": "2900",
+      "destination_node": "1901",
+      "origin": [
+        19.130034,
+        72.824
+      ],
+      "destination": [
+        19.091069,
+        72.827857
+      ],
+      "straight_line_m": 4351.6264392343965,
+      "latency_ms": 0.4254149999951551,
+      "fastest": {
+        "duration_s": 975.8139241493766,
+        "distance_m": 6358.885111409773,
+        "exposure_frozen": 11.19505756920456,
+        "exposure_time_dependent": 11.291505777988935,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 65,
+        "runtime_ms": 0.05557500003305904
+      },
+      "cleanest": {
+        "duration_s": 1027.0572318642226,
+        "distance_m": 4738.007465777965,
+        "exposure_frozen": 8.251002502317302,
+        "exposure_time_dependent": 8.32377229256851,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 60,
+        "runtime_ms": 0.04754499991577177,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 975.8139241493766,
+        "cleanest_cost": 8.251002502317302,
+        "fastest_explored_nodes": 167,
+        "cleanest_explored_nodes": 110,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 15,
+      "origin_node": "1002",
+      "destination_node": "3404",
+      "origin": [
+        19.056,
+        72.831714
+      ],
+      "destination": [
+        19.149517,
+        72.839429
+      ],
+      "straight_line_m": 10430.178955722387,
+      "latency_ms": 0.5579539999871486,
+      "fastest": {
+        "duration_s": 1399.824070972454,
+        "distance_m": 11209.260219560758,
+        "exposure_frozen": 19.026281736821822,
+        "exposure_time_dependent": 19.281090918304884,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 50,
+        "runtime_ms": 0.05611099993529933
+      },
+      "cleanest": {
+        "duration_s": 2431.1394874135563,
+        "distance_m": 11209.451255987104,
+        "exposure_frozen": 18.900441169952582,
+        "exposure_time_dependent": 19.338451704909442,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 184,
+        "runtime_ms": 0.13016299999435432,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1399.8240709724544,
+        "cleanest_cost": 18.900441169952582,
+        "fastest_explored_nodes": 184,
+        "cleanest_explored_nodes": 193,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 16,
+      "origin_node": "3600",
+      "destination_node": "1502",
+      "origin": [
+        19.15731,
+        72.824
+      ],
+      "destination": [
+        19.075483,
+        72.831714
+      ],
+      "straight_line_m": 9134.783651739004,
+      "latency_ms": 0.5383860000165441,
+      "fastest": {
+        "duration_s": 1380.450443369104,
+        "distance_m": 10719.503746641487,
+        "exposure_frozen": 19.499224239984084,
+        "exposure_time_dependent": 19.741365936816457,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 44,
+        "runtime_ms": 0.05177800005640165
+      },
+      "cleanest": {
+        "duration_s": 2190.607540951322,
+        "distance_m": 9909.34217283174,
+        "exposure_frozen": 17.566505244127846,
+        "exposure_time_dependent": 17.899355939253958,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 165,
+        "runtime_ms": 0.10720099999161903,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1380.450443369104,
+        "cleanest_cost": 17.566505244127846,
+        "fastest_explored_nodes": 181,
+        "cleanest_explored_nodes": 183,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 17,
+      "origin_node": "3204",
+      "destination_node": "2306",
+      "origin": [
+        19.141724,
+        72.839429
+      ],
+      "destination": [
+        19.106655,
+        72.847143
+      ],
+      "straight_line_m": 3982.8234261334746,
+      "latency_ms": 0.3457289999460045,
+      "fastest": {
+        "duration_s": 749.0369848896106,
+        "distance_m": 4709.920100776049,
+        "exposure_frozen": 9.013491851646094,
+        "exposure_time_dependent": 9.068551486962733,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 59,
+        "runtime_ms": 0.050635999969017575
+      },
+      "cleanest": {
+        "duration_s": 1059.7513728394622,
+        "distance_m": 4710.00610150872,
+        "exposure_frozen": 8.737694772450107,
+        "exposure_time_dependent": 8.815173828608089,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 89,
+        "runtime_ms": 0.06513300002097822,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 749.0369848896106,
+        "cleanest_cost": 8.737694772450105,
+        "fastest_explored_nodes": 142,
+        "cleanest_explored_nodes": 131,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 18,
+      "origin_node": "3405",
+      "destination_node": "2100",
+      "origin": [
+        19.149517,
+        72.843286
+      ],
+      "destination": [
+        19.098862,
+        72.824
+      ],
+      "straight_line_m": 5985.928088100428,
+      "latency_ms": 0.5063669999572085,
+      "fastest": {
+        "duration_s": 1112.1267670281425,
+        "distance_m": 7658.812922408604,
+        "exposure_frozen": 14.271126584119735,
+        "exposure_time_dependent": 14.402752854076711,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 115,
+        "runtime_ms": 0.08570799991503009
+      },
+      "cleanest": {
+        "duration_s": 1723.258697759895,
+        "distance_m": 7658.927545599534,
+        "exposure_frozen": 14.078585479538585,
+        "exposure_time_dependent": 14.28665291411404,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 154,
+        "runtime_ms": 0.10292299998582166,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1112.1267670281425,
+        "cleanest_cost": 14.078585479538587,
+        "fastest_explored_nodes": 170,
+        "cleanest_explored_nodes": 166,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 19,
+      "origin_node": "1304",
+      "destination_node": "1301",
+      "origin": [
+        19.06769,
+        72.839429
+      ],
+      "destination": [
+        19.06769,
+        72.827857
+      ],
+      "straight_line_m": 1216.1497522271445,
+      "latency_ms": 0.16540299998268893,
+      "fastest": {
+        "duration_s": 273.6337028850235,
+        "distance_m": 1216.1497906001048,
+        "exposure_frozen": 1.7286985842084426,
+        "exposure_time_dependent": 1.7316552163845698,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 8,
+        "runtime_ms": 0.018355000065639615
+      },
+      "cleanest": {
+        "duration_s": 273.6337028850235,
+        "distance_m": 1216.1497906001048,
+        "exposure_frozen": 1.7286985842084426,
+        "exposure_time_dependent": 1.7316552163845698,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 6,
+        "runtime_ms": 0.014603000067836547,
+        "c_min": 21.631943041047236
+      },
+      "same_route": true,
+      "dijkstra": {
+        "fastest_cost": 273.6337028850235,
+        "cleanest_cost": 1.7286985842084426,
+        "fastest_explored_nodes": 26,
+        "cleanest_explored_nodes": 14,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 20,
+      "origin_node": "2203",
+      "destination_node": "1302",
+      "origin": [
+        19.102759,
+        72.835571
+      ],
+      "destination": [
+        19.06769,
+        72.831714
+      ],
+      "straight_line_m": 3920.5069497507143,
+      "latency_ms": 0.29521099997964484,
+      "fastest": {
+        "duration_s": 559.1433991667125,
+        "distance_m": 4304.848623265339,
+        "exposure_frozen": 6.687935429776547,
+        "exposure_time_dependent": 6.716466019977694,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 22,
+        "runtime_ms": 0.029479000090759655
+      },
+      "cleanest": {
+        "duration_s": 559.1433991667125,
+        "distance_m": 4304.848623265339,
+        "exposure_frozen": 6.687935429776547,
+        "exposure_time_dependent": 6.716466019977694,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 65,
+        "runtime_ms": 0.051206999955866195,
+        "c_min": 21.631943041047236
+      },
+      "same_route": true,
+      "dijkstra": {
+        "fastest_cost": 559.1433991667125,
+        "cleanest_cost": 6.687935429776547,
+        "fastest_explored_nodes": 127,
+        "cleanest_explored_nodes": 114,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 21,
+      "origin_node": "2105",
+      "destination_node": "3702",
+      "origin": [
+        19.098862,
+        72.843286
+      ],
+      "destination": [
+        19.161207,
+        72.831714
+      ],
+      "straight_line_m": 7038.243377415657,
+      "latency_ms": 0.5066469999519541,
+      "fastest": {
+        "duration_s": 1063.7295154181775,
+        "distance_m": 8148.206377039339,
+        "exposure_frozen": 15.49877228810899,
+        "exposure_time_dependent": 15.656718180275332,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 60,
+        "runtime_ms": 0.059719999967455806
+      },
+      "cleanest": {
+        "duration_s": 1833.3851413304521,
+        "distance_m": 8148.378405913119,
+        "exposure_frozen": 15.212419557669842,
+        "exposure_time_dependent": 15.47384017131898,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 195,
+        "runtime_ms": 0.14405599995370721,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1063.7295154181777,
+        "cleanest_cost": 15.21241955766984,
+        "fastest_explored_nodes": 212,
+        "cleanest_explored_nodes": 220,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 22,
+      "origin_node": "2102",
+      "destination_node": "2904",
+      "origin": [
+        19.098862,
+        72.831714
+      ],
+      "destination": [
+        19.130034,
+        72.839429
+      ],
+      "straight_line_m": 3559.6886651869063,
+      "latency_ms": 0.37950000000819273,
+      "fastest": {
+        "duration_s": 598.3195993058599,
+        "distance_m": 4276.745689067126,
+        "exposure_frozen": 7.658343090839299,
+        "exposure_time_dependent": 7.698396958190655,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 21,
+        "runtime_ms": 0.028143999998064828
+      },
+      "cleanest": {
+        "duration_s": 962.2849759649262,
+        "distance_m": 4276.822115399672,
+        "exposure_frozen": 7.594180774722493,
+        "exposure_time_dependent": 7.6580620023683785,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 83,
+        "runtime_ms": 0.07603599999583821,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 598.3195993058599,
+        "cleanest_cost": 7.594180774722492,
+        "fastest_explored_nodes": 109,
+        "cleanest_explored_nodes": 137,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 23,
+      "origin_node": "1805",
+      "destination_node": "3600",
+      "origin": [
+        19.087172,
+        72.843286
+      ],
+      "destination": [
+        19.15731,
+        72.824
+      ],
+      "straight_line_m": 8057.903387640291,
+      "latency_ms": 0.6634940000367351,
+      "fastest": {
+        "duration_s": 1311.2797895958238,
+        "distance_m": 9825.083291579871,
+        "exposure_frozen": 18.25834935483026,
+        "exposure_time_dependent": 18.48005851094258,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 134,
+        "runtime_ms": 0.10674300006030535
+      },
+      "cleanest": {
+        "duration_s": 2171.765364373262,
+        "distance_m": 9825.599165818141,
+        "exposure_frozen": 17.45002985996655,
+        "exposure_time_dependent": 17.808873948203043,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 214,
+        "runtime_ms": 0.151579999965179,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1311.2797895958238,
+        "cleanest_cost": 17.450029859966545,
+        "fastest_explored_nodes": 224,
+        "cleanest_explored_nodes": 221,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 24,
+      "origin_node": "1105",
+      "destination_node": "3304",
+      "origin": [
+        19.059897,
+        72.843286
+      ],
+      "destination": [
+        19.145621,
+        72.839429
+      ],
+      "straight_line_m": 9540.69815270828,
+      "latency_ms": 0.5940549999650102,
+      "fastest": {
+        "duration_s": 1393.9787004437298,
+        "distance_m": 10748.170308344881,
+        "exposure_frozen": 18.198819785520676,
+        "exposure_time_dependent": 18.446561204390814,
+        "coverage_time_fraction": 1.0000000000000004,
+        "explored_nodes": 91,
+        "runtime_ms": 0.07903899995653774
+      },
+      "cleanest": {
+        "duration_s": 2235.9272944973145,
+        "distance_m": 9937.454642210285,
+        "exposure_frozen": 16.910067774153614,
+        "exposure_time_dependent": 17.275731554493092,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 170,
+        "runtime_ms": 0.13002100001813233,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1393.9787004437305,
+        "cleanest_cost": 16.910067774153614,
+        "fastest_explored_nodes": 180,
+        "cleanest_explored_nodes": 179,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 25,
+      "origin_node": "2407",
+      "destination_node": "2703",
+      "origin": [
+        19.110552,
+        72.851
+      ],
+      "destination": [
+        19.122241,
+        72.835571
+      ],
+      "straight_line_m": 2077.7591492308547,
+      "latency_ms": 0.23461599994334392,
+      "fastest": {
+        "duration_s": 444.61481894809424,
+        "distance_m": 2920.7994273850263,
+        "exposure_frozen": 5.950893937153958,
+        "exposure_time_dependent": 5.9722233722303955,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 16,
+        "runtime_ms": 0.023425999984283408
+      },
+      "cleanest": {
+        "duration_s": 520.7137354729049,
+        "distance_m": 2920.837624472856,
+        "exposure_frozen": 5.195669227270785,
+        "exposure_time_dependent": 5.221439776927641,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 29,
+        "runtime_ms": 0.03204200004347513,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 444.61481894809424,
+        "cleanest_cost": 5.195669227270786,
+        "fastest_explored_nodes": 37,
+        "cleanest_explored_nodes": 53,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 26,
+      "origin_node": "1401",
+      "destination_node": "2202",
+      "origin": [
+        19.071586,
+        72.827857
+      ],
+      "destination": [
+        19.102759,
+        72.831714
+      ],
+      "straight_line_m": 3489.8989869969564,
+      "latency_ms": 0.3075849999731872,
+      "fastest": {
+        "duration_s": 655.9994652677689,
+        "distance_m": 4682.205088528095,
+        "exposure_frozen": 7.4601235371646695,
+        "exposure_time_dependent": 7.5057051538831665,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 28,
+        "runtime_ms": 0.03516100002798339
+      },
+      "cleanest": {
+        "duration_s": 871.1151860341004,
+        "distance_m": 3871.6230490404455,
+        "exposure_frozen": 6.092700681415707,
+        "exposure_time_dependent": 6.138543457688295,
+        "coverage_time_fraction": 0.9999999999999999,
+        "explored_nodes": 53,
+        "runtime_ms": 0.05260000000362197,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 655.9994652677689,
+        "cleanest_cost": 6.092700681415707,
+        "fastest_explored_nodes": 87,
+        "cleanest_explored_nodes": 86,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 27,
+      "origin_node": "1206",
+      "destination_node": "2707",
+      "origin": [
+        19.063793,
+        72.847143
+      ],
+      "destination": [
+        19.122241,
+        72.851
+      ],
+      "straight_line_m": 6511.754627001822,
+      "latency_ms": 0.4779480000252079,
+      "fastest": {
+        "duration_s": 1193.7112096563515,
+        "distance_m": 7714.917318120508,
+        "exposure_frozen": 13.069135570711726,
+        "exposure_time_dependent": 13.213865772883562,
+        "coverage_time_fraction": 1.0000000000000004,
+        "explored_nodes": 99,
+        "runtime_ms": 0.08061900007305667
+      },
+      "cleanest": {
+        "duration_s": 1193.7112096563515,
+        "distance_m": 7714.917318120508,
+        "exposure_frozen": 13.069135570711726,
+        "exposure_time_dependent": 13.213865772883562,
+        "coverage_time_fraction": 1.0000000000000004,
+        "explored_nodes": 131,
+        "runtime_ms": 0.1057740000760532,
+        "c_min": 21.631943041047236
+      },
+      "same_route": true,
+      "dijkstra": {
+        "fastest_cost": 1193.711209656352,
+        "cleanest_cost": 13.069135570711726,
+        "fastest_explored_nodes": 148,
+        "cleanest_explored_nodes": 141,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 28,
+      "origin_node": "1905",
+      "destination_node": "3606",
+      "origin": [
+        19.091069,
+        72.843286
+      ],
+      "destination": [
+        19.15731,
+        72.847143
+      ],
+      "straight_line_m": 7376.8108497225185,
+      "latency_ms": 0.5831480000324518,
+      "fastest": {
+        "duration_s": 1196.004962486119,
+        "distance_m": 7770.802124707414,
+        "exposure_frozen": 14.979555287240355,
+        "exposure_time_dependent": 15.143231952341527,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 106,
+        "runtime_ms": 0.09080499989977397
+      },
+      "cleanest": {
+        "duration_s": 1196.004962486119,
+        "distance_m": 7770.802124707414,
+        "exposure_frozen": 14.979555287240355,
+        "exposure_time_dependent": 15.143231952341527,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 192,
+        "runtime_ms": 0.1715099999728409,
+        "c_min": 21.631943041047236
+      },
+      "same_route": true,
+      "dijkstra": {
+        "fastest_cost": 1196.004962486119,
+        "cleanest_cost": 14.979555287240354,
+        "fastest_explored_nodes": 218,
+        "cleanest_explored_nodes": 207,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 29,
+      "origin_node": "2106",
+      "destination_node": "2805",
+      "origin": [
+        19.098862,
+        72.847143
+      ],
+      "destination": [
+        19.126138,
+        72.843286
+      ],
+      "straight_line_m": 3059.9095523051355,
+      "latency_ms": 0.3798829999368536,
+      "fastest": {
+        "duration_s": 546.1297533040497,
+        "distance_m": 3438.2290492383454,
+        "exposure_frozen": 6.220780421651172,
+        "exposure_time_dependent": 6.251122824566249,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 14,
+        "runtime_ms": 0.0235910000583317
+      },
+      "cleanest": {
+        "duration_s": 546.1297533040497,
+        "distance_m": 3438.2290492383454,
+        "exposure_frozen": 6.220780421651172,
+        "exposure_time_dependent": 6.251122824566249,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 46,
+        "runtime_ms": 0.04633599996850535,
+        "c_min": 21.631943041047236
+      },
+      "same_route": true,
+      "dijkstra": {
+        "fastest_cost": 546.1297533040497,
+        "cleanest_cost": 6.220780421651172,
+        "fastest_explored_nodes": 77,
+        "cleanest_explored_nodes": 96,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 30,
+      "origin_node": "1603",
+      "destination_node": "3206",
+      "origin": [
+        19.079379,
+        72.835571
+      ],
+      "destination": [
+        19.141724,
+        72.847143
+      ],
+      "straight_line_m": 7038.268134087513,
+      "latency_ms": 0.6234380000478268,
+      "fastest": {
+        "duration_s": 1050.7039092690502,
+        "distance_m": 8148.06310531186,
+        "exposure_frozen": 14.626786227245908,
+        "exposure_time_dependent": 14.763239526807602,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 80,
+        "runtime_ms": 0.09339600001112558
+      },
+      "cleanest": {
+        "duration_s": 1660.3907226716422,
+        "distance_m": 8148.187311512512,
+        "exposure_frozen": 14.532123432506356,
+        "exposure_time_dependent": 14.749913059606465,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 179,
+        "runtime_ms": 0.17314599995188473,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1050.7039092690502,
+        "cleanest_cost": 14.532123432506355,
+        "fastest_explored_nodes": 191,
+        "cleanest_explored_nodes": 186,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 31,
+      "origin_node": "3103",
+      "destination_node": "1704",
+      "origin": [
+        19.137828,
+        72.835571
+      ],
+      "destination": [
+        19.083276,
+        72.839429
+      ],
+      "straight_line_m": 6079.44241988164,
+      "latency_ms": 0.3852669999560021,
+      "fastest": {
+        "duration_s": 800.8844387445386,
+        "distance_m": 6471.329395465789,
+        "exposure_frozen": 11.286842531321874,
+        "exposure_time_dependent": 11.360881089932981,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 23,
+        "runtime_ms": 0.03331799996431073
+      },
+      "cleanest": {
+        "duration_s": 864.6136610094744,
+        "distance_m": 6471.319857459487,
+        "exposure_frozen": 11.285121566445325,
+        "exposure_time_dependent": 11.35968066888981,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 129,
+        "runtime_ms": 0.08755099997870275,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 800.8844387445386,
+        "cleanest_cost": 11.285121566445326,
+        "fastest_explored_nodes": 167,
+        "cleanest_explored_nodes": 172,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 32,
+      "origin_node": "3407",
+      "destination_node": "1904",
+      "origin": [
+        19.149517,
+        72.851
+      ],
+      "destination": [
+        19.091069,
+        72.839429
+      ],
+      "straight_line_m": 6611.846655713619,
+      "latency_ms": 0.4978939999773502,
+      "fastest": {
+        "duration_s": 1225.3015046740225,
+        "distance_m": 8525.260563075066,
+        "exposure_frozen": 15.849856297997501,
+        "exposure_time_dependent": 16.02888212718902,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 83,
+        "runtime_ms": 0.0699780000559258
+      },
+      "cleanest": {
+        "duration_s": 1735.843507489631,
+        "distance_m": 7714.86003328725,
+        "exposure_frozen": 14.13455673127801,
+        "exposure_time_dependent": 14.34398082456591,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 141,
+        "runtime_ms": 0.09205299988934712,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1225.3015046740227,
+        "cleanest_cost": 14.134556731278007,
+        "fastest_explored_nodes": 162,
+        "cleanest_explored_nodes": 154,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 33,
+      "origin_node": "1206",
+      "destination_node": "3704",
+      "origin": [
+        19.063793,
+        72.847143
+      ],
+      "destination": [
+        19.161207,
+        72.839429
+      ],
+      "straight_line_m": 10862.236284016877,
+      "latency_ms": 0.6876319999946645,
+      "fastest": {
+        "duration_s": 1591.687382588577,
+        "distance_m": 12453.360309683803,
+        "exposure_frozen": 21.80892278616547,
+        "exposure_time_dependent": 22.158756522945847,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 81,
+        "runtime_ms": 0.07527000002482964
+      },
+      "cleanest": {
+        "duration_s": 2583.1193181992508,
+        "distance_m": 11642.673407407616,
+        "exposure_frozen": 20.526387950412847,
+        "exposure_time_dependent": 21.039320856157435,
+        "coverage_time_fraction": 1.0000000000000004,
+        "explored_nodes": 202,
+        "runtime_ms": 0.14545999999882042,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1591.6873825885775,
+        "cleanest_cost": 20.52638795041285,
+        "fastest_explored_nodes": 206,
+        "cleanest_explored_nodes": 211,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 34,
+      "origin_node": "1705",
+      "destination_node": "3707",
+      "origin": [
+        19.083276,
+        72.843286
+      ],
+      "destination": [
+        19.161207,
+        72.851
+      ],
+      "straight_line_m": 8703.358247423435,
+      "latency_ms": 0.6431230000316646,
+      "fastest": {
+        "duration_s": 1445.6744541066257,
+        "distance_m": 9475.782089988485,
+        "exposure_frozen": 18.27794658427159,
+        "exposure_time_dependent": 18.527061638389988,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 150,
+        "runtime_ms": 0.11752899990824517
+      },
+      "cleanest": {
+        "duration_s": 1445.6744541066257,
+        "distance_m": 9475.782089988485,
+        "exposure_frozen": 18.27794658427159,
+        "exposure_time_dependent": 18.527061638389988,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 213,
+        "runtime_ms": 0.15865900002154376,
+        "c_min": 21.631943041047236
+      },
+      "same_route": true,
+      "dijkstra": {
+        "fastest_cost": 1445.6744541066257,
+        "cleanest_cost": 18.27794658427159,
+        "fastest_explored_nodes": 231,
+        "cleanest_explored_nodes": 223,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 35,
+      "origin_node": "1303",
+      "destination_node": "2203",
+      "origin": [
+        19.06769,
+        72.835571
+      ],
+      "destination": [
+        19.102759,
+        72.835571
+      ],
+      "straight_line_m": 3899.500268709799,
+      "latency_ms": 0.2884709999761981,
+      "fastest": {
+        "duration_s": 467.94004693484425,
+        "distance_m": 3899.5003911237022,
+        "exposure_frozen": 6.113248077574422,
+        "exposure_time_dependent": 6.137995904323622,
+        "coverage_time_fraction": 0.9999999999999999,
+        "explored_nodes": 10,
+        "runtime_ms": 0.02230500001587643
+      },
+      "cleanest": {
+        "duration_s": 467.94004693484425,
+        "distance_m": 3899.5003911237022,
+        "exposure_frozen": 6.113248077574422,
+        "exposure_time_dependent": 6.137995904323622,
+        "coverage_time_fraction": 0.9999999999999999,
+        "explored_nodes": 62,
+        "runtime_ms": 0.057792000006884336,
+        "c_min": 21.631943041047236
+      },
+      "same_route": true,
+      "dijkstra": {
+        "fastest_cost": 467.9400469348442,
+        "cleanest_cost": 6.11324807757442,
+        "fastest_explored_nodes": 74,
+        "cleanest_explored_nodes": 86,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 36,
+      "origin_node": "1901",
+      "destination_node": "2406",
+      "origin": [
+        19.091069,
+        72.827857
+      ],
+      "destination": [
+        19.110552,
+        72.847143
+      ],
+      "straight_line_m": 2966.447553899551,
+      "latency_ms": 0.37563200010026776,
+      "fastest": {
+        "duration_s": 690.1428837440695,
+        "distance_m": 4192.849967745466,
+        "exposure_frozen": 7.18749297012904,
+        "exposure_time_dependent": 7.230230988158443,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 47,
+        "runtime_ms": 0.04656499993416219
+      },
+      "cleanest": {
+        "duration_s": 943.3976833944621,
+        "distance_m": 4192.878592864276,
+        "exposure_frozen": 7.051372301932116,
+        "exposure_time_dependent": 7.109837358877818,
+        "coverage_time_fraction": 0.9999999999999999,
+        "explored_nodes": 75,
+        "runtime_ms": 0.06474600002093212,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 690.1428837440696,
+        "cleanest_cost": 7.0513723019321155,
+        "fastest_explored_nodes": 116,
+        "cleanest_explored_nodes": 120,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 37,
+      "origin_node": "3004",
+      "destination_node": "3607",
+      "origin": [
+        19.133931,
+        72.839429
+      ],
+      "destination": [
+        19.15731,
+        72.851
+      ],
+      "straight_line_m": 2869.746807600759,
+      "latency_ms": 0.3064769999809869,
+      "fastest": {
+        "duration_s": 604.7550255087067,
+        "distance_m": 3815.09214696342,
+        "exposure_frozen": 8.71881930375797,
+        "exposure_time_dependent": 8.76515433419634,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 41,
+        "runtime_ms": 0.041540999973221915
+      },
+      "cleanest": {
+        "duration_s": 858.3785130576573,
+        "distance_m": 3815.015613589588,
+        "exposure_frozen": 7.876063148142756,
+        "exposure_time_dependent": 7.934192804450319,
+        "coverage_time_fraction": 0.9999999999999998,
+        "explored_nodes": 77,
+        "runtime_ms": 0.06774199994197261,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 604.7550255087067,
+        "cleanest_cost": 7.876063148142757,
+        "fastest_explored_nodes": 124,
+        "cleanest_explored_nodes": 124,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 38,
+      "origin_node": "2107",
+      "destination_node": "1503",
+      "origin": [
+        19.098862,
+        72.851
+      ],
+      "destination": [
+        19.075483,
+        72.835571
+      ],
+      "straight_line_m": 3063.7741928474966,
+      "latency_ms": 0.3179899999850022,
+      "fastest": {
+        "duration_s": 600.6279219075403,
+        "distance_m": 4220.860886195214,
+        "exposure_frozen": 7.479493761504992,
+        "exposure_time_dependent": 7.517726753706757,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 25,
+        "runtime_ms": 0.030710000032740936
+      },
+      "cleanest": {
+        "duration_s": 767.7239034916109,
+        "distance_m": 4220.879972705808,
+        "exposure_frozen": 6.775636010403442,
+        "exposure_time_dependent": 6.825967101328257,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 56,
+        "runtime_ms": 0.04925100006403227,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 600.6279219075404,
+        "cleanest_cost": 6.775636010403442,
+        "fastest_explored_nodes": 73,
+        "cleanest_explored_nodes": 90,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 39,
+      "origin_node": "2200",
+      "destination_node": "2104",
+      "origin": [
+        19.102759,
+        72.824
+      ],
+      "destination": [
+        19.098862,
+        72.839429
+      ],
+      "straight_line_m": 1678.0872134744977,
+      "latency_ms": 0.1948240000047008,
+      "fastest": {
+        "duration_s": 362.0507944990794,
+        "distance_m": 2054.491461537124,
+        "exposure_frozen": 3.538131032445001,
+        "exposure_time_dependent": 3.5476303365628348,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 12,
+        "runtime_ms": 0.020291000055294717
+      },
+      "cleanest": {
+        "duration_s": 462.26702204513686,
+        "distance_m": 2054.520097978386,
+        "exposure_frozen": 3.4432802441064703,
+        "exposure_time_dependent": 3.455342457262687,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 16,
+        "runtime_ms": 0.02173699999730161,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 362.0507944990794,
+        "cleanest_cost": 3.44328024410647,
+        "fastest_explored_nodes": 28,
+        "cleanest_explored_nodes": 26,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 40,
+      "origin_node": "1607",
+      "destination_node": "3105",
+      "origin": [
+        19.079379,
+        72.851
+      ],
+      "destination": [
+        19.137828,
+        72.843286
+      ],
+      "straight_line_m": 6549.583243559593,
+      "latency_ms": 0.5091269999866199,
+      "fastest": {
+        "duration_s": 1153.2973977728223,
+        "distance_m": 7309.8616563065025,
+        "exposure_frozen": 13.600961207048448,
+        "exposure_time_dependent": 13.747006457162591,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 61,
+        "runtime_ms": 0.05706900003588089
+      },
+      "cleanest": {
+        "duration_s": 1157.2800552723818,
+        "distance_m": 7309.880728520076,
+        "exposure_frozen": 12.979523518836931,
+        "exposure_time_dependent": 13.12659633719067,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 143,
+        "runtime_ms": 0.11132700001326157,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1153.2973977728223,
+        "cleanest_cost": 12.97952351883693,
+        "fastest_explored_nodes": 161,
+        "cleanest_explored_nodes": 159,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 41,
+      "origin_node": "1806",
+      "destination_node": "3205",
+      "origin": [
+        19.087172,
+        72.847143
+      ],
+      "destination": [
+        19.141724,
+        72.843286
+      ],
+      "straight_line_m": 6079.4347789328085,
+      "latency_ms": 0.41874500004723814,
+      "fastest": {
+        "duration_s": 1001.0797589706826,
+        "distance_m": 6471.214775643727,
+        "exposure_frozen": 11.833562054033175,
+        "exposure_time_dependent": 11.946272252218025,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 48,
+        "runtime_ms": 0.04932000001645065
+      },
+      "cleanest": {
+        "duration_s": 1001.0797589706826,
+        "distance_m": 6471.214775643727,
+        "exposure_frozen": 11.833562054033175,
+        "exposure_time_dependent": 11.946272252218025,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 137,
+        "runtime_ms": 0.1119739999921876,
+        "c_min": 21.631943041047236
+      },
+      "same_route": true,
+      "dijkstra": {
+        "fastest_cost": 1001.0797589706826,
+        "cleanest_cost": 11.833562054033175,
+        "fastest_explored_nodes": 167,
+        "cleanest_explored_nodes": 167,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 42,
+      "origin_node": "3200",
+      "destination_node": "3007",
+      "origin": [
+        19.141724,
+        72.824
+      ],
+      "destination": [
+        19.133931,
+        72.851
+      ],
+      "straight_line_m": 2965.758102074291,
+      "latency_ms": 0.36333499997454055,
+      "fastest": {
+        "duration_s": 565.9026408673178,
+        "distance_m": 3702.8928172655487,
+        "exposure_frozen": 7.415261897041316,
+        "exposure_time_dependent": 7.452237038396295,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 25,
+        "runtime_ms": 0.03584399996725551
+      },
+      "cleanest": {
+        "duration_s": 802.7619345419256,
+        "distance_m": 3702.8928130460154,
+        "exposure_frozen": 7.321333475571261,
+        "exposure_time_dependent": 7.373002561523431,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 56,
+        "runtime_ms": 0.059904999943682924,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 565.9026408673178,
+        "cleanest_cost": 7.32133347557126,
+        "fastest_explored_nodes": 72,
+        "cleanest_explored_nodes": 86,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 43,
+      "origin_node": "1204",
+      "destination_node": "2905",
+      "origin": [
+        19.063793,
+        72.839429
+      ],
+      "destination": [
+        19.130034,
+        72.843286
+      ],
+      "straight_line_m": 7376.8145217704305,
+      "latency_ms": 0.6797820000201682,
+      "fastest": {
+        "duration_s": 1128.7566232838979,
+        "distance_m": 8581.670761769148,
+        "exposure_frozen": 14.311723003790403,
+        "exposure_time_dependent": 14.46067379738293,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 87,
+        "runtime_ms": 0.098611999987952
+      },
+      "cleanest": {
+        "duration_s": 1715.9564896758986,
+        "distance_m": 7770.87863617807,
+        "exposure_frozen": 13.07452666131021,
+        "exposure_time_dependent": 13.290012114963002,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 141,
+        "runtime_ms": 0.10857600000235834,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1128.7566232838979,
+        "cleanest_cost": 13.07452666131021,
+        "fastest_explored_nodes": 155,
+        "cleanest_explored_nodes": 151,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 44,
+      "origin_node": "3004",
+      "destination_node": "1505",
+      "origin": [
+        19.133931,
+        72.839429
+      ],
+      "destination": [
+        19.075483,
+        72.843286
+      ],
+      "straight_line_m": 6511.752845083661,
+      "latency_ms": 0.575830999991922,
+      "fastest": {
+        "duration_s": 962.3037999336225,
+        "distance_m": 7715.184716926486,
+        "exposure_frozen": 13.228228715236872,
+        "exposure_time_dependent": 13.335504212765848,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 61,
+        "runtime_ms": 0.06010399999922811
+      },
+      "cleanest": {
+        "duration_s": 1523.1036828025126,
+        "distance_m": 6904.4594252609095,
+        "exposure_frozen": 11.85988755111839,
+        "exposure_time_dependent": 12.016254566722793,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 139,
+        "runtime_ms": 0.13900700002977828,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 962.3037999336226,
+        "cleanest_cost": 11.859887551118389,
+        "fastest_explored_nodes": 191,
+        "cleanest_explored_nodes": 189,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 45,
+      "origin_node": "2702",
+      "destination_node": "3304",
+      "origin": [
+        19.122241,
+        72.831714
+      ],
+      "destination": [
+        19.145621,
+        72.839429
+      ],
+      "straight_line_m": 2723.146354932969,
+      "latency_ms": 0.2771510000911803,
+      "fastest": {
+        "duration_s": 476.09158917552384,
+        "distance_m": 3410.2180424305816,
+        "exposure_frozen": 6.59101888559741,
+        "exposure_time_dependent": 6.616486862727437,
+        "coverage_time_fraction": 0.9999999999999999,
+        "explored_nodes": 18,
+        "runtime_ms": 0.0258040000744586
+      },
+      "cleanest": {
+        "duration_s": 730.8379233432411,
+        "distance_m": 3410.275420872369,
+        "exposure_frozen": 6.573908924318983,
+        "exposure_time_dependent": 6.612794352325043,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 60,
+        "runtime_ms": 0.053223000008983945,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 476.0915891755238,
+        "cleanest_cost": 6.573908924318983,
+        "fastest_explored_nodes": 77,
+        "cleanest_explored_nodes": 97,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 46,
+      "origin_node": "1800",
+      "destination_node": "1503",
+      "origin": [
+        19.087172,
+        72.824
+      ],
+      "destination": [
+        19.075483,
+        72.835571
+      ],
+      "straight_line_m": 1779.8582610154328,
+      "latency_ms": 0.24537500007681956,
+      "fastest": {
+        "duration_s": 400.8315388919345,
+        "distance_m": 2515.6896452206406,
+        "exposure_frozen": 3.967128273106829,
+        "exposure_time_dependent": 3.9808794711610256,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 16,
+        "runtime_ms": 0.02243099993393116
+      },
+      "cleanest": {
+        "duration_s": 429.5490036556828,
+        "distance_m": 2515.6610386185353,
+        "exposure_frozen": 3.9295300606518495,
+        "exposure_time_dependent": 3.9452876213168726,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 25,
+        "runtime_ms": 0.027369999997972627,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 400.8315388919345,
+        "cleanest_cost": 3.92953006065185,
+        "fastest_explored_nodes": 34,
+        "cleanest_explored_nodes": 44,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 47,
+      "origin_node": "2500",
+      "destination_node": "2203",
+      "origin": [
+        19.114448,
+        72.824
+      ],
+      "destination": [
+        19.102759,
+        72.835571
+      ],
+      "straight_line_m": 1779.7213776648332,
+      "latency_ms": 0.32368800009408005,
+      "fastest": {
+        "duration_s": 338.3263108276714,
+        "distance_m": 2515.4606055815952,
+        "exposure_frozen": 4.502317609269908,
+        "exposure_time_dependent": 4.51503014572633,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 10,
+        "runtime_ms": 0.027255999953013088
+      },
+      "cleanest": {
+        "duration_s": 511.2875461243169,
+        "distance_m": 2515.54653394425,
+        "exposure_frozen": 4.394712401551779,
+        "exposure_time_dependent": 4.413575668906542,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 26,
+        "runtime_ms": 0.035055000012107485,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 338.3263108276714,
+        "cleanest_cost": 4.394712401551779,
+        "fastest_explored_nodes": 27,
+        "cleanest_explored_nodes": 40,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 48,
+      "origin_node": "1807",
+      "destination_node": "3005",
+      "origin": [
+        19.087172,
+        72.851
+      ],
+      "destination": [
+        19.133931,
+        72.843286
+      ],
+      "straight_line_m": 5262.161602057728,
+      "latency_ms": 0.488340999936554,
+      "fastest": {
+        "duration_s": 962.2908937236537,
+        "distance_m": 6009.972056502712,
+        "exposure_frozen": 10.72514801829772,
+        "exposure_time_dependent": 10.82508597218603,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 36,
+        "runtime_ms": 0.04880999995293678
+      },
+      "cleanest": {
+        "duration_s": 962.2908937236537,
+        "distance_m": 6009.972056502712,
+        "exposure_frozen": 10.72514801829772,
+        "exposure_time_dependent": 10.82508597218603,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 110,
+        "runtime_ms": 0.10879300009491999,
+        "c_min": 21.631943041047236
+      },
+      "same_route": true,
+      "dijkstra": {
+        "fastest_cost": 962.2908937236537,
+        "cleanest_cost": 10.72514801829772,
+        "fastest_explored_nodes": 149,
+        "cleanest_explored_nodes": 151,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 49,
+      "origin_node": "3202",
+      "destination_node": "2800",
+      "origin": [
+        19.141724,
+        72.831714
+      ],
+      "destination": [
+        19.126138,
+        72.824
+      ],
+      "straight_line_m": 1913.1888431972936,
+      "latency_ms": 0.25441700006467727,
+      "fastest": {
+        "duration_s": 511.5002729320292,
+        "distance_m": 2543.458532084377,
+        "exposure_frozen": 4.945448210140892,
+        "exposure_time_dependent": 4.965178830841695,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 27,
+        "runtime_ms": 0.030928999990464945
+      },
+      "cleanest": {
+        "duration_s": 572.2867721998113,
+        "distance_m": 2543.4967653324948,
+        "exposure_frozen": 4.8761528402995395,
+        "exposure_time_dependent": 4.897836906443601,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 33,
+        "runtime_ms": 0.033082999948419456,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 511.5002729320292,
+        "cleanest_cost": 4.8761528402995395,
+        "fastest_explored_nodes": 88,
+        "cleanest_explored_nodes": 53,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 50,
+      "origin_node": "1702",
+      "destination_node": "3201",
+      "origin": [
+        19.083276,
+        72.831714
+      ],
+      "destination": [
+        19.141724,
+        72.827857
+      ],
+      "straight_line_m": 6511.751656674819,
+      "latency_ms": 0.4895309999710662,
+      "fastest": {
+        "duration_s": 998.7115167209236,
+        "distance_m": 7714.774066286686,
+        "exposure_frozen": 13.768401213796674,
+        "exposure_time_dependent": 13.894773694329832,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 57,
+        "runtime_ms": 0.057439999977759726
+      },
+      "cleanest": {
+        "duration_s": 1553.4969349127205,
+        "distance_m": 6904.430821834314,
+        "exposure_frozen": 12.118665269739973,
+        "exposure_time_dependent": 12.2936107833735,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 152,
+        "runtime_ms": 0.14712300003338896,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 998.7115167209237,
+        "cleanest_cost": 12.118665269739974,
+        "fastest_explored_nodes": 178,
+        "cleanest_explored_nodes": 170,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 51,
+      "origin_node": "2005",
+      "destination_node": "3701",
+      "origin": [
+        19.094966,
+        72.843286
+      ],
+      "destination": [
+        19.161207,
+        72.827857
+      ],
+      "straight_line_m": 7541.914878900294,
+      "latency_ms": 0.6102490000330363,
+      "fastest": {
+        "duration_s": 1151.3238761180578,
+        "distance_m": 8986.579611592635,
+        "exposure_frozen": 16.972824340463085,
+        "exposure_time_dependent": 17.154192923748624,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 89,
+        "runtime_ms": 0.07783099999869592
+      },
+      "cleanest": {
+        "duration_s": 1900.4612002904603,
+        "distance_m": 8986.90456478256,
+        "exposure_frozen": 16.500840397695416,
+        "exposure_time_dependent": 16.78170384683548,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 214,
+        "runtime_ms": 0.15349199998127006,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1151.3238761180578,
+        "cleanest_cost": 16.500840397695416,
+        "fastest_explored_nodes": 221,
+        "cleanest_explored_nodes": 226,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 52,
+      "origin_node": "3406",
+      "destination_node": "3500",
+      "origin": [
+        19.149517,
+        72.847143
+      ],
+      "destination": [
+        19.153414,
+        72.824
+      ],
+      "straight_line_m": 2469.2815971564237,
+      "latency_ms": 0.23735199999919132,
+      "fastest": {
+        "duration_s": 460.02669453545906,
+        "distance_m": 2864.270768814471,
+        "exposure_frozen": 5.997387287580388,
+        "exposure_time_dependent": 6.0213095435208075,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 13,
+        "runtime_ms": 0.021911000089858135
+      },
+      "cleanest": {
+        "duration_s": 644.4716896186212,
+        "distance_m": 2864.318620527205,
+        "exposure_frozen": 5.781037872418748,
+        "exposure_time_dependent": 5.811182186165858,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 37,
+        "runtime_ms": 0.0353829999539812,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 460.02669453545906,
+        "cleanest_cost": 5.781037872418748,
+        "fastest_explored_nodes": 54,
+        "cleanest_explored_nodes": 58,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 53,
+      "origin_node": "1200",
+      "destination_node": "1704",
+      "origin": [
+        19.063793,
+        72.824
+      ],
+      "destination": [
+        19.083276,
+        72.839429
+      ],
+      "straight_line_m": 2705.9968098628638,
+      "latency_ms": 0.3188609999824621,
+      "fastest": {
+        "duration_s": 551.8375826143919,
+        "distance_m": 3787.902286590526,
+        "exposure_frozen": 5.564694455947747,
+        "exposure_time_dependent": 5.592808010497578,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 24,
+        "runtime_ms": 0.03018100005647284
+      },
+      "cleanest": {
+        "duration_s": 752.0639375366432,
+        "distance_m": 3787.9404247619595,
+        "exposure_frozen": 5.530517406200302,
+        "exposure_time_dependent": 5.563999268404982,
+        "coverage_time_fraction": 0.9999999999999999,
+        "explored_nodes": 47,
+        "runtime_ms": 0.04284800002096745,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 551.8375826143919,
+        "cleanest_cost": 5.530517406200302,
+        "fastest_explored_nodes": 53,
+        "cleanest_explored_nodes": 62,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 54,
+      "origin_node": "3604",
+      "destination_node": "1102",
+      "origin": [
+        19.15731,
+        72.839429
+      ],
+      "destination": [
+        19.059897,
+        72.831714
+      ],
+      "straight_line_m": 10862.134664250028,
+      "latency_ms": 0.6107399999564223,
+      "fastest": {
+        "duration_s": 1482.2068067480254,
+        "distance_m": 11642.447596820499,
+        "exposure_frozen": 20.243310443117263,
+        "exposure_time_dependent": 20.497029382925568,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 73,
+        "runtime_ms": 0.07240699994781608
+      },
+      "cleanest": {
+        "duration_s": 2528.613097806216,
+        "distance_m": 11642.667302176704,
+        "exposure_frozen": 20.116207598322926,
+        "exposure_time_dependent": 20.558403920269107,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 213,
+        "runtime_ms": 0.13502699994205614,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1482.2068067480259,
+        "cleanest_cost": 20.11620759832293,
+        "fastest_explored_nodes": 216,
+        "cleanest_explored_nodes": 225,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 55,
+      "origin_node": "3600",
+      "destination_node": "2002",
+      "origin": [
+        19.15731,
+        72.824
+      ],
+      "destination": [
+        19.094966,
+        72.831714
+      ],
+      "straight_line_m": 6979.55491051855,
+      "latency_ms": 0.4424189999099326,
+      "fastest": {
+        "duration_s": 1120.4736326731988,
+        "distance_m": 8553.042245429038,
+        "exposure_frozen": 16.14719139008088,
+        "exposure_time_dependent": 16.31222710208844,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 38,
+        "runtime_ms": 0.04029299998364877
+      },
+      "cleanest": {
+        "duration_s": 1742.1502929427977,
+        "distance_m": 7742.890190856878,
+        "exposure_frozen": 14.204764354244185,
+        "exposure_time_dependent": 14.417218131485168,
+        "coverage_time_fraction": 0.9999999999999999,
+        "explored_nodes": 126,
+        "runtime_ms": 0.08210199996483425,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1120.4736326731988,
+        "cleanest_cost": 14.204764354244185,
+        "fastest_explored_nodes": 141,
+        "cleanest_explored_nodes": 140,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 56,
+      "origin_node": "2300",
+      "destination_node": "1806",
+      "origin": [
+        19.106655,
+        72.824
+      ],
+      "destination": [
+        19.087172,
+        72.847143
+      ],
+      "straight_line_m": 3256.813003694332,
+      "latency_ms": 0.3547290000369685,
+      "fastest": {
+        "duration_s": 763.091508745816,
+        "distance_m": 4598.169635150546,
+        "exposure_frozen": 7.742358432923521,
+        "exposure_time_dependent": 7.793951592788636,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 48,
+        "runtime_ms": 0.04293999995752529
+      },
+      "cleanest": {
+        "duration_s": 995.6237784169394,
+        "distance_m": 4598.303228234485,
+        "exposure_frozen": 7.436934781281617,
+        "exposure_time_dependent": 7.4984791005611875,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 70,
+        "runtime_ms": 0.07992400003331568,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 763.091508745816,
+        "cleanest_cost": 7.436934781281616,
+        "fastest_explored_nodes": 116,
+        "cleanest_explored_nodes": 106,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 57,
+      "origin_node": "1202",
+      "destination_node": "1700",
+      "origin": [
+        19.063793,
+        72.831714
+      ],
+      "destination": [
+        19.083276,
+        72.824
+      ],
+      "straight_line_m": 2313.1214590039253,
+      "latency_ms": 0.250749999963773,
+      "fastest": {
+        "duration_s": 535.8832807855589,
+        "distance_m": 2977.1293376975486,
+        "exposure_frozen": 4.3904528263935365,
+        "exposure_time_dependent": 4.410177409199394,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 32,
+        "runtime_ms": 0.035281000009490526
+      },
+      "cleanest": {
+        "duration_s": 573.6219619398939,
+        "distance_m": 2977.1198090902694,
+        "exposure_frozen": 4.384736413415344,
+        "exposure_time_dependent": 4.406557163304979,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 37,
+        "runtime_ms": 0.03682499993828969,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 535.8832807855589,
+        "cleanest_cost": 4.384736413415344,
+        "fastest_explored_nodes": 66,
+        "cleanest_explored_nodes": 56,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 58,
+      "origin_node": "3904",
+      "destination_node": "2803",
+      "origin": [
+        19.169,
+        72.839429
+      ],
+      "destination": [
+        19.126138,
+        72.835571
+      ],
+      "straight_line_m": 4783.242057488533,
+      "latency_ms": 0.3494549999913943,
+      "fastest": {
+        "duration_s": 663.0963415824369,
+        "distance_m": 5171.248568150969,
+        "exposure_frozen": 10.547100162526354,
+        "exposure_time_dependent": 10.610236409326435,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 14,
+        "runtime_ms": 0.02478199996858166
+      },
+      "cleanest": {
+        "duration_s": 1163.554611941703,
+        "distance_m": 5171.353830852012,
+        "exposure_frozen": 10.538167823170669,
+        "exposure_time_dependent": 10.641560219614401,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 75,
+        "runtime_ms": 0.0651920000791506,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 663.0963415824369,
+        "cleanest_cost": 10.538167823170667,
+        "fastest_explored_nodes": 67,
+        "cleanest_explored_nodes": 84,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 59,
+      "origin_node": "3802",
+      "destination_node": "3301",
+      "origin": [
+        19.165103,
+        72.831714
+      ],
+      "destination": [
+        19.145621,
+        72.827857
+      ],
+      "straight_line_m": 2203.8602009892256,
+      "latency_ms": 0.2445170000555663,
+      "fastest": {
+        "duration_s": 533.4267176503245,
+        "distance_m": 3381.72663496602,
+        "exposure_frozen": 6.982249119530788,
+        "exposure_time_dependent": 7.010853533168727,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 30,
+        "runtime_ms": 0.031681999985266884
+      },
+      "cleanest": {
+        "duration_s": 578.5784796322882,
+        "distance_m": 2571.4599094768373,
+        "exposure_frozen": 5.281853175026593,
+        "exposure_time_dependent": 5.305584590431014,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 29,
+        "runtime_ms": 0.02986100002999592,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 533.4267176503246,
+        "cleanest_cost": 5.281853175026593,
+        "fastest_explored_nodes": 55,
+        "cleanest_explored_nodes": 39,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 60,
+      "origin_node": "2002",
+      "destination_node": "1700",
+      "origin": [
+        19.094966,
+        72.831714
+      ],
+      "destination": [
+        19.083276,
+        72.824
+      ],
+      "straight_line_m": 1531.901424549103,
+      "latency_ms": 0.20438399997146917,
+      "fastest": {
+        "duration_s": 355.5611411928817,
+        "distance_m": 2110.433502205401,
+        "exposure_frozen": 3.4387556861239426,
+        "exposure_time_dependent": 3.4474406986597623,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 13,
+        "runtime_ms": 0.0220219999391702
+      },
+      "cleanest": {
+        "duration_s": 438.38250635382246,
+        "distance_m": 2110.490736448417,
+        "exposure_frozen": 3.337097458444544,
+        "exposure_time_dependent": 3.348897410902694,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 22,
+        "runtime_ms": 0.027187999990019307,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 355.5611411928817,
+        "cleanest_cost": 3.3370974584445445,
+        "fastest_explored_nodes": 46,
+        "cleanest_explored_nodes": 41,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 61,
+      "origin_node": "3101",
+      "destination_node": "2601",
+      "origin": [
+        19.137828,
+        72.827857
+      ],
+      "destination": [
+        19.118345,
+        72.827857
+      ],
+      "straight_line_m": 2166.4137481895273,
+      "latency_ms": 0.358922999907918,
+      "fastest": {
+        "duration_s": 624.6499371963836,
+        "distance_m": 3787.2150573207837,
+        "exposure_frozen": 7.145809578622556,
+        "exposure_time_dependent": 7.182678439814867,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 34,
+        "runtime_ms": 0.03783099998599937
+      },
+      "cleanest": {
+        "duration_s": 669.7832482705654,
+        "distance_m": 2976.8144367580685,
+        "exposure_frozen": 5.572919643071095,
+        "exposure_time_dependent": 5.602667938018705,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 36,
+        "runtime_ms": 0.03638500004399248,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 624.6499371963836,
+        "cleanest_cost": 5.572919643071095,
+        "fastest_explored_nodes": 93,
+        "cleanest_explored_nodes": 59,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 62,
+      "origin_node": "2207",
+      "destination_node": "3804",
+      "origin": [
+        19.102759,
+        72.851
+      ],
+      "destination": [
+        19.165103,
+        72.839429
+      ],
+      "straight_line_m": 7038.110755392996,
+      "latency_ms": 0.5233260000068185,
+      "fastest": {
+        "duration_s": 1214.8626525925094,
+        "distance_m": 8958.715441400085,
+        "exposure_frozen": 17.101318069022767,
+        "exposure_time_dependent": 17.30275940413565,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 80,
+        "runtime_ms": 0.06832900010067533
+      },
+      "cleanest": {
+        "duration_s": 1778.6196134852676,
+        "distance_m": 8148.13349999292,
+        "exposure_frozen": 15.626611094867341,
+        "exposure_time_dependent": 15.880374070110399,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 176,
+        "runtime_ms": 0.13794599999528145,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1214.8626525925094,
+        "cleanest_cost": 15.626611094867341,
+        "fastest_explored_nodes": 223,
+        "cleanest_explored_nodes": 218,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 63,
+      "origin_node": "3905",
+      "destination_node": "3006",
+      "origin": [
+        19.169,
+        72.843286
+      ],
+      "destination": [
+        19.133931,
+        72.847143
+      ],
+      "straight_line_m": 3920.4901643443386,
+      "latency_ms": 0.2931080000507791,
+      "fastest": {
+        "duration_s": 645.7029554554108,
+        "distance_m": 4304.686369702738,
+        "exposure_frozen": 9.123555293548767,
+        "exposure_time_dependent": 9.172481245727878,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 26,
+        "runtime_ms": 0.03172100002757361
+      },
+      "cleanest": {
+        "duration_s": 968.5350564547546,
+        "distance_m": 4304.600250910021,
+        "exposure_frozen": 9.015065322104697,
+        "exposure_time_dependent": 9.087553840591994,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 55,
+        "runtime_ms": 0.049406000016460894,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 645.7029554554108,
+        "cleanest_cost": 9.015065322104697,
+        "fastest_explored_nodes": 64,
+        "cleanest_explored_nodes": 67,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 64,
+      "origin_node": "2407",
+      "destination_node": "1406",
+      "origin": [
+        19.110552,
+        72.851
+      ],
+      "destination": [
+        19.071586,
+        72.847143
+      ],
+      "straight_line_m": 4351.741595294888,
+      "latency_ms": 0.35393300004216144,
+      "fastest": {
+        "duration_s": 923.4848409662086,
+        "distance_m": 5548.652948426513,
+        "exposure_frozen": 9.313253839139032,
+        "exposure_time_dependent": 9.388282816786022,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 53,
+        "runtime_ms": 0.051535000011426746
+      },
+      "cleanest": {
+        "duration_s": 1066.065961130805,
+        "distance_m": 4738.070938359133,
+        "exposure_frozen": 7.854482593869688,
+        "exposure_time_dependent": 7.924405879253631,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 53,
+        "runtime_ms": 0.04419399999733287,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 923.4848409662086,
+        "cleanest_cost": 7.854482593869688,
+        "fastest_explored_nodes": 159,
+        "cleanest_explored_nodes": 109,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 65,
+      "origin_node": "1805",
+      "destination_node": "1405",
+      "origin": [
+        19.087172,
+        72.843286
+      ],
+      "destination": [
+        19.071586,
+        72.843286
+      ],
+      "straight_line_m": 1733.0865205199182,
+      "latency_ms": 0.18428800001402124,
+      "fastest": {
+        "duration_s": 259.9629862387983,
+        "distance_m": 1733.0865749253217,
+        "exposure_frozen": 2.7666583386444796,
+        "exposure_time_dependent": 2.7717201669664546,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 5,
+        "runtime_ms": 0.01611599998341262
+      },
+      "cleanest": {
+        "duration_s": 259.9629862387983,
+        "distance_m": 1733.0865749253217,
+        "exposure_frozen": 2.7666583386444796,
+        "exposure_time_dependent": 2.7717201669664546,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 14,
+        "runtime_ms": 0.023534999968433112,
+        "c_min": 21.631943041047236
+      },
+      "same_route": true,
+      "dijkstra": {
+        "fastest_cost": 259.9629862387983,
+        "cleanest_cost": 2.7666583386444796,
+        "fastest_explored_nodes": 28,
+        "cleanest_explored_nodes": 34,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 66,
+      "origin_node": "1801",
+      "destination_node": "3400",
+      "origin": [
+        19.087172,
+        72.827857
+      ],
+      "destination": [
+        19.149517,
+        72.824
+      ],
+      "straight_line_m": 6944.290498248238,
+      "latency_ms": 0.5460500000253887,
+      "fastest": {
+        "duration_s": 1287.7548680391074,
+        "distance_m": 8958.501799962247,
+        "exposure_frozen": 16.261825179581777,
+        "exposure_time_dependent": 16.454527959051017,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 111,
+        "runtime_ms": 0.08849300002111704
+      },
+      "cleanest": {
+        "duration_s": 1611.9989697954552,
+        "distance_m": 7337.748523250111,
+        "exposure_frozen": 13.152960386366333,
+        "exposure_time_dependent": 13.34711661424163,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 154,
+        "runtime_ms": 0.11982900002749375,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1287.7548680391076,
+        "cleanest_cost": 13.152960386366335,
+        "fastest_explored_nodes": 213,
+        "cleanest_explored_nodes": 182,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 67,
+      "origin_node": "1805",
+      "destination_node": "3401",
+      "origin": [
+        19.087172,
+        72.843286
+      ],
+      "destination": [
+        19.149517,
+        72.827857
+      ],
+      "straight_line_m": 7119.452962769279,
+      "latency_ms": 0.5289649999440371,
+      "fastest": {
+        "duration_s": 1161.811216681375,
+        "distance_m": 8553.420990812307,
+        "exposure_frozen": 15.594751636845274,
+        "exposure_time_dependent": 15.759111209259999,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 100,
+        "runtime_ms": 0.0811319999911575
+      },
+      "cleanest": {
+        "duration_s": 1924.597091225275,
+        "distance_m": 8553.76484989011,
+        "exposure_frozen": 15.07423061039022,
+        "exposure_time_dependent": 15.348696299341483,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 193,
+        "runtime_ms": 0.13908399989759346,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1161.8112166813753,
+        "cleanest_cost": 15.074230610390224,
+        "fastest_explored_nodes": 202,
+        "cleanest_explored_nodes": 202,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 68,
+      "origin_node": "2807",
+      "destination_node": "2307",
+      "origin": [
+        19.126138,
+        72.851
+      ],
+      "destination": [
+        19.106655,
+        72.851
+      ],
+      "straight_line_m": 2166.4137481902344,
+      "latency_ms": 0.28480299999955605,
+      "fastest": {
+        "duration_s": 487.44310864471515,
+        "distance_m": 2166.413816198734,
+        "exposure_frozen": 7.339723825435435,
+        "exposure_time_dependent": 7.366471433380749,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 13,
+        "runtime_ms": 0.024285999984385853
+      },
+      "cleanest": {
+        "duration_s": 669.7961474835757,
+        "distance_m": 2976.8717665936706,
+        "exposure_frozen": 5.402789610440768,
+        "exposure_time_dependent": 5.431693175573429,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 26,
+        "runtime_ms": 0.02829000004567206,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 487.44310864471515,
+        "cleanest_cost": 5.4027896104407676,
+        "fastest_explored_nodes": 44,
+        "cleanest_explored_nodes": 49,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 69,
+      "origin_node": "3807",
+      "destination_node": "2807",
+      "origin": [
+        19.165103,
+        72.851
+      ],
+      "destination": [
+        19.126138,
+        72.851
+      ],
+      "straight_line_m": 4332.716301299089,
+      "latency_ms": 0.3158950000852201,
+      "fastest": {
+        "duration_s": 974.8611983953343,
+        "distance_m": 4332.716437312597,
+        "exposure_frozen": 16.467774449658123,
+        "exposure_time_dependent": 16.601005780282826,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 54,
+        "runtime_ms": 0.04765100004533451
+      },
+      "cleanest": {
+        "duration_s": 1157.1819681698876,
+        "distance_m": 5143.030969643944,
+        "exposure_frozen": 10.509559339789472,
+        "exposure_time_dependent": 10.611948714263102,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 63,
+        "runtime_ms": 0.048504000005777925,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 974.8611983953343,
+        "cleanest_cost": 10.50955933978947,
+        "fastest_explored_nodes": 96,
+        "cleanest_explored_nodes": 79,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 70,
+      "origin_node": "2300",
+      "destination_node": "2106",
+      "origin": [
+        19.106655,
+        72.824
+      ],
+      "destination": [
+        19.098862,
+        72.847143
+      ],
+      "straight_line_m": 2581.465072905524,
+      "latency_ms": 0.32492000002548593,
+      "fastest": {
+        "duration_s": 618.4139573717869,
+        "distance_m": 3298.2323054469844,
+        "exposure_frozen": 5.741970494451212,
+        "exposure_time_dependent": 5.771908582532172,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 34,
+        "runtime_ms": 0.03725900000972615
+      },
+      "cleanest": {
+        "duration_s": 742.113007947885,
+        "distance_m": 3298.280035323933,
+        "exposure_frozen": 5.563118175067149,
+        "exposure_time_dependent": 5.597294191408501,
+        "coverage_time_fraction": 0.9999999999999999,
+        "explored_nodes": 41,
+        "runtime_ms": 0.03930399998353096,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 618.4139573717869,
+        "cleanest_cost": 5.5631181750671495,
+        "fastest_explored_nodes": 75,
+        "cleanest_explored_nodes": 68,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 71,
+      "origin_node": "1702",
+      "destination_node": "1405",
+      "origin": [
+        19.083276,
+        72.831714
+      ],
+      "destination": [
+        19.071586,
+        72.843286
+      ],
+      "straight_line_m": 1780.0307952584387,
+      "latency_ms": 0.22312400005830568,
+      "fastest": {
+        "duration_s": 363.5546142899235,
+        "distance_m": 2515.9440653209567,
+        "exposure_frozen": 3.941981613397689,
+        "exposure_time_dependent": 3.953348834752339,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 15,
+        "runtime_ms": 0.02453700005844439
+      },
+      "cleanest": {
+        "duration_s": 566.0981398700935,
+        "distance_m": 2515.9917327559715,
+        "exposure_frozen": 3.8149972646536896,
+        "exposure_time_dependent": 3.831839141533427,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 30,
+        "runtime_ms": 0.033196000003954396,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 363.5546142899235,
+        "cleanest_cost": 3.81499726465369,
+        "fastest_explored_nodes": 45,
+        "cleanest_explored_nodes": 58,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 72,
+      "origin_node": "2604",
+      "destination_node": "2600",
+      "origin": [
+        19.118345,
+        72.839429
+      ],
+      "destination": [
+        19.118345,
+        72.824
+      ],
+      "straight_line_m": 1621.0018279639705,
+      "latency_ms": 0.19078700006502913,
+      "fastest": {
+        "duration_s": 364.7254228520877,
+        "distance_m": 1621.0018793426125,
+        "exposure_frozen": 2.9082500384036,
+        "exposure_time_dependent": 2.915801485246408,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 14,
+        "runtime_ms": 0.026789999992615776
+      },
+      "cleanest": {
+        "duration_s": 364.7254228520877,
+        "distance_m": 1621.0018793426125,
+        "exposure_frozen": 2.9082500384036,
+        "exposure_time_dependent": 2.915801485246408,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 13,
+        "runtime_ms": 0.02157599999463855,
+        "c_min": 21.631943041047236
+      },
+      "same_route": true,
+      "dijkstra": {
+        "fastest_cost": 364.7254228520877,
+        "cleanest_cost": 2.9082500384035996,
+        "fastest_explored_nodes": 50,
+        "cleanest_explored_nodes": 26,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 73,
+      "origin_node": "1301",
+      "destination_node": "3403",
+      "origin": [
+        19.06769,
+        72.827857
+      ],
+      "destination": [
+        19.149517,
+        72.835571
+      ],
+      "straight_line_m": 9134.787040963516,
+      "latency_ms": 0.5274159999544281,
+      "fastest": {
+        "duration_s": 1274.2579183719974,
+        "distance_m": 9909.456580184276,
+        "exposure_frozen": 16.992825347257305,
+        "exposure_time_dependent": 17.214111534854652,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 33,
+        "runtime_ms": 0.04503000002387125
+      },
+      "cleanest": {
+        "duration_s": 1274.2579183719974,
+        "distance_m": 9909.456580184276,
+        "exposure_frozen": 16.992825347257305,
+        "exposure_time_dependent": 17.214111534854652,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 179,
+        "runtime_ms": 0.14352400000916532,
+        "c_min": 21.631943041047236
+      },
+      "same_route": true,
+      "dijkstra": {
+        "fastest_cost": 1274.2579183719974,
+        "cleanest_cost": 16.992825347257302,
+        "fastest_explored_nodes": 170,
+        "cleanest_explored_nodes": 189,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 74,
+      "origin_node": "1106",
+      "destination_node": "3706",
+      "origin": [
+        19.059897,
+        72.847143
+      ],
+      "destination": [
+        19.161207,
+        72.847143
+      ],
+      "straight_line_m": 11265.173578459435,
+      "latency_ms": 0.7260700000415454,
+      "fastest": {
+        "duration_s": 1820.7558753657984,
+        "distance_m": 13696.823900440819,
+        "exposure_frozen": 24.229112560305143,
+        "exposure_time_dependent": 24.671824473789517,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 170,
+        "runtime_ms": 0.15261300006841338
+      },
+      "cleanest": {
+        "duration_s": 1853.9051507729948,
+        "distance_m": 12075.660227273835,
+        "exposure_frozen": 21.97815049142487,
+        "exposure_time_dependent": 22.382000755385203,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 210,
+        "runtime_ms": 0.14971600000990293,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1820.7558753657988,
+        "cleanest_cost": 21.978150491424874,
+        "fastest_explored_nodes": 227,
+        "cleanest_explored_nodes": 217,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 75,
+      "origin_node": "1306",
+      "destination_node": "1501",
+      "origin": [
+        19.06769,
+        72.847143
+      ],
+      "destination": [
+        19.075483,
+        72.827857
+      ],
+      "straight_line_m": 2204.2707504226028,
+      "latency_ms": 0.3219200000330602,
+      "fastest": {
+        "duration_s": 464.39811178521455,
+        "distance_m": 2893.313295830612,
+        "exposure_frozen": 4.4877883005088455,
+        "exposure_time_dependent": 4.5059773185958045,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 16,
+        "runtime_ms": 0.02489599989985436
+      },
+      "cleanest": {
+        "duration_s": 651.0126470281594,
+        "distance_m": 2893.389542347375,
+        "exposure_frozen": 4.197505676839234,
+        "exposure_time_dependent": 4.219611592575825,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 34,
+        "runtime_ms": 0.07199499998478132,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 464.39811178521455,
+        "cleanest_cost": 4.197505676839234,
+        "fastest_explored_nodes": 47,
+        "cleanest_explored_nodes": 52,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 76,
+      "origin_node": "3002",
+      "destination_node": "1502",
+      "origin": [
+        19.133931,
+        72.831714
+      ],
+      "destination": [
+        19.075483,
+        72.831714
+      ],
+      "straight_line_m": 6499.130049489677,
+      "latency_ms": 0.39054500007296156,
+      "fastest": {
+        "duration_s": 901.4729029704407,
+        "distance_m": 7309.645403838608,
+        "exposure_frozen": 12.58056496610056,
+        "exposure_time_dependent": 12.6768878512723,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 23,
+        "runtime_ms": 0.03601900004923664
+      },
+      "cleanest": {
+        "duration_s": 1462.304307040129,
+        "distance_m": 6499.130253511684,
+        "exposure_frozen": 11.15496074804041,
+        "exposure_time_dependent": 11.292921171600454,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 117,
+        "runtime_ms": 0.08409899999151094,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 901.4729029704408,
+        "cleanest_cost": 11.154960748040407,
+        "fastest_explored_nodes": 181,
+        "cleanest_explored_nodes": 178,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 77,
+      "origin_node": "3504",
+      "destination_node": "3200",
+      "origin": [
+        19.153414,
+        72.839429
+      ],
+      "destination": [
+        19.141724,
+        72.824
+      ],
+      "straight_line_m": 2077.5900544002134,
+      "latency_ms": 0.28357500002584857,
+      "fastest": {
+        "duration_s": 435.5610437621822,
+        "distance_m": 2920.614284819327,
+        "exposure_frozen": 5.896504435946691,
+        "exposure_time_dependent": 5.915397117450917,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 23,
+        "runtime_ms": 0.029310000059012964
+      },
+      "cleanest": {
+        "duration_s": 657.1360635410729,
+        "distance_m": 2920.604726849213,
+        "exposure_frozen": 5.838261629482409,
+        "exposure_time_dependent": 5.86917665226687,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 47,
+        "runtime_ms": 0.04255199996805459,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 435.5610437621822,
+        "cleanest_cost": 5.838261629482409,
+        "fastest_explored_nodes": 70,
+        "cleanest_explored_nodes": 69,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 78,
+      "origin_node": "2306",
+      "destination_node": "2902",
+      "origin": [
+        19.106655,
+        72.847143
+      ],
+      "destination": [
+        19.130034,
+        72.831714
+      ],
+      "straight_line_m": 3063.6125554115647,
+      "latency_ms": 0.3129279999711798,
+      "fastest": {
+        "duration_s": 641.888657682957,
+        "distance_m": 4220.650835748159,
+        "exposure_frozen": 7.7107534533480315,
+        "exposure_time_dependent": 7.754981866981268,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 34,
+        "runtime_ms": 0.037244999930408085
+      },
+      "cleanest": {
+        "duration_s": 949.6679293354308,
+        "distance_m": 4220.746352601915,
+        "exposure_frozen": 7.576401275091628,
+        "exposure_time_dependent": 7.638544409630779,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 74,
+        "runtime_ms": 0.06573899997874832,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 641.888657682957,
+        "cleanest_cost": 7.5764012750916265,
+        "fastest_explored_nodes": 103,
+        "cleanest_explored_nodes": 118,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 79,
+      "origin_node": "1202",
+      "destination_node": "2204",
+      "origin": [
+        19.063793,
+        72.831714
+      ],
+      "destination": [
+        19.102759,
+        72.839429
+      ],
+      "straight_line_m": 4408.023313991758,
+      "latency_ms": 0.3962910000154807,
+      "fastest": {
+        "duration_s": 665.8698577854634,
+        "distance_m": 5143.552865162488,
+        "exposure_frozen": 7.997917944359454,
+        "exposure_time_dependent": 8.045999097391961,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 19,
+        "runtime_ms": 0.032921000070018636
+      },
+      "cleanest": {
+        "duration_s": 1093.5782523113487,
+        "distance_m": 5143.638719460817,
+        "exposure_frozen": 7.930538219015054,
+        "exposure_time_dependent": 8.004902663787679,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 87,
+        "runtime_ms": 0.12653800001771742,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 665.8698577854634,
+        "cleanest_cost": 7.930538219015054,
+        "fastest_explored_nodes": 86,
+        "cleanest_explored_nodes": 96,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 80,
+      "origin_node": "2203",
+      "destination_node": "2902",
+      "origin": [
+        19.102759,
+        72.835571
+      ],
+      "destination": [
+        19.130034,
+        72.831714
+      ],
+      "straight_line_m": 3059.798071806536,
+      "latency_ms": 0.26565399991795857,
+      "fastest": {
+        "duration_s": 455.1105053165503,
+        "distance_m": 3438.0414476318206,
+        "exposure_frozen": 6.237332572881837,
+        "exposure_time_dependent": 6.259121734394498,
+        "coverage_time_fraction": 0.9999999999999999,
+        "explored_nodes": 14,
+        "runtime_ms": 0.024399999915658555
+      },
+      "cleanest": {
+        "duration_s": 755.3375614473159,
+        "distance_m": 3438.1083086741146,
+        "exposure_frozen": 6.1806366587644535,
+        "exposure_time_dependent": 6.219031664230649,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 58,
+        "runtime_ms": 0.05716900000152236,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 455.11050531655025,
+        "cleanest_cost": 6.180636658764454,
+        "fastest_explored_nodes": 92,
+        "cleanest_explored_nodes": 110,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 81,
+      "origin_node": "1802",
+      "destination_node": "2707",
+      "origin": [
+        19.087172,
+        72.831714
+      ],
+      "destination": [
+        19.122241,
+        72.851
+      ],
+      "straight_line_m": 4394.584323483967,
+      "latency_ms": 0.44713499994486483,
+      "fastest": {
+        "duration_s": 850.9061349144691,
+        "distance_m": 5925.7646267078735,
+        "exposure_frozen": 10.304051488614341,
+        "exposure_time_dependent": 10.38084465009999,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 70,
+        "runtime_ms": 0.06420600004730659
+      },
+      "cleanest": {
+        "duration_s": 1218.8564970037432,
+        "distance_m": 5925.850575446031,
+        "exposure_frozen": 10.235198915536305,
+        "exposure_time_dependent": 10.350967503755232,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 133,
+        "runtime_ms": 0.1050849999728598,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 850.9061349144691,
+        "cleanest_cost": 10.235198915536305,
+        "fastest_explored_nodes": 159,
+        "cleanest_explored_nodes": 157,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 82,
+      "origin_node": "3706",
+      "destination_node": "1003",
+      "origin": [
+        19.161207,
+        72.847143
+      ],
+      "destination": [
+        19.056,
+        72.835571
+      ],
+      "straight_line_m": 11761.513933120668,
+      "latency_ms": 0.7594539999900007,
+      "fastest": {
+        "duration_s": 1622.6033125338186,
+        "distance_m": 12913.963238533803,
+        "exposure_frozen": 23.027815345199738,
+        "exposure_time_dependent": 23.356189077872976,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 55,
+        "runtime_ms": 0.05982199991194648
+      },
+      "cleanest": {
+        "duration_s": 2769.3100613763095,
+        "distance_m": 12914.650963971211,
+        "exposure_frozen": 22.416378265376064,
+        "exposure_time_dependent": 22.963210743622994,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 222,
+        "runtime_ms": 0.13497600002665422,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1622.6033125338186,
+        "cleanest_cost": 22.416378265376064,
+        "fastest_explored_nodes": 212,
+        "cleanest_explored_nodes": 231,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 83,
+      "origin_node": "1307",
+      "destination_node": "3200",
+      "origin": [
+        19.06769,
+        72.851
+      ],
+      "destination": [
+        19.141724,
+        72.824
+      ],
+      "straight_line_m": 8707.320899987695,
+      "latency_ms": 0.6531569999879139,
+      "fastest": {
+        "duration_s": 1536.6736388176291,
+        "distance_m": 11069.177288828325,
+        "exposure_frozen": 19.109235118953947,
+        "exposure_time_dependent": 19.400221481844966,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 136,
+        "runtime_ms": 0.1120050000054107
+      },
+      "cleanest": {
+        "duration_s": 2334.718106467829,
+        "distance_m": 11069.759547604994,
+        "exposure_frozen": 18.26445563897622,
+        "exposure_time_dependent": 18.670796947571468,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 181,
+        "runtime_ms": 0.1337769999736338,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1536.6736388176291,
+        "cleanest_cost": 18.264455638976216,
+        "fastest_explored_nodes": 192,
+        "cleanest_explored_nodes": 190,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 84,
+      "origin_node": "3804",
+      "destination_node": "2703",
+      "origin": [
+        19.165103,
+        72.839429
+      ],
+      "destination": [
+        19.122241,
+        72.835571
+      ],
+      "straight_line_m": 4783.242868270001,
+      "latency_ms": 0.3161170000112179,
+      "fastest": {
+        "duration_s": 663.0984970430712,
+        "distance_m": 5171.258147976009,
+        "exposure_frozen": 10.412635729496374,
+        "exposure_time_dependent": 10.474797903041164,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 14,
+        "runtime_ms": 0.026641000090421585
+      },
+      "cleanest": {
+        "duration_s": 1145.3173757465959,
+        "distance_m": 5171.363390056808,
+        "exposure_frozen": 10.381349176498507,
+        "exposure_time_dependent": 10.483032333578738,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 81,
+        "runtime_ms": 0.06135699993592425,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 663.0984970430712,
+        "cleanest_cost": 10.38134917649851,
+        "fastest_explored_nodes": 78,
+        "cleanest_explored_nodes": 92,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 85,
+      "origin_node": "3402",
+      "destination_node": "1806",
+      "origin": [
+        19.149517,
+        72.831714
+      ],
+      "destination": [
+        19.087172,
+        72.847143
+      ],
+      "straight_line_m": 7119.452962768939,
+      "latency_ms": 0.5238019999751486,
+      "fastest": {
+        "duration_s": 1161.8456069135789,
+        "distance_m": 8553.573836288768,
+        "exposure_frozen": 15.42758795818351,
+        "exposure_time_dependent": 15.577148455175092,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 100,
+        "runtime_ms": 0.08723399992049963
+      },
+      "cleanest": {
+        "duration_s": 1924.5970912249745,
+        "distance_m": 8553.764849888774,
+        "exposure_frozen": 15.122751455576601,
+        "exposure_time_dependent": 15.371377220718989,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 172,
+        "runtime_ms": 0.11620300006143225,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1161.8456069135789,
+        "cleanest_cost": 15.122751455576601,
+        "fastest_explored_nodes": 185,
+        "cleanest_explored_nodes": 181,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 86,
+      "origin_node": "3406",
+      "destination_node": "3006",
+      "origin": [
+        19.149517,
+        72.847143
+      ],
+      "destination": [
+        19.133931,
+        72.847143
+      ],
+      "straight_line_m": 1733.0865205199182,
+      "latency_ms": 0.22840099995846685,
+      "fastest": {
+        "duration_s": 389.9444793581974,
+        "distance_m": 1733.0865749253217,
+        "exposure_frozen": 3.457736898914034,
+        "exposure_time_dependent": 3.467271499996551,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 12,
+        "runtime_ms": 0.02120099998137448
+      },
+      "cleanest": {
+        "duration_s": 389.9444793581974,
+        "distance_m": 1733.0865749253217,
+        "exposure_frozen": 3.457736898914034,
+        "exposure_time_dependent": 3.467271499996551,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 13,
+        "runtime_ms": 0.02007399996273307,
+        "c_min": 21.631943041047236
+      },
+      "same_route": true,
+      "dijkstra": {
+        "fastest_cost": 389.9444793581974,
+        "cleanest_cost": 3.4577368989140336,
+        "fastest_explored_nodes": 39,
+        "cleanest_explored_nodes": 26,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 87,
+      "origin_node": "2101",
+      "destination_node": "1306",
+      "origin": [
+        19.098862,
+        72.827857
+      ],
+      "destination": [
+        19.06769,
+        72.847143
+      ],
+      "straight_line_m": 4015.1821984029393,
+      "latency_ms": 0.36720499997500156,
+      "fastest": {
+        "duration_s": 837.1273192573358,
+        "distance_m": 5492.828705877781,
+        "exposure_frozen": 8.671348099100946,
+        "exposure_time_dependent": 8.73431581689467,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 62,
+        "runtime_ms": 0.057611999977780215
+      },
+      "cleanest": {
+        "duration_s": 1235.9122015885603,
+        "distance_m": 5492.94311817138,
+        "exposure_frozen": 8.41718521968692,
+        "exposure_time_dependent": 8.505524158478703,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 96,
+        "runtime_ms": 0.07225700005619728,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 837.1273192573358,
+        "cleanest_cost": 8.417185219686921,
+        "fastest_explored_nodes": 158,
+        "cleanest_explored_nodes": 147,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 88,
+      "origin_node": "1905",
+      "destination_node": "2401",
+      "origin": [
+        19.091069,
+        72.843286
+      ],
+      "destination": [
+        19.110552,
+        72.827857
+      ],
+      "straight_line_m": 2705.836784633968,
+      "latency_ms": 0.32615000009172945,
+      "fastest": {
+        "duration_s": 576.9291704161033,
+        "distance_m": 3787.568478462642,
+        "exposure_frozen": 6.479720676859146,
+        "exposure_time_dependent": 6.5091518421482615,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 40,
+        "runtime_ms": 0.03995099996245699
+      },
+      "cleanest": {
+        "duration_s": 852.2286771161025,
+        "distance_m": 3787.683009404899,
+        "exposure_frozen": 6.225762814867752,
+        "exposure_time_dependent": 6.271516936562923,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 67,
+        "runtime_ms": 0.05529399993520201,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 576.9291704161034,
+        "cleanest_cost": 6.225762814867752,
+        "fastest_explored_nodes": 108,
+        "cleanest_explored_nodes": 110,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 89,
+      "origin_node": "1502",
+      "destination_node": "2406",
+      "origin": [
+        19.075483,
+        72.831714
+      ],
+      "destination": [
+        19.110552,
+        72.847143
+      ],
+      "straight_line_m": 4223.0976764537345,
+      "latency_ms": 0.4021139999395018,
+      "fastest": {
+        "duration_s": 791.8288421432103,
+        "distance_m": 5520.702740949347,
+        "exposure_frozen": 9.1763708286175,
+        "exposure_time_dependent": 9.236423742211423,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 68,
+        "runtime_ms": 0.06524800005536235
+      },
+      "cleanest": {
+        "duration_s": 1105.67171341729,
+        "distance_m": 5520.702750820345,
+        "exposure_frozen": 9.102700402279176,
+        "exposure_time_dependent": 9.188245832054527,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 115,
+        "runtime_ms": 0.09522899995317857,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 791.8288421432104,
+        "cleanest_cost": 9.102700402279178,
+        "fastest_explored_nodes": 131,
+        "cleanest_explored_nodes": 126,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 90,
+      "origin_node": "1001",
+      "destination_node": "3302",
+      "origin": [
+        19.056,
+        72.827857
+      ],
+      "destination": [
+        19.145621,
+        72.831714
+      ],
+      "straight_line_m": 9973.651453181365,
+      "latency_ms": 0.5674809999618446,
+      "fastest": {
+        "duration_s": 1408.6231846630124,
+        "distance_m": 11181.325506595369,
+        "exposure_frozen": 18.711538404436187,
+        "exposure_time_dependent": 18.965542107396264,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 57,
+        "runtime_ms": 0.06084200003897422
+      },
+      "cleanest": {
+        "duration_s": 2333.4259237837523,
+        "distance_m": 10370.781883483343,
+        "exposure_frozen": 17.32188268468481,
+        "exposure_time_dependent": 17.7158436983551,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 165,
+        "runtime_ms": 0.125617999970018,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1408.6231846630126,
+        "cleanest_cost": 17.32188268468481,
+        "fastest_explored_nodes": 176,
+        "cleanest_explored_nodes": 174,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 91,
+      "origin_node": "3802",
+      "destination_node": "3302",
+      "origin": [
+        19.165103,
+        72.831714
+      ],
+      "destination": [
+        19.145621,
+        72.831714
+      ],
+      "straight_line_m": 2166.3025531095614,
+      "latency_ms": 0.21052600004622946,
+      "fastest": {
+        "duration_s": 442.26632776881456,
+        "distance_m": 2976.5693466037533,
+        "exposure_frozen": 6.176171131200247,
+        "exposure_time_dependent": 6.1980185002909955,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 15,
+        "runtime_ms": 0.02368400009800098
+      },
+      "cleanest": {
+        "duration_s": 487.4180897507783,
+        "distance_m": 2166.3026211145707,
+        "exposure_frozen": 4.475775186696052,
+        "exposure_time_dependent": 4.49205971876196,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 22,
+        "runtime_ms": 0.023973999986992567,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 442.26632776881456,
+        "cleanest_cost": 4.475775186696052,
+        "fastest_explored_nodes": 41,
+        "cleanest_explored_nodes": 35,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 92,
+      "origin_node": "1805",
+      "destination_node": "2602",
+      "origin": [
+        19.087172,
+        72.843286
+      ],
+      "destination": [
+        19.118345,
+        72.831714
+      ],
+      "straight_line_m": 3673.3527313951945,
+      "latency_ms": 0.38723700004084094,
+      "fastest": {
+        "duration_s": 654.7294093937818,
+        "distance_m": 4682.176599603979,
+        "exposure_frozen": 8.011606972329384,
+        "exposure_time_dependent": 8.057149899384637,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 38,
+        "runtime_ms": 0.045574000068882015
+      },
+      "cleanest": {
+        "duration_s": 1053.515504636289,
+        "distance_m": 4682.291131716839,
+        "exposure_frozen": 7.798254405867102,
+        "exposure_time_dependent": 7.8713066122646325,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 90,
+        "runtime_ms": 0.07561100005659682,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 654.7294093937819,
+        "cleanest_cost": 7.798254405867103,
+        "fastest_explored_nodes": 127,
+        "cleanest_explored_nodes": 135,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 93,
+      "origin_node": "3405",
+      "destination_node": "1507",
+      "origin": [
+        19.149517,
+        72.843286
+      ],
+      "destination": [
+        19.075483,
+        72.851
+      ],
+      "straight_line_m": 8272.016837552404,
+      "latency_ms": 0.5876640000224143,
+      "fastest": {
+        "duration_s": 1356.431275789917,
+        "distance_m": 9042.875171932781,
+        "exposure_frozen": 16.337457565453175,
+        "exposure_time_dependent": 16.526518085733652,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 125,
+        "runtime_ms": 0.09883799998533505
+      },
+      "cleanest": {
+        "duration_s": 2004.2063998003748,
+        "distance_m": 9042.69372302874,
+        "exposure_frozen": 16.229941919205547,
+        "exposure_time_dependent": 16.51231445931788,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 177,
+        "runtime_ms": 0.13077500000235887,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1356.431275789917,
+        "cleanest_cost": 16.229941919205547,
+        "fastest_explored_nodes": 206,
+        "cleanest_explored_nodes": 194,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 94,
+      "origin_node": "2603",
+      "destination_node": "3904",
+      "origin": [
+        19.118345,
+        72.835571
+      ],
+      "destination": [
+        19.169,
+        72.839429
+      ],
+      "straight_line_m": 5647.147541006334,
+      "latency_ms": 0.39597099998900376,
+      "fastest": {
+        "duration_s": 767.0815360779563,
+        "distance_m": 6037.791855613629,
+        "exposure_frozen": 12.12326454615157,
+        "exposure_time_dependent": 12.203208516728898,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 24,
+        "runtime_ms": 0.03315900005418371
+      },
+      "cleanest": {
+        "duration_s": 1358.5311522893187,
+        "distance_m": 6037.916232396971,
+        "exposure_frozen": 12.088204962437961,
+        "exposure_time_dependent": 12.238189672785314,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 141,
+        "runtime_ms": 0.11080299998411647,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 767.0815360779563,
+        "cleanest_cost": 12.08820496243796,
+        "fastest_explored_nodes": 188,
+        "cleanest_explored_nodes": 224,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 95,
+      "origin_node": "1305",
+      "destination_node": "3800",
+      "origin": [
+        19.06769,
+        72.843286
+      ],
+      "destination": [
+        19.165103,
+        72.824
+      ],
+      "straight_line_m": 11019.736053775945,
+      "latency_ms": 0.7219159999749536,
+      "fastest": {
+        "duration_s": 1711.6843667574644,
+        "distance_m": 12857.967153972804,
+        "exposure_frozen": 23.371371486415665,
+        "exposure_time_dependent": 23.747304704234182,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 189,
+        "runtime_ms": 0.14328700001442485
+      },
+      "cleanest": {
+        "duration_s": 2737.22812104131,
+        "distance_m": 12858.692945709352,
+        "exposure_frozen": 22.293834910799816,
+        "exposure_time_dependent": 22.8787364977686,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 227,
+        "runtime_ms": 0.15332399993894796,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 1711.6843667574649,
+        "cleanest_cost": 22.29383491079981,
+        "fastest_explored_nodes": 234,
+        "cleanest_explored_nodes": 235,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 96,
+      "origin_node": "3002",
+      "destination_node": "1906",
+      "origin": [
+        19.133931,
+        72.831714
+      ],
+      "destination": [
+        19.091069,
+        72.847143
+      ],
+      "straight_line_m": 5034.183498309775,
+      "latency_ms": 0.4822579999199661,
+      "fastest": {
+        "duration_s": 858.4936444108563,
+        "distance_m": 6387.188735968947,
+        "exposure_frozen": 11.288016802371404,
+        "exposure_time_dependent": 11.365112975860885,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 68,
+        "runtime_ms": 0.06163900002320588
+      },
+      "cleanest": {
+        "duration_s": 1437.1453961530979,
+        "distance_m": 6387.312871791545,
+        "exposure_frozen": 11.035218591560925,
+        "exposure_time_dependent": 11.170026384028512,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 129,
+        "runtime_ms": 0.08789000003162073,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 858.4936444108563,
+        "cleanest_cost": 11.035218591560925,
+        "fastest_explored_nodes": 173,
+        "cleanest_explored_nodes": 171,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 97,
+      "origin_node": "3701",
+      "destination_node": "3005",
+      "origin": [
+        19.161207,
+        72.827857
+      ],
+      "destination": [
+        19.133931,
+        72.843286
+      ],
+      "straight_line_m": 3438.8290607009144,
+      "latency_ms": 0.3244160000122065,
+      "fastest": {
+        "duration_s": 631.3692474796193,
+        "distance_m": 4653.672133207122,
+        "exposure_frozen": 9.513449120982976,
+        "exposure_time_dependent": 9.56624528190737,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 30,
+        "runtime_ms": 0.03592699999899196
+      },
+      "cleanest": {
+        "duration_s": 998.4676904053929,
+        "distance_m": 4653.719974467757,
+        "exposure_frozen": 9.423401958914392,
+        "exposure_time_dependent": 9.504414508121629,
+        "coverage_time_fraction": 1.0000000000000002,
+        "explored_nodes": 75,
+        "runtime_ms": 0.05697700009932305,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 631.3692474796193,
+        "cleanest_cost": 9.42340195891439,
+        "fastest_explored_nodes": 71,
+        "cleanest_explored_nodes": 85,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 98,
+      "origin_node": "2603",
+      "destination_node": "2905",
+      "origin": [
+        19.118345,
+        72.835571
+      ],
+      "destination": [
+        19.130034,
+        72.843286
+      ],
+      "straight_line_m": 1531.7717310062947,
+      "latency_ms": 0.20496599995567522,
+      "fastest": {
+        "duration_s": 327.8636040744638,
+        "distance_m": 2110.2936970538217,
+        "exposure_frozen": 3.95815557351212,
+        "exposure_time_dependent": 3.9680180138035026,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 16,
+        "runtime_ms": 0.02390199995261355
+      },
+      "cleanest": {
+        "duration_s": 442.3248779567977,
+        "distance_m": 2110.2936952042887,
+        "exposure_frozen": 3.9307427405513824,
+        "exposure_time_dependent": 3.94521944605165,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 27,
+        "runtime_ms": 0.03064899999571935,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 327.8636040744638,
+        "cleanest_cost": 3.9307427405513824,
+        "fastest_explored_nodes": 50,
+        "cleanest_explored_nodes": 53,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    },
+    {
+      "pair": 99,
+      "origin_node": "1604",
+      "destination_node": "1501",
+      "origin": [
+        19.079379,
+        72.839429
+      ],
+      "destination": [
+        19.075483,
+        72.827857
+      ],
+      "straight_line_m": 1290.93860573069,
+      "latency_ms": 0.24206900002354814,
+      "fastest": {
+        "duration_s": 264.80524058005346,
+        "distance_m": 1649.2991164099778,
+        "exposure_frozen": 2.5696472586267656,
+        "exposure_time_dependent": 2.5749706742951695,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 7,
+        "runtime_ms": 0.0252820000241627
+      },
+      "cleanest": {
+        "duration_s": 340.69046865933376,
+        "distance_m": 1649.289584624558,
+        "exposure_frozen": 2.568962750478289,
+        "exposure_time_dependent": 2.5757289301394417,
+        "coverage_time_fraction": 1.0,
+        "explored_nodes": 13,
+        "runtime_ms": 0.02097399999456684,
+        "c_min": 21.631943041047236
+      },
+      "same_route": false,
+      "dijkstra": {
+        "fastest_cost": 264.80524058005346,
+        "cleanest_cost": 2.568962750478289,
+        "fastest_explored_nodes": 24,
+        "cleanest_explored_nodes": 31,
+        "fastest_optimal": true,
+        "cleanest_optimal": true
+      }
+    }
+  ],
+  "chart_series": {
+    "exposure_change_percent": [
+      -0.07,
+      3.411,
+      2.627,
+      8.505,
+      3.009,
+      18.885,
+      1.678,
+      0.0,
+      1.157,
+      17.235,
+      1.794,
+      0.756,
+      0.0,
+      0.6,
+      26.283,
+      -0.297,
+      9.331,
+      2.794,
+      0.806,
+      0.0,
+      0.0,
+      1.168,
+      0.524,
+      3.632,
+      6.347,
+      12.571,
+      18.215,
+      0.0,
+      0.0,
+      0.0,
+      0.09,
+      0.011,
+      10.512,
+      5.052,
+      0.0,
+      0.0,
+      1.665,
+      9.48,
+      9.202,
+      2.601,
+      4.513,
+      0.0,
+      1.063,
+      8.095,
+      9.893,
+      0.056,
+      0.894,
+      2.247,
+      0.0,
+      1.356,
+      11.523,
+      2.171,
+      3.49,
+      0.515,
+      -0.299,
+      11.617,
+      3.791,
+      0.082,
+      -0.295,
+      24.323,
+      2.858,
+      21.998,
+      8.221,
+      0.926,
+      15.593,
+      0.0,
+      18.885,
+      2.604,
+      26.265,
+      36.076,
+      3.025,
+      3.074,
+      0.0,
+      0.0,
+      9.281,
+      6.355,
+      10.917,
+      0.781,
+      1.501,
+      0.511,
+      0.641,
+      0.288,
+      1.683,
+      3.76,
+      -0.079,
+      1.321,
+      0.0,
+      2.619,
+      3.651,
+      0.522,
+      6.589,
+      27.524,
+      2.307,
+      0.086,
+      -0.287,
+      3.658,
+      1.717,
+      0.646,
+      0.575,
+      -0.029
+    ],
+    "time_penalty_min": [
+      7.04,
+      16.101,
+      0.797,
+      12.517,
+      5.654,
+      6.706,
+      7.975,
+      0.0,
+      2.275,
+      7.29,
+      11.375,
+      1.216,
+      0.0,
+      4.853,
+      0.854,
+      17.189,
+      13.503,
+      5.179,
+      10.186,
+      0.0,
+      0.0,
+      12.828,
+      6.066,
+      14.341,
+      14.032,
+      1.268,
+      3.585,
+      0.0,
+      0.0,
+      0.0,
+      10.161,
+      1.062,
+      8.509,
+      16.524,
+      0.0,
+      0.0,
+      4.221,
+      4.227,
+      2.785,
+      1.67,
+      0.066,
+      0.0,
+      3.948,
+      9.787,
+      9.347,
+      4.246,
+      0.479,
+      2.883,
+      0.0,
+      1.013,
+      9.246,
+      12.486,
+      3.074,
+      3.337,
+      17.44,
+      10.361,
+      3.876,
+      0.629,
+      8.341,
+      0.753,
+      1.38,
+      0.752,
+      9.396,
+      5.381,
+      2.376,
+      0.0,
+      5.404,
+      12.713,
+      3.039,
+      3.039,
+      2.062,
+      3.376,
+      0.0,
+      0.0,
+      0.552,
+      3.11,
+      9.347,
+      3.693,
+      5.13,
+      7.128,
+      5.004,
+      6.133,
+      19.112,
+      13.301,
+      8.037,
+      12.713,
+      0.0,
+      6.646,
+      4.588,
+      5.231,
+      15.413,
+      0.753,
+      6.646,
+      10.796,
+      9.857,
+      17.092,
+      9.644,
+      6.118,
+      1.908,
+      1.265
+    ],
+    "latency_ms": [
+      0.775,
+      0.751,
+      0.228,
+      0.581,
+      0.332,
+      0.54,
+      0.477,
+      0.181,
+      0.212,
+      0.478,
+      0.55,
+      0.217,
+      0.185,
+      0.285,
+      0.425,
+      0.558,
+      0.538,
+      0.346,
+      0.506,
+      0.165,
+      0.295,
+      0.507,
+      0.38,
+      0.663,
+      0.594,
+      0.235,
+      0.308,
+      0.478,
+      0.583,
+      0.38,
+      0.623,
+      0.385,
+      0.498,
+      0.688,
+      0.643,
+      0.288,
+      0.376,
+      0.306,
+      0.318,
+      0.195,
+      0.509,
+      0.419,
+      0.363,
+      0.68,
+      0.576,
+      0.277,
+      0.245,
+      0.324,
+      0.488,
+      0.254,
+      0.49,
+      0.61,
+      0.237,
+      0.319,
+      0.611,
+      0.442,
+      0.355,
+      0.251,
+      0.349,
+      0.245,
+      0.204,
+      0.359,
+      0.523,
+      0.293,
+      0.354,
+      0.184,
+      0.546,
+      0.529,
+      0.285,
+      0.316,
+      0.325,
+      0.223,
+      0.191,
+      0.527,
+      0.726,
+      0.322,
+      0.391,
+      0.284,
+      0.313,
+      0.396,
+      0.266,
+      0.447,
+      0.759,
+      0.653,
+      0.316,
+      0.524,
+      0.228,
+      0.367,
+      0.326,
+      0.402,
+      0.567,
+      0.211,
+      0.387,
+      0.588,
+      0.396,
+      0.722,
+      0.482,
+      0.324,
+      0.205,
+      0.242
+    ]
+  },
+  "outputs": {
+    "json": "reports/benchmark/benchmark_latest_fixture.json",
+    "csv": "/home/claude/work/HawaMode/backend/reports/benchmark/benchmark_pairs_fixture.csv",
+    "charts": {
+      "exposure_change": "/home/claude/work/HawaMode/backend/reports/benchmark/figures/benchmark_exposure_change_fixture.png",
+      "tradeoff": "/home/claude/work/HawaMode/backend/reports/benchmark/figures/benchmark_tradeoff_fixture.png",
+      "latency": "/home/claude/work/HawaMode/backend/reports/benchmark/figures/benchmark_latency_fixture.png",
+      "explored_nodes": "/home/claude/work/HawaMode/backend/reports/benchmark/figures/benchmark_explored_nodes_fixture.png"
+    }
+  }
+}
