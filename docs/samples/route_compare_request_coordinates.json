@@ -1,0 +1,14 @@
+{
+  "origin": {
+    "lat": 19.0596,
+    "lon": 72.8295
+  },
+  "destination": {
+    "lat": 19.165,
+    "lon": 72.845
+  },
+  "departure_time": "2026-12-20T18:00:00+05:30",
+  "mode": "drive",
+  "include_departure_windows": true,
+  "include_segments": true
+}
